@@ -51,7 +51,7 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
           manchete && (
             <section class="manchetes" aria-labelledby="titulo-manchetes">
               <div class="secao-cabecalho">
-                <h2 id="titulo-manchetes"><span class="estrela" aria-hidden="true">★</span> Manchetes</h2>
+                <h2 id="titulo-manchetes"><span class="estrela" aria-hidden="true">★</span> Principais</h2>
               </div>
               <CardNoticia noticia={manchete} destaque />
               {outrasManchetes.length > 0 && (
