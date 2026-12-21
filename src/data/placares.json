@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-21T19:44:25.574Z",
+  "atualizado": "2026-12-21T20:39:55.451Z",
   "dia": "2026-12-21",
   "jogos": [
     {
@@ -859,9 +859,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "19.5",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "13.1",
+            "jogador": "B. Lopez",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -871,15 +871,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "7.0",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "2.8",
+            "jogador": "M. Strus",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
           },
           {
             "categoria": "rating",
-            "valor": "19.5 PPG, 2.1 RPG, 7.0 APG, 0.7 SPG, 0.2 BPG",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "17.2 PPG, 5.0 RPG, 4.4 APG, 0.9 SPG, 0.6 BPG",
+            "jogador": "B. Ingram",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
           }
         ]
       },
