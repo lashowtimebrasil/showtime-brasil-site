@@ -21,6 +21,10 @@
         {
           "nome": "Los Angeles Dodgers",
           "escudo": "/escudos/dodgers.png"
+        },
+        {
+          "nome": "Scuderia Ferrari (F1)",
+          "escudo": "/escudos/ferrari.png"
         }
       ]
     },
@@ -56,6 +60,10 @@
         {
           "nome": "Real Madrid",
           "escudo": "/escudos/real-madrid.png"
+        },
+        {
+          "nome": "Scuderia Ferrari (F1)",
+          "escudo": "/escudos/ferrari.png"
         }
       ]
     },
@@ -71,6 +79,10 @@
         {
           "nome": "Santos",
           "escudo": "/escudos/santos.png"
+        },
+        {
+          "nome": "G3X FC (Kings League)",
+          "escudo": "/escudos/g3x-fc.png"
         }
       ]
     },
@@ -90,13 +102,17 @@
         {
           "nome": "Baltimore Ravens",
           "escudo": "/escudos/ravens.png"
+        },
+        {
+          "nome": "Red Bull Racing (F1)",
+          "escudo": "/escudos/red-bull.png"
         }
       ]
     },
     {
       "nome": "Nick Fox",
       "foto": "/equipe/nick-fox.jpg",
-      "bio": null,
+      "bio": "Paulistano da Zona Sul, é viciado em basquete e no Los Angeles Lakers 💜💛. Para ele, Kobe é o GOAT e Dame é o atual. Quando dá, está no rachão.",
       "times": [
         {
           "nome": "Los Angeles Lakers",
