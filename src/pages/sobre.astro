@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import kit from '../data/midia-kit.json';
 import { SITE } from '../config';
-import { temEpisodioPublicado } from '../lib/dados';
+import Avatar from '../components/Avatar.astro';
+import { pessoas, BIO_PADRAO } from '../lib/equipe';
 
 const dev = import.meta.env.DEV;
 const grupos = [
@@ -14,16 +15,7 @@ const grupos = [
 const linhas = (obj: Record<string, unknown>) => Object.entries(obj).filter(([, v]) => v !== null || dev);
 const temNumeros = grupos.some(([, g]) => Object.values(g).some((v) => v !== null));
 
-const almanaqueNoAr = await temEpisodioPublicado();
-const produtos = [
-  ['Giro Lakers', 'Toda semana, em vídeo: o que aconteceu, o que vem e o que a torcida está discutindo.'],
-  ...(almanaqueNoAr ? [['Almanaque Lakers', 'Um episódio por mês sobre a história do Lakers, com pesquisa, roteiro e ótica própria.']] : []),
-  ['Shorts animados', 'Vídeos de até 90 segundos para Shorts, Reels e TikTok, com diagramas e movimento nas cores do Lakers.'],
-  ['Pós-jogo em números', 'Card e números de cada jogo, publicados logo depois da partida.'],
-  ['Radar de notícias', 'A notícia do dia, curta no X e completa aqui no site.'],
-  ['Análises e artigos', 'O que os números e a tabela dizem sobre o Lakers, e textos de fundo sobre a temporada e a história do time.'],
-  ['Bolões', 'Bolões nos grandes jogos e eventos, com a comunidade no WhatsApp.'],
-];
+// "O que fazemos" saiu em 21/12, a pedido do Pedro: ele vai reorganizar. A equipe vem de src/data/equipe.json.
 const formatos = [
   ['Menção no Giro Lakers', 'Patrocínio de episódio com chamada falada e link na descrição.'],
   ['Post ou carrossel patrocinado', 'Peça no Instagram feita no padrão visual do Showtime.'],
@@ -53,8 +45,12 @@ const ld = {
     <h1 class="mt">Sobre</h1>
     <div class="prosa">
       <p>
-        O <strong>Showtime Brasil</strong> é a casa da Lakernation no Brasil. Uma fanpage independente, feita por torcedores, que acompanha o Los Angeles Lakers em português:
-        notícia, jogo, história e muita conversa com a comunidade.
+        O <strong>Showtime Brasil</strong> existe desde <strong>2022</strong> e é a casa da Lakernation no Brasil: conteúdo sobre o Los Angeles Lakers, em português,
+        feito por torcedores.
+      </p>
+      <p>
+        Estamos nas redes sociais, gravamos podcasts, que saem no Spotify e no YouTube, e fazemos especiais em vídeo no YouTube. Tem opinião, tem análise, tem
+        informação, e tem muita diversão: aqui falar de Lakers não é coisa chata.
       </p>
       <p>
         O nome vem da era Showtime de Magic Johnson e Kareem Abdul-Jabbar, o Lakers que transformou basquete em espetáculo. É esse o espírito: levar a sério o que importa e
@@ -63,15 +59,18 @@ const ld = {
       <p class="suave pequeno">O Showtime Brasil não tem ligação oficial com o Los Angeles Lakers nem com a NBA. Marcas e nomes pertencem aos seus donos.</p>
     </div>
 
-    <h2 class="mt">O que fazemos</h2>
-    <div class="grade tres">
-      {produtos.map(([t, d]) => (
-        <div class="cartao">
-          <h3>{t}</h3>
-          <p class="suave">{d}</p>
-        </div>
+    <h2 class="mt" id="equipe">Quem faz</h2>
+    <ul class="equipe">
+      {pessoas.map((p) => (
+        <li class="cartao pessoa">
+          <Avatar pessoa={p} tamanho={112} />
+          <div>
+            <h3>{p.nome}</h3>
+            <p class="suave">{p.bio ?? BIO_PADRAO}</p>
+          </div>
+        </li>
       ))}
-    </div>
+    </ul>
 
     <section id="midia-kit" class="midia-kit">
       <span class="chapeu">Para marcas</span>
@@ -124,6 +123,31 @@ const ld = {
 <style>
   .mt {
     margin-top: 2rem;
+  }
+  .equipe {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .pessoa {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .pessoa h3 {
+    margin: 0 0 0.3rem;
+    color: var(--dourado);
+  }
+  .pessoa p {
+    margin: 0;
+  }
+  @media (max-width: 560px) {
+    .pessoa {
+      flex-direction: column;
+      text-align: center;
+    }
   }
   .midia-kit {
     margin-top: 3rem;

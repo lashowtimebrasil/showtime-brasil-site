@@ -10,6 +10,8 @@ import CardNoticia from './CardNoticia.astro';
 import { urlCurta, urlNoticia, dataExtenso, fotoDe, tipoDe, materiasPublicadas, type Materia } from '../lib/dados';
 import { SITE } from '../config';
 import { destacarCitacoes } from '../lib/citacoes';
+import Avatar from './Avatar.astro';
+import { pessoaDe, BIO_PADRAO } from '../lib/equipe';
 
 interface Props {
   materia: Materia;
@@ -30,7 +32,10 @@ const canonica = `${SITE.url}${urlNoticia(materia)}`;
 const repetidaEm = import.meta.env.DEV
   ? (await materiasPublicadas()).filter((m) => m.data.foto === d.foto && !(m.collection === materia.collection && m.id === materia.id))
   : [];
-const rotuloFoto = /^logo/i.test(foto.nome) || /^reprodu/i.test(foto.credito) ? 'Imagem' : 'Foto';
+// Pedido do Pedro (21/12): matéria assinada por alguém da equipe leva a foto redonda no topo e a mini bio no fim.
+// Assinada por "Showtime Brasil", nada disso aparece.
+const autor = pessoaDe(d.autor);
+const rotuloFoto =/^logo/i.test(foto.nome) || /^reprodu/i.test(foto.credito) ? 'Imagem' : 'Foto';
 
 const ld = [
   {
@@ -83,10 +88,13 @@ const ld = [
       </span>
       <h1>{d.titulo}</h1>
       <p class="linha-fina">{d.linhaFina}</p>
-      <p class="assinatura-materia suave pequeno">
-        Por <strong class="autor">{d.autor}</strong> · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
-        {d.atualizado && <> · atualizado em <time datetime={d.atualizado.toISOString()}>{dataExtenso(d.atualizado)}</time></>}
-      </p>
+      <div class="assinatura-materia suave pequeno">
+        {autor && <Avatar pessoa={autor} tamanho={40} />}
+        <p>
+          Por <strong class="autor">{d.autor}</strong> · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+          {d.atualizado && <> · atualizado em <time datetime={d.atualizado.toISOString()}>{dataExtenso(d.atualizado)}</time></>}
+        </p>
+      </div>
       <figure class="foto">
         <img src={foto.arquivo} alt={d.legendaFoto || foto.nome} width={foto.largura} height={foto.altura} style={`object-position:${foto.foco}`} />
         <figcaption class="pequeno">
@@ -117,6 +125,17 @@ const ld = [
           <div class="prosa">
             <Content />
           </div>
+        )
+      }
+      {
+        autor && (
+          <aside class="quem-escreveu">
+            <Avatar pessoa={autor} tamanho={88} />
+            <div>
+              <strong class="nome-autor">{autor.nome}</strong>
+              <p class="suave">{autor.bio ?? BIO_PADRAO}</p>
+            </div>
+          </aside>
         )
       }
       <Anuncio posicao="artigo" formato="fluid" />
@@ -155,6 +174,36 @@ const ld = [
   .autor {
     color: var(--dourado);
     font-weight: 500;
+  }
+  .assinatura-materia {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .assinatura-materia p {
+    margin: 0;
+  }
+  .quem-escreveu {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 2rem 0 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: linear-gradient(140deg, rgba(85, 37, 131, 0.45), rgba(28, 10, 48, 0.3));
+  }
+  .nome-autor {
+    display: block;
+    font-family: 'League Gothic', sans-serif;
+    font-weight: 400;
+    font-size: 1.7rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    color: var(--dourado);
+  }
+  .quem-escreveu p {
+    margin: 0.35rem 0 0;
   }
   .trilha {
     margin-bottom: 1rem;

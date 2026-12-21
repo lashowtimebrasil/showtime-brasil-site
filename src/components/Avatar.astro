@@ -1,0 +1,41 @@
+---
+// Bolinha com a foto da pessoa (ou as iniciais, enquanto a foto não chega).
+import { iniciais, type Pessoa } from '../lib/equipe';
+
+interface Props {
+  pessoa: Pessoa;
+  tamanho: number; // em pixels
+}
+const { pessoa, tamanho } = Astro.props;
+---
+
+{
+  pessoa.foto ? (
+    <img class="avatar" src={pessoa.foto} alt={pessoa.nome} width={tamanho} height={tamanho} loading="lazy" style={`--t:${tamanho}px`} />
+  ) : (
+    <span class="avatar iniciais" aria-hidden="true" style={`--t:${tamanho}px`}>
+      {iniciais(pessoa.nome)}
+    </span>
+  )
+}
+
+<style>
+  .avatar {
+    width: var(--t);
+    height: var(--t);
+    flex: none;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--dourado);
+    background: var(--roxo);
+  }
+  .iniciais {
+    display: inline-grid;
+    place-items: center;
+    font-family: 'League Gothic', sans-serif;
+    font-size: calc(var(--t) * 0.45);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--dourado);
+  }
+</style>
