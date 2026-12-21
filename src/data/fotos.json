@@ -1,4 +1,15 @@
 {
+  "ajuste-7920366779-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7920366779-foto-1.jpg",
+    "largura": 588,
+    "altura": 333,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-21"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -53,6 +64,17 @@
     "licenca": "CC BY-SA 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_interior_-_Lakers_2022.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "ivica-zubac": {
+    "nome": "Ivica Zubac",
+    "arquivo": "/fotos/ivica-zubac.jpg",
+    "largura": 870,
+    "altura": 1190,
+    "credito": "TastyPoutine derivative work: Shakeydeal33 / Wikimedia Commons",
+    "licenca": "CC BY-SA 3.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Ivica_Zubac_2016.jpg",
     "baixadaEm": "2026-12-21"
   },
   "jason-kidd-espn-reaves": {
