@@ -2,11 +2,15 @@
 //   node scripts/anexos-pauta.mjs issue 12        anexos da pauta nº 12
 //   node scripts/anexos-pauta.mjs comentario 345  anexos de um pedido de ajuste (comentário nº 345)
 // Precisa de: GH_TOKEN (GitHub) e CHAVE_ROBO (o mesmo TELEGRAM_BOT_TOKEN do Cloudflare).
-// Fotos: anexos/foto-1.jpg, foto-2.jpg...  Documentos: anexos/doc-1-<nome>; Word e PDF ganham também um .txt com o texto.
+// Fotos: anexos/foto-1.jpg, foto-2.jpg..., já registradas no banco de fotos (chave pauta-N-foto-1 ou ajuste-ID-foto-1);
+// no ajuste, a foto 1 já vira a manchete. Documentos: anexos/doc-1-<nome>; Word e PDF ganham também um .txt com o texto.
+// O resumo do que foi feito fica em anexos/LEIA.txt.
 // A pasta anexos/ não vai para o repositório.
 
 import { execFileSync } from 'node:child_process';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { fotoExterna } from './foto.mjs';
 
 const [modo, numero] = process.argv.slice(2);
 const REPO = process.env.GITHUB_REPOSITORY || 'lashowtimebrasil/showtime-brasil-site';
@@ -57,6 +61,7 @@ function textoDoWord(arquivo) {
 }
 
 await mkdir('anexos', { recursive: true });
+const leia = [];
 let n = 0;
 for (const id of fotos) {
   const b = await baixar(id);
@@ -64,7 +69,36 @@ for (const id of fotos) {
   n += 1;
   await writeFile(`anexos/foto-${n}.jpg`, b);
   console.log(`Baixada: anexos/foto-${n}.jpg`);
+  // Já registra no banco de fotos do site, para ninguém precisar rodar comando nenhum.
+  const chave = `${modo === 'comentario' ? 'ajuste' : 'pauta'}-${numero}-foto-${n}`;
+  try {
+    await fotoExterna({ chave, nome: 'Foto enviada pela diretoria', local: `anexos/foto-${n}.jpg`, credito: 'Reprodução', fonte: '' });
+    leia.push(`anexos/foto-${n}.jpg já está registrada no site com a chave "${chave}" (src/data/fotos.json, crédito "Reprodução").`);
+    console.log(`Registrada como "${chave}"`);
+  } catch (e) {
+    console.log(`Não consegui registrar a foto ${n}: ${e.message}`);
+  }
 }
+
+// No ajuste, a primeira foto enviada vira a manchete na hora: troca o "foto:" das matérias deste pedido.
+if (modo === 'comentario' && leia.length) {
+  const chave = `ajuste-${numero}-foto-1`;
+  let arquivos = [];
+  try {
+    arquivos = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD', '--', 'src/content'], { encoding: 'utf8' })
+      .split('\n').filter((f) => /\.md$/.test(f) && existsSync(f));
+  } catch (e) {
+    console.log('Não consegui listar as matérias do pedido:', e.message.split('\n')[0]);
+  }
+  for (const f of arquivos) {
+    const t = await readFile(f, 'utf8');
+    if (!/^foto:/m.test(t)) continue;
+    await writeFile(f, t.replace(/^foto:.*$/m, `foto: "${chave}"`));
+    leia.push(`A manchete de ${f} já foi trocada para "${chave}". Falta só reescrever a legendaFoto descrevendo a foto nova (olhe anexos/foto-1.jpg).`);
+    console.log(`Manchete trocada em ${f}`);
+  }
+}
+if (leia.length) await writeFile('anexos/LEIA.txt', leia.join('\n') + '\n');
 let d = 0;
 for (const doc of docs) {
   const b = await baixar(doc.id);

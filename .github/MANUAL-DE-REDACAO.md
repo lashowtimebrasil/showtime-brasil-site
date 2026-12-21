@@ -43,9 +43,7 @@ Toda matéria tem imagem, e **nenhuma imagem se repete entre matérias**. O leit
 
 Ordem de preferência:
 
-0. **A foto que a diretoria mandou pelo Telegram.** Se existir `anexos/foto-1.jpg`, ela é a manchete, salvo se for claramente imprópria (borrada, com conteúdo ofensivo, sem relação com o assunto); nesse caso, siga a lista e explique em "O que conferir". Se vierem várias (`foto-2.jpg`...), escolha a melhor. Comando:
-   `npm run foto -- --externa --chave "<nome-curto>" --nome "<quem ou o que aparece>" --local anexos/foto-1.jpg --credito "<crédito>" --fonte "<link da pauta>"`
-   Crédito: se a foto for print ou imagem de um post, `Reprodução / <quem publicou> (X)`; se não der para saber a origem, `Reprodução`.
+0. **A foto que a diretoria mandou pelo Telegram.** Se existir `anexos/foto-1.jpg`, ela é a manchete, salvo se for claramente imprópria (borrada, com conteúdo ofensivo, sem relação com o assunto); nesse caso, siga a lista e explique em "O que conferir". A automação **já registrou** a foto no banco (chave em `anexos/LEIA.txt`, por exemplo `pauta-12-foto-1`, crédito "Reprodução"): é só usar a chave em `foto:`. Não rode `npm run foto` para ela. Se vierem várias (`foto-2.jpg`...), escolha a melhor. Se souber de onde a foto veio, melhore o `credito` e o `nome` dela em `src/data/fotos.json` (ex.: `Reprodução / ESPN`). Quem manda a foto decide; o editor assume o risco.
 1. **A imagem do próprio post ou vídeo da pauta** (print, foto anexada ao tweet), com crédito de reprodução:
    `npm run foto -- --externa --chave "<nome-curto>" --nome "<quem ou o que aparece>" --url "<url da imagem>" --credito "Reprodução / <quem publicou> (X)" --fonte "<link do post>"`
    Se a imagem for uma montagem com logo ou texto grande, dá para recortar a parte boa depois (sharp está instalado).
