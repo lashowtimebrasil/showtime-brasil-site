@@ -14,13 +14,13 @@ export const SITE = {
   // (README, passo 3). Só deixe preenchido depois de ligar o encaminhamento.
   email: 'contato@showtimebrasil.com',
 
-  // @ das redes: conferir depois da troca de nomes de 21/12 (ver conteudo/01-redes-renomear.md).
+  // @ das redes, confirmados pelo Pedro em 21/12/2026, depois da troca de nomes.
   xUsuario: 'showtime_brasil',
   redes: {
-    youtube: 'https://www.youtube.com/@showtime_brasil',
-    instagram: 'https://www.instagram.com/showtime_brasil',
+    youtube: 'https://www.youtube.com/@Showtime_Brasil',
+    instagram: 'https://www.instagram.com/showtimebrasil.ofc/',
     x: 'https://x.com/showtime_brasil',
-    tiktok: 'https://www.tiktok.com/@showtime_brasil',
+    tiktok: 'https://www.tiktok.com/@showtimebrasil.ofc',
     // Spotify: cole entre as crases o link do programa ou o código "Incorporar" do Spotify.
     spotify: `https://open.spotify.com/show/7601jmOIZRFvdJZEtOckDg`,
     // Canal do WhatsApp: não usamos (decisão de 20/12). Só os grupos abaixo.
@@ -29,7 +29,7 @@ export const SITE = {
   // Canal do YouTube: a Action descobre sozinha o canal pelo link "youtube" acima e busca os
   // últimos vídeos (feed público do YouTube, sem chave nem custo). Só preencha aqui o código
   // "UC..." do canal se a descoberta falhar (YouTube Studio → Configurações → Canal → Configurações avançadas).
-  youtubeCanalId: '',
+  youtubeCanalId: 'UCyQXb220abh1MZ09AT_gbMg', // canal @Showtime_Brasil (21/12/2026)
 
   // Grupos do WhatsApp (o Pedro vai mandar os links). Vazio = some do site.
   whatsappGrupo: 'https://chat.whatsapp.com/IYGaN6ZDmFFGrOiy620uWX', // grupo do Showtime Brasil

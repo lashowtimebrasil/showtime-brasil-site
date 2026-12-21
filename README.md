@@ -253,7 +253,7 @@ Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a 
 
 **YouTube**
 
-- O link do canal fica em `redes.youtube`. Hoje está `https://www.youtube.com/@showtime_brasil`, que ainda não abre. Troque pelo link certo do canal (o que aparece no navegador quando você abre o canal).
+- O link do canal fica em `redes.youtube` (`https://www.youtube.com/@Showtime_Brasil`). O código do canal (`UCyQXb220abh1MZ09AT_gbMg`) já está em `youtubeCanalId`.
 - A Action descobre o canal sozinha por esse link e, de hora em hora, põe os 3 últimos vídeos na home, com a miniatura de cada um. Enquanto o canal não tiver vídeo, ficam as capas do Giro Lakers, Shorts e Pós-jogo.
 
 **Spotify**
@@ -322,7 +322,7 @@ Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pe
 - [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
 - [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
-- [ ] Confirmar os @ depois da troca de nomes de 21/12 (o `youtube.com/@showtime_brasil` ainda não abre) e passar o link do programa no Spotify.
+- [x] Confirmar os @ depois da troca de nomes de 21/12: YouTube @Showtime_Brasil, X @showtime_brasil, Instagram e TikTok @showtimebrasil.ofc. O link do Spotify também já está no site.
 - [ ] Logo em alta resolução (hoje o site usa o `LOGO 2026.png`, de 640 px).
 - [ ] Ligar o e-mail `contato@showtimebrasil.com` no Cloudflare Email Routing (passo 3).
 - [ ] Números do mídia kit (depois de um mês de Web Analytics).
