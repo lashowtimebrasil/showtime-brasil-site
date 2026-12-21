@@ -97,6 +97,6 @@ rascunho: false
   5. **O que conferir:** números ou afirmações em que você teve dúvida, ou "Nada pendente".
 - Nunca faça o merge. Quem publica é o Pedro.
 
-## Quando pedirem ajuste ("@claude ...")
+## Quando o Pedro comentar no pedido de publicação
 
 Faça só o que foi pedido, no mesmo ramo, rode `npm run build` e atualize a matéria pronta no texto do pedido de publicação, para o Pedro ler a versão nova. Responda em um comentário curto dizendo o que mudou.

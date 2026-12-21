@@ -277,7 +277,7 @@ Ninguém precisa de conta no GitHub nem de app para mandar pauta.
 
 1. Em uns 5 a 10 minutos chega a notificação do app GitHub: **"Notícia: ..."**. Abra e leia a matéria pronta, com foto, título, texto, o post do X para copiar e o que o Claude achou que vale conferir.
 2. Gostou: **Merge pull request → Confirm merge**. Em 2 minutos está no ar.
-   Quer mudar: comente começando com `@claude`, por exemplo "@claude encurta o título e tira o último parágrafo". Ele refaz e avisa.
+   Quer mudar: escreva um comentário no próprio pedido, do jeito que falaria com um redator, por exemplo "encurta o título e tira o último parágrafo". Em uns 5 minutos ele refaz, atualiza a matéria e responde dizendo o que mudou.
    Não quer publicar: **Close pull request**.
 
 **Nada vai ao ar sem o seu merge.**

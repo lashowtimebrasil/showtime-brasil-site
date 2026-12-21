@@ -5,7 +5,7 @@ name: Caixa de pautas
 # 2. O job "escrever" chama o Claude, que escreve a matéria seguindo .github/MANUAL-DE-REDACAO.md,
 #    abre um pedido de publicação (pull request) e mostra a matéria pronta num comentário.
 # 3. O Pedro lê no celular. Aprovou: "Merge pull request" e o Cloudflare publica em 2 minutos.
-#    Quer mudar: comenta "@claude ..." no pedido, e o job "ajustar" refaz.
+#    Quer mudar: escreve qualquer comentário no pedido, e o job "ajustar" refaz.
 # Só quem é dono ou colaborador do repositório aciona o Claude. Pauta de estranho é ignorada.
 # Custo: zero. Usa a assinatura do Pedro (segredo CLAUDE_CODE_OAUTH_TOKEN, gerado com "claude setup-token").
 
@@ -14,10 +14,6 @@ on:
     types: [opened]
   issue_comment:
     types: [created]
-  pull_request_review_comment:
-    types: [created]
-  pull_request_review:
-    types: [submitted]
 
 permissions:
   contents: write
@@ -74,22 +70,25 @@ jobs:
             --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build),Bash(node:*),Bash(curl:*),Bash(git checkout:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(grep:*),Bash(gh pr comment:*),Bash(ls:*)"
 
   ajustar:
-    # "@claude ..." num comentário do pedido de publicação ou da pauta: o Claude refaz o que foi pedido.
+    # Qualquer comentário do Pedro (ou de colaborador) num pedido de publicação vira pedido de ajuste.
+    # Comentários de robôs (o próprio Claude, o Cloudflare) são ignorados.
     if: >-
-      (
-        (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
-        (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)) ||
-        (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.review.author_association))
-      )
+      github.event_name == 'issue_comment' &&
+      github.event.issue.pull_request &&
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: ajustar-${{ github.event.issue.number }}
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Ir para o ramo do pedido de publicação
+        run: gh pr checkout ${{ github.event.issue.number }}
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -98,8 +97,23 @@ jobs:
       - uses: anthropics/claude-code-action@v1
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          prompt: |
+            Você é o redator do Showtime Brasil. O editor comentou no pedido de publicação
+            número ${{ github.event.issue.number }} do repositório ${{ github.repository }}.
+            Você já está no ramo desse pedido.
+
+            1. Leia o comentário: gh api repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }} --jq .body
+               e o pedido inteiro, com os comentários anteriores: gh pr view ${{ github.event.issue.number }} --comments
+            2. Leia .github/MANUAL-DE-REDACAO.md e siga cada regra.
+            3. Faça na matéria deste ramo exatamente o que o comentário pede. Se ele pedir uma imagem,
+               busque no post original (api.fxtwitter.com) e use o comando de foto do manual.
+            4. Rode npm run build até passar. Faça o commit e o git push para este mesmo ramo.
+            5. Atualize o texto do pedido com gh pr edit ${{ github.event.issue.number }} --body-file <arquivo>,
+               para a matéria pronta mostrar a versão nova.
+            6. Responda com gh pr comment ${{ github.event.issue.number }}, em uma a três linhas, dizendo o que mudou.
+            Se o comentário não pedir mudança (elogio, dúvida), só responda e não mexa nos arquivos.
+            Nunca faça o merge.
           claude_args: |
             --max-turns 60
             --permission-mode acceptEdits
-            --append-system-prompt "Você é o redator do Showtime Brasil. Antes de mexer em qualquer matéria, leia .github/MANUAL-DE-REDACAO.md e siga cada regra. Responda sempre em português do Brasil. Depois de ajustar, rode npm run build e atualize o comentário com a matéria pronta."
-            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build),Bash(node:*),Bash(curl:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(grep:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(ls:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build),Bash(node:*),Bash(curl:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh api:*),Bash(gh issue view:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(grep:*),Bash(ls:*)"
