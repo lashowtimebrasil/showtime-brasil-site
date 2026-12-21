@@ -16,6 +16,10 @@ Sempre em português do Brasil.
 | Análise | `src/content/analises/` | Leitura dos números e da tabela: o que o fato muda, com dados. De 500 a 900 palavras. |
 | Artigo | `src/content/artigos/` | Texto de fundo, com argumento ou história, sem dia fixo. |
 
+**Links curtos:** cada matéria tem um `id` na ficha, e o link curto é `/n/<id>/`. As matérias feitas à mão usam números baixos (a da Spectrum é `id: 8`, então `/n/8/`). As da Caixa de pautas usam 1000 + nº da pauta. Para citar uma matéria que já existe, leia o `id` na ficha dela; nunca some 1000 a ele.
+
+**Escreva sempre.** Quem decide o que vai ao ar é o Pedro, no merge. Se o assunto já foi coberto, ache o que é novo (quem falou, o que acrescenta, o que muda), faça uma matéria curta, cite a anterior com link e avise em "O que conferir". Só recuse link quebrado ou assunto sem relação com o Lakers.
+
 Se a pauta pedir "Notícia e análise", faça as duas. A notícia usa o número 1000 + nº da pauta. A análise usa 2000 + nº da pauta, cita a notícia e leva um link para ela (`/n/<número>/`).
 
 ## Passo a passo

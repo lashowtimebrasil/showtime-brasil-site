@@ -1,0 +1,272 @@
+---
+// Caixa de pautas da diretoria: www.showtimebrasil.com/pauta/
+// Fora do menu, do sitemap e do Google. Envia para /api/pauta (worker/index.js), que abre a pauta no GitHub.
+// Aceita o link já preenchido: /pauta/?link=https://x.com/...
+import Base from '../layouts/Base.astro';
+import autores from '../data/autores.json';
+
+const remetentes = autores.filter((a) => a !== 'Showtime Brasil');
+const tipos = [
+  ['Notícia', 'O fato'],
+  ['Análise', 'Números e tabela'],
+  ['Artigo', 'Texto de fundo'],
+  ['Notícia e análise', 'As duas'],
+];
+---
+
+<Base titulo="Pauta" descricao="Caixa de pautas da diretoria do Showtime Brasil." semIndex>
+  <div class="pauta container">
+    <h1>Mandar pauta</h1>
+    <p class="suave">Cole o link. O Claude escreve a matéria e o Pedro aprova antes de ir ao ar.</p>
+
+    <form id="form-pauta" novalidate>
+      <label class="campo">
+        <span class="rotulo">Link</span>
+        <div class="linha-link">
+          <input id="link" name="link" type="url" inputmode="url" placeholder="https://x.com/..." autocomplete="off" required />
+          <button type="button" id="colar" class="botao contorno">Colar</button>
+        </div>
+      </label>
+
+      <fieldset class="campo">
+        <legend class="rotulo">Tipo</legend>
+        <div class="tipos">
+          {tipos.map(([t, dica], i) => (
+            <label class="tipo">
+              <input type="radio" name="tipo" value={t} checked={i === 0} />
+              <span><strong>{t}</strong><small>{dica}</small></span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <label class="campo">
+        <span class="rotulo">Quem está mandando</span>
+        <select id="remetente" name="remetente" required>
+          <option value="">Escolha o seu nome</option>
+          {remetentes.map((r) => <option value={r}>{r}</option>)}
+        </select>
+      </label>
+
+      <label class="campo">
+        <span class="rotulo">Quem assina a matéria</span>
+        <select id="autor" name="autor">
+          {autores.map((a) => <option value={a}>{a}</option>)}
+        </select>
+      </label>
+
+      <label class="campo">
+        <span class="rotulo">Observação <small>(opcional)</small></span>
+        <textarea id="observacao" name="observacao" rows="3" maxlength="1000" placeholder='Ex.: "foca na lesão", "é rumor, não confirmado"'></textarea>
+      </label>
+
+      <label class="campo">
+        <span class="rotulo">Código da diretoria</span>
+        <input id="codigo" name="codigo" type="password" autocomplete="off" required />
+        <small class="suave">Só na primeira vez: este celular guarda o código.</small>
+      </label>
+
+      <p id="aviso" class="aviso" role="alert" hidden></p>
+      <button type="submit" id="enviar" class="botao enviar">Enviar pauta</button>
+    </form>
+
+    <div id="sucesso" class="sucesso" hidden>
+      <p class="grande">Pauta recebida!</p>
+      <p id="sucesso-texto"></p>
+      <button type="button" id="outra" class="botao contorno">Mandar outra</button>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .pauta {
+    max-width: 560px;
+    padding: 2.5rem 0 3rem;
+  }
+  h1 {
+    margin-bottom: 0.25rem;
+  }
+  form {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .campo {
+    display: grid;
+    gap: 0.4rem;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .rotulo {
+    color: var(--dourado);
+    font-family: var(--titulo);
+    font-size: 1.35rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 0;
+  }
+  .rotulo small {
+    color: var(--texto-suave);
+    font-family: var(--corpo);
+    font-size: 0.8rem;
+    text-transform: none;
+  }
+  input,
+  select,
+  textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--texto);
+    background: var(--fundo-2);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 0.8rem 0.9rem;
+  }
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: 2px solid var(--dourado);
+    outline-offset: 1px;
+  }
+  .linha-link {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .linha-link .botao {
+    flex: none;
+  }
+  .tipos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+  }
+  .tipo input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .tipo span {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--fundo-2);
+    cursor: pointer;
+  }
+  .tipo small {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+  .tipo input:checked + span {
+    border-color: var(--dourado);
+    background: var(--roxo);
+  }
+  .tipo input:focus-visible + span {
+    outline: 2px solid var(--dourado);
+  }
+  .enviar {
+    width: 100%;
+    justify-content: center;
+    padding: 1rem;
+    font-size: 1.15rem;
+  }
+  .enviar[disabled] {
+    opacity: 0.6;
+  }
+  .aviso {
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border-radius: var(--raio);
+    border: 1px solid var(--derrota);
+    color: var(--derrota);
+  }
+  .sucesso {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid var(--dourado);
+    border-radius: var(--raio);
+    background: var(--fundo-2);
+    text-align: center;
+  }
+  .sucesso .grande {
+    font-family: var(--titulo);
+    font-size: 2.2rem;
+    color: var(--dourado);
+    margin: 0;
+  }
+</style>
+
+<script>
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const form = document.getElementById('form-pauta') as HTMLFormElement;
+  const aviso = $('aviso');
+  const enviar = $('enviar') as unknown as HTMLButtonElement;
+  const sucesso = $('sucesso');
+
+  // Lembra o código e o nome neste celular.
+  $('codigo').value = localStorage.getItem('pauta-codigo') || '';
+  $('remetente').value = localStorage.getItem('pauta-remetente') || '';
+
+  // Link vindo pelo endereço (/pauta/?link=...), por atalho ou compartilhamento.
+  const q = new URLSearchParams(location.search);
+  const veio = q.get('link') || q.get('url') || (q.get('text') || '').match(/https?:\/\/\S+/)?.[0];
+  if (veio) $('link').value = veio;
+
+  $('colar').addEventListener('click', async () => {
+    try {
+      const t = await navigator.clipboard.readText();
+      $('link').value = (t.match(/https?:\/\/\S+/)?.[0] || t).trim();
+    } catch {
+      $('link').focus();
+      mostrarAviso('Toque e segure no campo do link e escolha "Colar".');
+    }
+  });
+
+  function mostrarAviso(msg: string) {
+    aviso.textContent = msg;
+    aviso.hidden = false;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    aviso.hidden = true;
+    const dados = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    if (!/^https?:\/\/\S+$/.test((dados.link || '').trim())) return mostrarAviso('Cole um link completo, começando com https://');
+    if (!dados.remetente) return mostrarAviso('Escolha o seu nome em "Quem está mandando".');
+    if (!dados.codigo) return mostrarAviso('Digite o código da diretoria.');
+
+    enviar.disabled = true;
+    enviar.textContent = 'Enviando...';
+    try {
+      const r = await fetch('/api/pauta', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(dados),
+      });
+      const resp = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(resp.erro || 'Não deu para enviar agora. Tente de novo.');
+      localStorage.setItem('pauta-codigo', dados.codigo);
+      localStorage.setItem('pauta-remetente', dados.remetente);
+      $('sucesso-texto').textContent = `Pauta nº ${resp.numero}. Em uns 5 a 10 minutos a matéria fica pronta para o Pedro aprovar.`;
+      form.hidden = true;
+      sucesso.hidden = false;
+    } catch (err) {
+      if ((err as Error).message.includes('Código')) localStorage.removeItem('pauta-codigo');
+      mostrarAviso((err as Error).message);
+    } finally {
+      enviar.disabled = false;
+      enviar.textContent = 'Enviar pauta';
+    }
+  });
+
+  $('outra').addEventListener('click', () => {
+    $('link').value = '';
+    $('observacao').value = '';
+    sucesso.hidden = true;
+    form.hidden = false;
+  });
+</script>

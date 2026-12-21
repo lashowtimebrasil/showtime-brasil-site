@@ -22,7 +22,7 @@ export default defineConfig({
       // Fora do sitemap: sobreposição do OBS, links curtos, cards de imagem e o Almanaque antes da estreia.
       filter: (page) => {
         const caminho = new URL(page).pathname;
-        if (/^\/(obs|n|card)\//.test(caminho)) return false;
+        if (/^\/(obs|n|card|pauta)\//.test(caminho)) return false;
         if (!temEpisodio && /^\/(almanaque|episodios)\//.test(caminho)) return false;
         return true;
       },

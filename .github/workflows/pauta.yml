@@ -64,8 +64,10 @@ jobs:
                e abra o pedido de publicação com gh pr create, no formato descrito no manual,
                com "Closes #${{ github.event.issue.number }}" no texto.
             6. Comente na pauta (gh issue comment) avisando que a matéria está pronta, com o link do pedido.
-            Se a pauta não servir (link quebrado, assunto fora do Lakers, nada novo), não escreva:
-            comente na pauta explicando o motivo em uma ou duas frases.
+            Quem decide se a matéria vai ao ar é o Pedro, no merge. Por isso, escreva sempre.
+            Se o assunto for fraco ou já coberto, ache o ângulo novo (o que o post acrescenta, quem falou, o que muda)
+            e avise em "O que conferir". Só deixe de escrever se o link estiver quebrado ou o assunto não tiver
+            nada a ver com o Lakers; nesse caso, comente na pauta explicando o motivo em uma ou duas frases.
           claude_args: |
             --max-turns 80
             --permission-mode acceptEdits

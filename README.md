@@ -263,33 +263,44 @@ Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a 
 
 ## Caixa de pautas (link do celular vira matéria)
 
-Viu uma notícia de insider no celular? Mande o link para a Caixa de pautas. O Claude escreve a matéria sozinho e você só aprova. Funciona com o computador desligado e serve para os brothers também. Custo: zero, porque usa a sua assinatura do Claude.
+Viu uma notícia de insider no celular? Mande o link para a Caixa de pautas. O Claude escreve a matéria sozinho e você só aprova. Funciona com o computador desligado e serve para a diretoria toda. Custo: zero, porque usa a sua assinatura do Claude.
 
-**No dia a dia (uns 20 segundos):**
+**Para quem manda (uns 20 segundos):**
 
 1. No X, toque em **Compartilhar → Copiar link**.
-2. Abra o atalho **Pauta Showtime** no celular, cole o link, escolha o tipo (Notícia, Análise, Artigo) e, se quiser, escreva uma observação. Toque em **Submit new issue**.
-3. Em uns 5 minutos chega a notificação do GitHub: **"Notícia: ..."**. Abra e leia a matéria pronta, com foto, título, texto e o post do X para copiar.
-4. Gostou: toque em **Merge pull request → Confirm merge**. Em 2 minutos está no ar.
-   Quer mudar: escreva um comentário começando com `@claude`, por exemplo "@claude encurta o título e tira o último parágrafo". Ele refaz e avisa.
+2. Abra o atalho **Pauta Showtime** (a página `www.showtimebrasil.com/pauta/`). Toque em **Colar**, escolha o tipo e o seu nome, e toque em **Enviar pauta**.
+3. Aparece "Pauta recebida!". O código da diretoria só é pedido na primeira vez: o celular guarda.
+
+Ninguém precisa de conta no GitHub nem de app para mandar pauta.
+
+**Para você, que aprova:**
+
+1. Em uns 5 a 10 minutos chega a notificação do app GitHub: **"Notícia: ..."**. Abra e leia a matéria pronta, com foto, título, texto, o post do X para copiar e o que o Claude achou que vale conferir.
+2. Gostou: **Merge pull request → Confirm merge**. Em 2 minutos está no ar.
+   Quer mudar: comente começando com `@claude`, por exemplo "@claude encurta o título e tira o último parágrafo". Ele refaz e avisa.
    Não quer publicar: **Close pull request**.
 
-Quem manda pauta é avisado quando a matéria fica pronta. **Nada vai ao ar sem o seu merge.**
+**Nada vai ao ar sem o seu merge.**
 
-**Preparação (uma vez só, uns 10 minutos):**
+**Preparação (uma vez só):**
 
-1. **Instale o app do Claude no repositório:** abra https://github.com/apps/claude → **Install** → escolha **Only select repositories** → `showtime-brasil-site`.
-2. **Gere a chave da sua assinatura:** no PowerShell do computador, rode `claude setup-token`. Ele abre o navegador para você autorizar e mostra uma chave que começa com `sk-ant-oat`. **Não mande essa chave para ninguém, nem para o Claude no chat.**
-3. **Guarde a chave no GitHub:** no repositório, **Settings → Secrets and variables → Actions → New repository secret**. Nome: `CLAUDE_CODE_OAUTH_TOKEN`. Valor: a chave. **Add secret**.
-4. **Atalho no celular** (cada pessoa faz no próprio celular): abra o link `https://github.com/lashowtimebrasil/showtime-brasil-site/issues/new?template=pauta.yml` e entre na conta do GitHub.
-   - **iPhone:** abra o link no **Safari** → botão **Compartilhar** (quadrado com seta para cima) → **Adicionar à Tela de Início** → nome "Pauta Showtime" → **Adicionar**.
-   - **Android:** abra o link no **Chrome** → menu **⋮** (três pontinhos) → **Adicionar à tela inicial** → nome "Pauta Showtime" → **Adicionar**.
-   Para você, que aprova: instale o app **GitHub** (App Store ou Play Store) e ative as notificações. É por ele que chega o aviso "matéria pronta" e que você toca em Merge. Os brothers não precisam do app.
-5. **Brothers:** cada um cria uma conta grátis no GitHub e te passa o nome de usuário. Você adiciona em **Settings → Collaborators → Add people**. Eles fazem o mesmo atalho do passo 4. Pauta de quem não é colaborador é ignorada.
-   Recomendado: em **Settings → Branches → Add branch ruleset**, proteja o ramo `main` exigindo pull request. Assim nem um colaborador consegue publicar sem você aprovar.
+1. [x] App do Claude instalado no repositório (21/12/2026).
+2. [x] Chave da assinatura guardada no GitHub como `CLAUDE_CODE_OAUTH_TOKEN` (21/12/2026). Para gerar de novo: no PowerShell, `npx.cmd -y @anthropic-ai/claude-code setup-token`. **Nunca mande essa chave para ninguém, nem para o Claude no chat.**
+3. **Chave do GitHub para a página de pauta** (ela só consegue abrir pautas, nada mais): GitHub → foto no canto → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
+   - Nome: `Pauta do site`. Validade: **1 ano** (põe na agenda para renovar).
+   - **Repository access → Only select repositories →** `showtime-brasil-site`.
+   - **Permissions → Repository permissions → Issues → Read and write.** Mais nada.
+   - **Generate token** e copie a chave (começa com `github_pat_`).
+4. **Segredos no Cloudflare:** Workers e Pages → `showtime-brasil-site` → **Configurações → Variáveis e segredos → Adicionar**. Crie os dois como tipo **Segredo**:
+   - `GITHUB_TOKEN`: a chave do passo 3.
+   - `CODIGO_PAUTA`: o código da diretoria, que você inventa (uma palavra fácil de lembrar e difícil de adivinhar, por exemplo `showtime-magic-1987`). Passe o código para a diretoria pelo grupo fechado.
+   Se o código vazar, troque aqui e mande o novo para o pessoal.
+5. **Atalho no celular** (cada pessoa no próprio celular): abra `https://www.showtimebrasil.com/pauta/`.
+   - **iPhone:** no **Safari** → botão **Compartilhar** (quadrado com seta para cima) → **Adicionar à Tela de Início** → nome "Pauta Showtime" → **Adicionar**.
+   - **Android:** no **Chrome** → menu **⋮** → **Adicionar à tela inicial** → nome "Pauta Showtime" → **Adicionar**.
+   Para você: instale o app **GitHub** (App Store ou Play Store) e deixe as notificações ligadas.
 
-**Detalhes técnicos:** o formulário fica em `.github/ISSUE_TEMPLATE/pauta.yml`; a automação, em `.github/workflows/pauta.yml`; as regras de escrita que o Claude segue, em `.github/MANUAL-DE-REDACAO.md`. Edite o manual para mudar o estilo. A matéria da pauta nº N ganha o link curto `/n/(1000 + N)/`, para nunca bater com os números das matérias feitas à mão. Cada pauta gasta um pouco do limite de uso da sua assinatura do Claude.
-
+**Detalhes técnicos:** a página é `src/pages/pauta.astro` e envia para `worker/index.js` (Cloudflare), que abre a pauta no GitHub. A automação fica em `.github/workflows/pauta.yml` e as regras de escrita, em `.github/MANUAL-DE-REDACAO.md` (edite o manual para mudar o estilo). O formulário do próprio GitHub (`.github/ISSUE_TEMPLATE/pauta.yml`) continua funcionando como reserva, para quem tem conta. A lista de nomes vem de `src/data/autores.json`. A matéria da pauta nº N ganha o link curto `/n/(1000 + N)/`. Cada pauta gasta um pouco do limite de uso da sua assinatura do Claude.
 ## Pendências do Pedro
 
 - [x] Conta do GitHub e repositório `lashowtimebrasil/showtime-brasil-site` (21/12/2026).
@@ -299,7 +310,7 @@ Quem manda pauta é avisado quando a matéria fica pronta. **Nada vai ao ar sem 
 - [ ] **Sempre usar HTTPS:** Cloudflare → domínio → SSL/TLS → Certificados de borda → ligar "Sempre usar HTTPS".
 - [ ] Rodar o Action uma vez à mão (Actions → Dados e publicação → Run workflow) e conferir em Settings → Actions → General se está "Read and write permissions".
 - [ ] Google Search Console, verificação por DNS (passo 5).
-- [ ] Caixa de pautas: app do Claude, chave da assinatura, atalho no celular e brothers (seção "Caixa de pautas").
+- [ ] Caixa de pautas: chave do GitHub, segredos no Cloudflare (`GITHUB_TOKEN`, `CODIGO_PAUTA`) e atalho no celular (seção "Caixa de pautas", passos 3 a 5).
 - [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
 - [ ] Confirmar os @ depois da troca de nomes de 21/12 (o `youtube.com/@showtime_brasil` ainda não abre) e passar o link do programa no Spotify.
