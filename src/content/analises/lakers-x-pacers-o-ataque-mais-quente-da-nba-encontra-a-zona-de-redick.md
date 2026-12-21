@@ -20,7 +20,7 @@ fontes:
 rascunho: false
 ---
 
-O Indiana chega a Los Angeles com o melhor ataque da NBA em dezembro e sem seu armador. O Lakers recebe o time na **madrugada de terça (22), à 0h de Brasília**, com defesa e descanso a favor. Esta análise parte do [preview de Iztok Franko](/n/1014/), que escolhe o ataque do Pacers contra a zona de JJ Redick como o duelo central.
+O Indiana chega a Los Angeles com o melhor ataque da NBA em dezembro e sem seu armador. O Lakers recebe o time na **madrugada de terça (22), à 0h de Brasília**, com defesa e descanso a favor. Esta análise parte do [preview de Iztok Franko](https://digginbasketball.substack.com/p/2026-2027-preview-g29-pacers), que escolhe o ataque do Pacers contra a zona de JJ Redick como o duelo central.
 
 ## O que o ataque do Pacers tem de diferente
 
