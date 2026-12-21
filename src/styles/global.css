@@ -263,6 +263,10 @@ h3 {
 .secao-cabecalho h2 {
   margin: 0;
 }
+/* Respiro entre um bloco e o título da seção seguinte (antes ficavam grudados quando não havia anúncio no meio). */
+* + .secao-cabecalho {
+  margin-top: 2.5rem;
+}
 .secao-cabecalho a {
   font-size: 0.85rem;
   text-transform: uppercase;

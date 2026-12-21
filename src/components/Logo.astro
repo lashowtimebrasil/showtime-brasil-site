@@ -41,4 +41,14 @@ const { tamanho = 'normal' } = Astro.props;
   .grande .palavra {
     font-size: 3.6rem;
   }
+  /* No celular a marca grande passava da largura da tela (página Sobre). */
+  @media (max-width: 600px) {
+    .grande img {
+      width: 64px;
+      height: 64px;
+    }
+    .grande .palavra {
+      font-size: clamp(1.8rem, 10vw, 3rem);
+    }
+  }
 </style>

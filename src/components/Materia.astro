@@ -215,9 +215,18 @@ const ld = [
     color: var(--texto-suave);
     text-decoration: none;
   }
-  /* Pedido do Pedro (21/12): título justificado e subtítulo indo até a mesma largura do título. */
+  /* Pedido do Pedro (21/12): título justificado e subtítulo indo até a mesma largura do título.
+     No celular cabem poucas palavras por linha e o justificado abria buracos enormes no título:
+     lá ele fica alinhado à esquerda, com as linhas equilibradas. */
   h1 {
-    text-align: justify;
+    text-align: left;
+    text-wrap: balance;
+  }
+  @media (min-width: 900px) {
+    h1 {
+      text-align: justify;
+      text-wrap: wrap;
+    }
   }
   .linha-fina {
     font-size: 1.3rem;
