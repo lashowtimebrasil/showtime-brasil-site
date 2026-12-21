@@ -4,6 +4,7 @@ titulo: "Lakers enviam notificação jurídica à Charter e à Spectrum e indica
 autor: "Pedro Xerebeu"
 linhaFina: "A carta, obtida pela ESPN, pede que a dona da Spectrum SportsNet preserve documentos e acusa a empresa de ter oferecido mais de US$ 1 bilhão a um comprador para ficar com o contrato."
 data: 2026-12-21T15:18:39-03:00
+manchete: 2026-12-21T17:28:05-03:00
 foto: "charter-sede-stamford"
 legendaFoto: "Sede da Charter Communications, dona da Spectrum SportsNet, em Stamford, no estado de Connecticut"
 tags: ["TV e direitos", "Bastidores", "Lakers"]
