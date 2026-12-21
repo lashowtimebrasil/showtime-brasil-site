@@ -2,7 +2,7 @@
 id: 6
 titulo: "36,4 pontos por jogo: a temporada do Luka Doncic em números"
 linhaFina: "Em 23 jogos, o esloveno tem a maior média de pontos da carreira, dez jogos de 40 ou mais e um Lakers que vence 18 de cada 23 com ele em quadra. Mas a conta tem um preço."
-data: 2026-12-21T12:00:00-03:00
+data: 2026-12-21T02:05:00-03:00
 foto: "luka-doncic-2"
 legendaFoto: "Luka Doncic, camisa 77 do Lakers, contra o Cleveland Cavaliers (foto de arquivo)"
 tags: ["Luka Doncic", "Análise", "Temporada 2026-27"]

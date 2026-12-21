@@ -7,7 +7,7 @@ foto: "ball-arena"
 legendaFoto: "Ball Arena, em Denver, onde o Lakers venceu o Nuggets por 114 a 106 (foto de arquivo)"
 tags: ["Resultado", "Temporada 2026-27"]
 postX: "Sem Luka, com Reaves (27) e Grimes (25): Lakers 114 x 106 Nuggets em Denver. Quarta vitória seguida e 13-3 fora de casa 💜💛"
-atualizado: 2026-12-21T16:45:00-03:00
+atualizado: 2026-12-21T02:00:00-03:00
 fontes:
   - nome: "ESPN: box score Lakers x Nuggets"
     url: "https://www.espn.com/nba/game/_/gameId/401910148"

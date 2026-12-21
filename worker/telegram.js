@@ -8,7 +8,7 @@
 // Áudio vira texto pelo Workers AI (Whisper), grátis até ~200 minutos por dia.
 
 import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaLink, corpoDaPauta, espera, json, marcaDocs, sha256hex, tituloDaPauta } from './comum.js';
-import { criarIssue, gh } from './github.js';
+import { carimbarHoraDePublicacao, criarIssue, gh } from './github.js';
 import { estado } from './estado.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
@@ -388,7 +388,14 @@ async function botao(q, env, db) {
   }
   if (acao === 'pubsim') {
     await responder('Publicando...');
-    const r = await gh(env, `/repos/${REPO}/pulls/${pr}/merge`, { method: 'PUT', body: { merge_method: 'squash' } });
+    await carimbarHoraDePublicacao(env, pr).catch((e) => console.log('Falha ao carimbar a hora', String(e)));
+    let r;
+    for (let tentativa = 0; tentativa < 4; tentativa++) {
+      // Logo depois de mudar a hora, o GitHub pode levar uns segundos para liberar o merge.
+      if (tentativa) await espera(2500);
+      r = await gh(env, `/repos/${REPO}/pulls/${pr}/merge`, { method: 'PUT', body: { merge_method: 'squash' } });
+      if (r.ok || (r.status !== 405 && r.status !== 409) || /already merged/i.test(JSON.stringify(r.dados))) break;
+    }
     if (!r.ok) {
       const ja = r.status === 405 && /already merged|not mergeable/i.test(JSON.stringify(r.dados));
       return enviar(env, chat, ja ? 'Esse pedido já foi publicado ou fechado.' : `⚠️ Não consegui publicar agora (${r.status}). Tente de novo em um minuto.`);

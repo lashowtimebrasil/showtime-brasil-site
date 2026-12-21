@@ -318,6 +318,7 @@ Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pe
 - [ ] **Sempre usar HTTPS:** Cloudflare → domínio → SSL/TLS → Certificados de borda → ligar "Sempre usar HTTPS".
 - [ ] Rodar o Action uma vez à mão (Actions → Dados e publicação → Run workflow) e conferir em Settings → Actions → General se está "Read and write permissions".
 - [ ] Google Search Console, verificação por DNS (passo 5).
+- [ ] Desligar as prévias de ramos no Cloudflare (Configurações → Build → controle de ramificação → desmarcar os builds de ramos que não são de produção). Elas falham desde que o robô ganhou memória própria e só deixam um X vermelho nos pedidos; a publicação de verdade não é afetada.
 - [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
 - [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).

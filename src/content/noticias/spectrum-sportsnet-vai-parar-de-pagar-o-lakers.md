@@ -2,7 +2,7 @@
 id: 8
 titulo: "Dona do canal local do Lakers avisa que vai parar de pagar e fechar a Spectrum SportsNet"
 linhaFina: "A Charter quer abandonar um contrato de cerca de US$ 200 milhões por ano que ia até 2032. O Lakers chamou a manobra de \"roubo\". Para quem assiste do Brasil, nada muda nesta temporada."
-data: 2026-12-21T16:00:00-03:00
+data: 2026-12-21T02:25:00-03:00
 foto: "spectrum-sportsnet-logo"
 legendaFoto: "A Spectrum SportsNet, canal que transmite o Lakers em Los Angeles desde 2012"
 tags: ["TV e direitos", "Bastidores"]

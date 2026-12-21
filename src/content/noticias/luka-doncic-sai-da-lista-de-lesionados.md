@@ -2,7 +2,7 @@
 id: 3
 titulo: "Luka Doncic sai da lista de lesionados e deve voltar contra o Pacers"
 linhaFina: "O esloveno, que ficou fora em Denver pela contusão na panturrilha direita, não aparece mais no relatório de lesões do Lakers para o jogo da madrugada de terça, à 0h de Brasília."
-data: 2026-12-21T13:00:00-03:00
+data: 2026-12-21T02:15:00-03:00
 foto: "luka-doncic"
 legendaFoto: "Luka Doncic com a camisa do Lakers (foto de arquivo)"
 tags: ["Lesões", "Luka Doncic", "Temporada 2026-27"]

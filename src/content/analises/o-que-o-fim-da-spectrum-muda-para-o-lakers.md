@@ -2,7 +2,7 @@
 id: 9
 titulo: "US$ 200 milhões por ano em jogo: o que o fim da Spectrum muda para o Lakers"
 linhaFina: "O contrato de TV local era uma das maiores fontes de receita do time. Na melhor das hipóteses, o Lakers troca um cheque garantido por um modelo novo; na pior, por um processo longo."
-data: 2026-12-21T16:30:00-03:00
+data: 2026-12-21T02:30:00-03:00
 foto: "crypto-com-arena"
 legendaFoto: "Torcedores na frente da Crypto.com Arena em noite de jogo do Lakers (foto de arquivo)"
 tags: ["TV e direitos", "Bastidores"]

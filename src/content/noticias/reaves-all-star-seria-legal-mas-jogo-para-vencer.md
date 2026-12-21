@@ -2,7 +2,7 @@
 id: 7
 titulo: "Reaves sobre o All-Star: “Seria uma honra, mas eu jogo para vencer com o meu time”"
 linhaFina: "No melhor ano da carreira, o camisa 15 do Lakers diz que não marcou Phoenix no calendário. A votação da torcida vai até 19 de janeiro."
-data: 2026-12-21T15:00:00-03:00
+data: 2026-12-21T02:20:00-03:00
 foto: "austin-reaves-coast-to-coast"
 legendaFoto: "Austin Reaves em entrevista no vestiário, com a média de 25,9 pontos na temporada"
 tags: ["All-Star", "Austin Reaves"]

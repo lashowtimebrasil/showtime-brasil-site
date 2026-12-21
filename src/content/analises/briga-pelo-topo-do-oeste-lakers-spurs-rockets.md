@@ -2,7 +2,7 @@
 id: 5
 titulo: "Lakers estão a um jogo do topo do Oeste: como está a briga com Spurs, Rockets e Wolves"
 linhaFina: "Com 22-6, o Lakers é o 2º colocado, um jogo atrás do San Antonio (24-6). Houston e Minnesota vêm logo depois. Os números de cada um."
-data: 2026-12-21T12:30:00-03:00
+data: 2026-12-21T02:10:00-03:00
 foto: "crypto-com-arena-quadra"
 legendaFoto: "A Crypto.com Arena em noite de jogo do Lakers (foto de arquivo)"
 tags: ["Classificação", "Temporada 2026-27"]
