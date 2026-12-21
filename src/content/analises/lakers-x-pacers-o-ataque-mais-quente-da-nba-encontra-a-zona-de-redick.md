@@ -4,6 +4,7 @@ titulo: "Lakers x Pacers: o ataque mais quente da NBA encontra a zona de Redick"
 autor: "Raphael Silva"
 linhaFina: "O Indiana faz 125,2 pontos por 100 posses em dezembro, mas o Lakers chega com a defesa em dia, mais descanso e a vantagem de jogar em casa. Os números do jogo desta madrugada."
 data: 2026-12-21T16:07:32-03:00
+manchete: 2026-12-21T17:28:20-03:00
 foto: "ajuste-7923353930-foto-1"
 legendaFoto: "Jogador do Lakers, de camisa 15, tenta a jogada contra a marcação do Pacers, em Indianápolis, na temporada 2026-27."
 tags: ["Lakers", "Pacers", "Análise", "JJ Redick", "Ivica Zubac"]
