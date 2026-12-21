@@ -18,7 +18,7 @@ fontes:
 rascunho: false
 ---
 
-Jake LaRavia acredita que o Lakers está mostrando quem é como time. Depois da vitória sobre o Denver Nuggets, o ala-pivô disse que o triunfo foi “um esforço total de equipe” e que ele “continua a definir quem nós somos”. A informação é do Lakers Nation, com falas dadas à Spectrum SportsNet.
+Jake LaRavia acredita que o Lakers está mostrando quem é como time. Depois da vitória sobre o Denver Nuggets, o ala-pivô disse que o triunfo foi “um esforço total de equipe” e que ele “continua a definir quem nós somos”. As falas foram dadas à Spectrum SportsNet, e a informação é do Lakers Nation.
 
 ## Um time que ninguém esperava assim
 
@@ -30,7 +30,7 @@ LaRavia é um bom exemplo disso. Ele ganhou a vaga de titular pela defesa, pelos
 
 Na vitória por **114 a 106**, no sábado (19), o Lakers jogou a segunda partida em duas noites e sem Luka Doncic. Já tínhamos contado [como foi o jogo](/n/1/). LaRavia fez **13 pontos** e revezou na marcação de Nikola Jokic e Jamal Murray.
 
-Austin Reaves não escondeu o carinho pela atuação do companheiro. Segundo o Lakers Nation, ele disse que foi o seu jogo favorito de LaRavia até agora, e lembrou da bola de três do canto que empatou a partida. Para Reaves, o arremesso evitou que o Lakers ficasse a uma desvantagem maior no momento decisivo.
+Austin Reaves não escondeu o carinho pela atuação do companheiro. Também em fala à Spectrum SportsNet, ele disse que foi o seu jogo favorito de LaRavia até agora, e lembrou da bola de três do canto que empatou a partida. Para Reaves, o arremesso evitou que o Lakers ficasse a uma desvantagem maior no momento decisivo.
 
 ## O que isso diz sobre o grupo
 
