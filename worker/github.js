@@ -36,27 +36,70 @@ export function agoraBrasilia() {
   return d.toISOString().slice(0, 19) + '-03:00';
 }
 
+const ehMateria = (caminho) => /^src\/content\/(noticias|analises|artigos)\/[^/]+\.md$/.test(caminho);
+const BANCO_DE_FOTOS = 'src/data/fotos.json';
+
 /**
- * Antes de publicar: põe a hora da publicação no campo "data" de cada matéria do pedido,
- * para a matéria nova sempre aparecer na frente no site.
+ * Publica um pedido sem "merge" do git: monta um commit novo em cima do main com os arquivos do pedido.
+ * Assim nunca dá conflito no banco de fotos (src/data/fotos.json), que quase toda matéria mexe:
+ * o banco do main ganha só as fotos novas do pedido. E a matéria ganha a hora da publicação no campo "data",
+ * para aparecer na frente no site. Devolve { ok, erro }.
  */
-export async function carimbarHoraDePublicacao(env, pr) {
+export async function publicarPedido(env, pr) {
   const p = await gh(env, `/repos/${REPO}/pulls/${pr}`);
-  if (!p.ok || p.dados.state !== 'open') return;
-  const ramo = p.dados.head.ref;
-  const arquivos = await gh(env, `/repos/${REPO}/pulls/${pr}/files?per_page=100`);
-  for (const f of arquivos.dados || []) {
-    if (f.status === 'removed' || !/^src\/content\/(noticias|analises|artigos)\/[^/]+\.md$/.test(f.filename)) continue;
-    const c = await gh(env, `/repos/${REPO}/contents/${f.filename}?ref=${encodeURIComponent(ramo)}`);
-    if (!c.ok) continue;
-    const texto = b64ParaTexto(c.dados.content);
-    if (!/^data:.*$/m.test(texto)) continue;
-    const novo = texto.replace(/^data:.*$/m, `data: ${agoraBrasilia()}`);
-    await gh(env, `/repos/${REPO}/contents/${f.filename}`, {
-      method: 'PUT',
-      body: { message: 'Hora da publicação', content: textoParaB64(novo), sha: c.dados.sha, branch: ramo },
+  if (!p.ok) return { ok: false, erro: `não achei o pedido (${p.status})` };
+  if (p.dados.merged || p.dados.state !== 'open') return { ok: false, jaFechado: true };
+  const lista = await gh(env, `/repos/${REPO}/pulls/${pr}/files?per_page=100`);
+  if (!lista.ok) return { ok: false, erro: `não consegui listar os arquivos (${lista.status})` };
+
+  for (let tentativa = 0; tentativa < 3; tentativa++) {
+    const ref = await gh(env, `/repos/${REPO}/git/ref/heads/main`);
+    const base = ref.ok ? await gh(env, `/repos/${REPO}/git/commits/${ref.dados.object.sha}`) : null;
+    if (!base?.ok) return { ok: false, erro: 'não consegui ler o main' };
+
+    const arvore = [];
+    for (const f of lista.dados) {
+      if (f.status === 'removed') {
+        arvore.push({ path: f.filename, mode: '100644', type: 'blob', sha: null });
+      } else if (f.filename === BANCO_DE_FOTOS) {
+        const doPedido = await gh(env, `/repos/${REPO}/git/blobs/${f.sha}`);
+        const doMain = await gh(env, `/repos/${REPO}/contents/${BANCO_DE_FOTOS}?ref=main`);
+        if (!doPedido.ok || !doMain.ok) return { ok: false, erro: 'não consegui ler o banco de fotos' };
+        const banco = JSON.parse(b64ParaTexto(doMain.dados.content));
+        for (const [chave, foto] of Object.entries(JSON.parse(b64ParaTexto(doPedido.dados.content)))) {
+          if (!(chave in banco)) banco[chave] = foto;
+        }
+        const ordenado = Object.fromEntries(Object.entries(banco).sort(([a], [b]) => a.localeCompare(b)));
+        arvore.push({ path: f.filename, mode: '100644', type: 'blob', content: JSON.stringify(ordenado, null, 2) + '\n' });
+      } else if (ehMateria(f.filename)) {
+        const b = await gh(env, `/repos/${REPO}/git/blobs/${f.sha}`);
+        if (!b.ok) return { ok: false, erro: `não consegui ler ${f.filename}` };
+        const texto = b64ParaTexto(b.dados.content).replace(/^data:.*$/m, `data: ${agoraBrasilia()}`);
+        arvore.push({ path: f.filename, mode: '100644', type: 'blob', content: texto });
+      } else {
+        // Fotos e outros arquivos: o mesmo conteúdo do pedido.
+        arvore.push({ path: f.filename, mode: '100644', type: 'blob', sha: f.sha });
+      }
+    }
+    const t = await gh(env, `/repos/${REPO}/git/trees`, { method: 'POST', body: { base_tree: base.dados.tree.sha, tree: arvore } });
+    if (!t.ok) return { ok: false, erro: `não consegui montar os arquivos (${t.status})` };
+    const c = await gh(env, `/repos/${REPO}/git/commits`, {
+      method: 'POST',
+      body: { message: `${p.dados.title} (#${pr})\n\nPublicado pelo robô do Telegram.`, tree: t.dados.sha, parents: [ref.dados.object.sha] },
     });
+    if (!c.ok) return { ok: false, erro: `não consegui criar o commit (${c.status})` };
+    const mover = await gh(env, `/repos/${REPO}/git/refs/heads/main`, { method: 'PATCH', body: { sha: c.dados.sha } });
+    if (mover.ok) {
+      // Fecha o pedido e a pauta (o "Closes #N" só funciona com merge).
+      await gh(env, `/repos/${REPO}/pulls/${pr}`, { method: 'PATCH', body: { state: 'closed' } });
+      const pauta = Number(String(p.dados.body || '').match(/(?:Closes|Fixes|Resolves) #(\d+)/i)?.[1]);
+      if (pauta) await gh(env, `/repos/${REPO}/issues/${pauta}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
+      return { ok: true };
+    }
+    // O main andou no meio do caminho (outra publicação, atualização dos placares): tenta de novo.
+    await new Promise((r) => setTimeout(r, 1500));
   }
+  return { ok: false, erro: 'o site mudou no meio da publicação' };
 }
 
 export async function criarIssue(env, title, body) {
