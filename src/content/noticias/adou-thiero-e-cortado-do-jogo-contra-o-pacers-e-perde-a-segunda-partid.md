@@ -4,8 +4,8 @@ titulo: "Adou Thiero está fora contra o Pacers e perde o segundo jogo seguido"
 autor: "Showtime Brasil"
 linhaFina: "O Lakers rebaixou o ala de dúvida para fora por causa de uma contusão no olho esquerdo. O jogo é à 0h de terça (22), em Brasília."
 data: 2026-12-21T18:40:00-03:00
-foto: "crypto-com-arena-interior-2024"
-legendaFoto: "Interior da Crypto.com Arena, onde o Lakers recebe o Pacers. Foto: Troutfarm27 / Wikimedia Commons"
+foto: "ajuste-7927611235-foto-1"
+legendaFoto: "Jogador do Lakers enterra com força sobre um defensor do Kings, na Crypto.com Arena. Foto: reprodução"
 tags: ["Lakers", "Adou Thiero", "Pacers", "Lesões"]
 postX: "Adou Thiero foi rebaixado para fora e não joga contra o Pacers, na terça (22), 0h de Brasília. É o segundo jogo seguido que ele perde por uma contusão no olho esquerdo."
 fontes:
