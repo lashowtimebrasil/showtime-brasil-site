@@ -1,0 +1,236 @@
+---
+// Card do pós-jogo, 1080×1350 (formato retrato do Instagram), sem imagem de jogo.
+// Abra no navegador e tire um print, ou automatize depois (Playwright numa Action).
+import Base from '../../layouts/Base.astro';
+import { posJogos } from '../../lib/dados';
+import { LAKERS_ID, diaBR } from '../../lib/espn.js';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return posJogos.filter((p) => p.concluido).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const lal = p.times.find((t: any) => t.id === LAKERS_ID);
+const adv = p.times.find((t: any) => t.id !== LAKERS_ID);
+const venceu = lal.placar > adv.placar;
+const el = p.estatisticas[lal.sigla] || {};
+const ea = p.estatisticas[adv.sigla] || {};
+const top = (p.jogadores[lal.sigla] || []).slice(0, 3);
+const linhas = [
+  ['Arremessos', `${el.fieldGoalPct}%`, `${ea.fieldGoalPct}%`],
+  ['Bolas de 3', el['threePointFieldGoalsMade-threePointFieldGoalsAttempted'], ea['threePointFieldGoalsMade-threePointFieldGoalsAttempted']],
+  ['Rebotes', el.totalRebounds, ea.totalRebounds],
+  ['Assistências', el.assists, ea.assists],
+  ['Erros', el.totalTurnovers, ea.totalTurnovers],
+];
+const dominio = SITE.url.replace(/^https?:\/\//, '');
+---
+
+<Base titulo={`Card: Lakers ${lal.placar} x ${adv.placar} ${adv.nome}`} semIndex limpo>
+  <div class="card" id="card">
+    <header>
+      <img src="/logo.png" alt="" width="110" height="110" />
+      <div>
+        <p class="tipo">Pós-jogo em números</p>
+        <p class="data">{diaBR(p.data)} · {lal.lado === 'home' ? 'em casa' : 'fora'}</p>
+      </div>
+    </header>
+
+    <p class:list={['resultado', { venceu }]}>{venceu ? 'Vitória' : 'Derrota'}</p>
+    <div class="placar">
+      <div class="t lal"><img src={lal.logo} alt="" /><span>{lal.sigla}</span></div>
+      <b class="lal">{lal.placar}</b>
+      <i>x</i>
+      <b>{adv.placar}</b>
+      <div class="t"><img src={adv.logo} alt="" /><span>{adv.sigla}</span></div>
+    </div>
+
+    <section class="destaques">
+      {top.map((j: any) => (
+        <div class="jog">
+          {j.foto && <img src={j.foto} alt="" />}
+          <strong>{j.curto}</strong>
+          <span><b>{j.pts}</b> pts · {j.reb} reb · {j.ast} ast</span>
+        </div>
+      ))}
+    </section>
+
+    <table>
+      <thead><tr><th></th><th>{lal.sigla}</th><th>{adv.sigla}</th></tr></thead>
+      <tbody>{linhas.map(([r, a, b]) => <tr><td>{r}</td><td class="lal">{a}</td><td>{b}</td></tr>)}</tbody>
+    </table>
+
+    <footer>
+      <span>Showtime <em>Brasil</em></span>
+      <span>{dominio} · @{SITE.xUsuario}</span>
+    </footer>
+  </div>
+</Base>
+
+<style>
+  :global(body.limpo) {
+    background: #0d0418;
+    margin: 0;
+  }
+  .card {
+    width: 1080px;
+    height: 1350px;
+    margin: 0 auto;
+    padding: 70px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    color: #fff;
+    background:
+      radial-gradient(900px 500px at 90% -10%, rgba(253, 185, 39, 0.28), transparent 60%),
+      radial-gradient(800px 600px at -10% 110%, rgba(85, 37, 131, 0.9), transparent 70%),
+      #1c0a30;
+    font-family: var(--corpo);
+    overflow: hidden;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+  }
+  header img {
+    border-radius: 50%;
+  }
+  .tipo {
+    margin: 0;
+    font-family: var(--titulo);
+    font-size: 64px;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .data {
+    margin: 6px 0 0;
+    font-size: 28px;
+    color: var(--dourado);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .resultado {
+    margin: 10px 0 -20px;
+    font-family: var(--titulo);
+    font-size: 150px;
+    line-height: 0.9;
+    text-transform: uppercase;
+    color: #ff6b6b;
+  }
+  .resultado.venceu {
+    color: var(--dourado);
+  }
+  .placar {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-family: var(--titulo);
+  }
+  .placar .t {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 40px;
+  }
+  .placar .t img {
+    width: 130px;
+    height: 130px;
+  }
+  .placar b {
+    font-weight: 400;
+    font-size: 190px;
+    line-height: 1;
+  }
+  .placar b.lal,
+  .placar .t.lal span {
+    color: var(--dourado);
+  }
+  .placar i {
+    font-style: normal;
+    font-size: 60px;
+    color: var(--texto-suave);
+  }
+  .destaques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+  }
+  .jog {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(253, 185, 39, 0.3);
+    border-radius: 18px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .jog img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 10px;
+    background: rgba(85, 37, 131, 0.5);
+  }
+  .jog strong {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 38px;
+    text-transform: uppercase;
+  }
+  .jog span {
+    font-size: 22px;
+    color: var(--texto-suave);
+  }
+  .jog span b {
+    color: var(--dourado);
+    font-size: 30px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 30px;
+  }
+  th {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 34px;
+    text-align: right;
+    color: var(--texto-suave);
+  }
+  td {
+    padding: 8px 0;
+    text-align: right;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  td:first-child {
+    text-align: left;
+    color: var(--texto-suave);
+  }
+  td.lal {
+    color: var(--dourado);
+    font-weight: 600;
+  }
+  footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 26px;
+    color: var(--texto-suave);
+  }
+  footer span:first-child {
+    font-family: var(--titulo);
+    font-size: 46px;
+    color: #fff;
+    text-transform: uppercase;
+  }
+  footer em {
+    font-family: var(--assinatura);
+    font-weight: 700;
+    color: var(--dourado);
+    text-transform: none;
+    font-size: 34px;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+// Página de links para a bio das redes (www.showtimebrasil.com/links).
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { SITE } from '../config';
+import { materiasPublicadas, urlNoticia } from '../lib/dados';
+
+const ultima = (await materiasPublicadas())[0];
+const links = [
+  ['Grupo do WhatsApp do Showtime', SITE.whatsappGrupo],
+  ['YouTube', SITE.redes.youtube],
+  ['Podcast no Spotify', SITE.redes.spotify],
+  ['Instagram', SITE.redes.instagram],
+  ['X', SITE.redes.x],
+  ['TikTok', SITE.redes.tiktok],
+].filter(([, u]) => u);
+---
+
+<Base titulo="Links" descricao="Todos os links do Showtime Brasil: grupo do WhatsApp, YouTube, Spotify, Instagram, X e TikTok.">
+  <div class="links container">
+    <Logo tamanho="grande" />
+    <p class="suave">{SITE.slogan}</p>
+    {import.meta.env.DEV && !SITE.whatsappGrupo && <p class="portinha">(link do grupo do Showtime entra aqui)</p>}
+    <ul>
+      <li><a class="botao" href="/ao-vivo/">Jogo ao vivo</a></li>
+      <li><a class="botao" href="/jogos/">Jogos em horário de Brasília</a></li>
+      {ultima && <li><a class="botao contorno" href={urlNoticia(ultima)}>Última matéria: {ultima.data.titulo}</a></li>}
+      {links.map(([nome, url]) => <li><a class="botao contorno" href={url} target="_blank" rel="me noopener">{nome}</a></li>)}
+    </ul>
+    {
+      SITE.laBrazucasWhatsapp ? (
+        <p class="portinha"><a href={SITE.laBrazucasWhatsapp} target="_blank" rel="noopener">Torce para outro time de LA? Grupo do LA Brazucas</a></p>
+      ) : import.meta.env.DEV ? (
+        <p class="portinha">(link do grupo do LA Brazucas entra aqui)</p>
+      ) : null
+    }
+  </div>
+</Base>
+
+<style>
+  .links {
+    max-width: 520px;
+    padding: 3rem 0;
+    text-align: center;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .botao {
+    width: 100%;
+    justify-content: center;
+    padding: 0.9rem 1rem;
+    text-transform: none;
+    letter-spacing: 0.02em;
+    font-size: 1rem;
+  }
+  .portinha,
+  .portinha a {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+    opacity: 0.7;
+  }
+</style>

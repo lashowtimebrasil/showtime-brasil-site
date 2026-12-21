@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardNoticia from '../../components/CardNoticia.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { artigosPublicados } from '../../lib/dados';
+
+const artigos = await artigosPublicados();
+---
+
+<Base titulo="Artigos sobre o Lakers" descricao="Análises, números e história do Los Angeles Lakers em português: o olhar do Showtime Brasil além da notícia do dia.">
+  <div class="container secao">
+    <h1>Artigos</h1>
+    <p class="suave intro">Análise, números e história: o Lakers além da notícia do dia.</p>
+    <Anuncio posicao="topo" />
+    {
+      artigos.length ? (
+        <div class="grade tres">{artigos.map((n) => <CardNoticia noticia={n} />)}</div>
+      ) : (
+        <p class="vazio">Os primeiros artigos chegam em breve.</p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .intro {
+    margin-top: -0.5rem;
+    max-width: 60ch;
+  }
+</style>

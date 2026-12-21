@@ -1,0 +1,22 @@
+{
+  "_comoUsar": "Números do mídia kit. Deixe null o que ainda não tiver: a linha some do site publicado. Atualize uma vez por mês.",
+  "atualizadoEm": null,
+  "seguidores": {
+    "Instagram": null,
+    "YouTube": null,
+    "X": null,
+    "TikTok": null,
+    "Spotify (podcast)": null,
+    "Grupo e Canal do WhatsApp": null
+  },
+  "alcance": {
+    "Visitas por mês no site": null,
+    "Visualizações por mês (todas as redes)": null,
+    "Ouvintes por episódio": null
+  },
+  "publico": {
+    "Faixa etária principal": null,
+    "Homens / mulheres": null,
+    "Principais estados": null
+  }
+}

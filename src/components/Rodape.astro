@@ -1,0 +1,109 @@
+---
+import { SITE } from '../config';
+import Anuncio from './Anuncio.astro';
+
+const redes = [
+  ['YouTube', SITE.redes.youtube],
+  ['Instagram', SITE.redes.instagram],
+  ['X', SITE.redes.x],
+  ['TikTok', SITE.redes.tiktok],
+  ['Spotify', SITE.redes.spotify],
+  ['Grupo do WhatsApp', SITE.whatsappGrupo],
+].filter(([, url]) => url);
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container">
+    <Anuncio posicao="rodape" />
+    <div class="rodape-grade">
+      <div>
+        <p class="rodape-marca">Showtime <span class="assinatura marca">Brasil</span></p>
+        <p class="suave">{SITE.slogan}. Fanpage independente, feita por torcedores, sem ligação oficial com o Los Angeles Lakers ou a NBA.</p>
+      </div>
+      <nav aria-label="Redes sociais">
+        <h2>Siga</h2>
+        <ul>{redes.map(([nome, url]) => <li><a href={url} rel="me noopener" target="_blank">{nome}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Institucional">
+        <h2>Showtime</h2>
+        <ul>
+          <li><a href="/sobre/">Sobre e mídia kit</a></li>
+          <li><a href="/links/">Todos os links</a></li>
+          <li><a href="/privacidade/">Privacidade</a></li>
+          <li><a href="/rss.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="rodape-fim suave pequeno">
+      © {ano} Showtime Brasil. Dados de jogos: ESPN (públicos). Horários de Brasília.
+      {
+        SITE.laBrazucasWhatsapp ? (
+          <a class="portinha" href={SITE.laBrazucasWhatsapp} rel="noopener" target="_blank">LA Brazucas</a>
+        ) : import.meta.env.DEV ? (
+          <span class="portinha">LA Brazucas (falta o link do grupo)</span>
+        ) : null
+      }
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    margin-top: 4rem;
+    padding: 2rem 0 2.5rem;
+    border-top: 3px solid var(--roxo);
+    background: #140722;
+  }
+  .rodape-grade {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 800px) {
+    .rodape-grade {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+  }
+  .rodape-marca {
+    font-family: var(--titulo);
+    font-size: 2.4rem;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin: 0;
+    line-height: 1;
+  }
+  .rodape h2 {
+    font-size: 1.3rem;
+    color: var(--dourado);
+  }
+  .rodape ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .rodape li a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .rodape li a:hover {
+    color: var(--dourado);
+  }
+  .rodape-fim {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    justify-content: space-between;
+  }
+  /* A "portinha" do LA Brazucas: discreta de propósito. */
+  .portinha {
+    color: var(--texto-suave);
+    opacity: 0.6;
+    font-size: 0.78rem;
+    text-decoration: none;
+  }
+  .portinha:hover {
+    opacity: 1;
+    color: var(--dourado);
+  }
+</style>

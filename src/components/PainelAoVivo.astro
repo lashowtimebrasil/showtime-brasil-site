@@ -1,0 +1,517 @@
+---
+// Painel do jogo do Lakers. Tudo acontece no navegador, direto da ESPN (CORS aberto):
+// sem servidor, sem Worker, sem custo.
+//   modo="completo": placar, parciais por quarto, comparação de estatísticas e destaques
+//   modo="compacto": só o placar (home)
+//   modo="barra":   faixa de placar para o OBS
+// Na página, ?jogo=<id> força um jogo específico (bom para testar com um jogo já encerrado).
+import { proximosJogos, tvBrasil } from '../lib/dados';
+
+interface Props {
+  modo?: 'completo' | 'compacto' | 'barra';
+}
+const { modo = 'completo' } = Astro.props;
+const agenda = proximosJogos(12).map((j) => ({ id: j.id, data: j.data, tv: tvBrasil(j), casa: j.casa, fora: j.fora, local: j.local }));
+---
+
+<section class:list={['painel', `painel-${modo}`]} data-painel data-modo={modo} data-agenda={JSON.stringify(agenda)} aria-live="polite">
+  <div class="painel-carregando">Carregando o jogo…</div>
+</section>
+
+<script>
+  import {
+    ESPN,
+    LAKERS_ID,
+    jogo as normalizar,
+    statusPt,
+    quandoBR,
+    diaBR,
+    ROTULOS_ESTATISTICA,
+  } from '../lib/espn.js';
+
+  type Time = { id: string; sigla: string; nome: string; logo: string; placar: number | null; recorde?: string | null; parciais?: number[] };
+
+  const esc = (s: unknown) =>
+    String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  const params = new URLSearchParams(location.search);
+  const jogoForcado = params.get('jogo');
+
+  async function json(url: string) {
+    const r = await fetch(url, { cache: 'no-store' });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    return r.json();
+  }
+
+  function contagem(iso: string) {
+    const ms = new Date(iso).getTime() - Date.now();
+    if (ms <= 0) return 'Começa já';
+    const min = Math.floor(ms / 60000);
+    const d = Math.floor(min / 1440);
+    const h = Math.floor((min % 1440) / 60);
+    const m = min % 60;
+    return `Faltam ${d ? `${d}d ` : ''}${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}min`;
+  }
+
+  function lado(t: Time, placar: string, classe: string) {
+    const lal = t.id === LAKERS_ID ? ' lal' : '';
+    return `<div class="time ${classe}${lal}">
+      <img src="${esc(t.logo)}" alt="" width="72" height="72">
+      <div class="time-nome"><strong>${esc(t.nome)}</strong>${t.recorde ? `<small>${esc(t.recorde)}</small>` : ''}</div>
+      <div class="time-placar">${placar}</div>
+    </div>`;
+  }
+
+  function cabecalho(estado: string, status: string, extra: string) {
+    const pilula =
+      estado === 'in'
+        ? '<span class="pilula aovivo">● Ao vivo</span>'
+        : estado === 'post'
+          ? '<span class="pilula final">Final</span>'
+          : '<span class="pilula proximo">Próximo jogo</span>';
+    return `<header class="painel-topo">${pilula}<span class="painel-status">${esc(status)}</span><span class="painel-extra">${extra}</span></header>`;
+  }
+
+  function parciais(casa: Time, fora: Time) {
+    const n = Math.max(casa.parciais?.length || 0, fora.parciais?.length || 0, 4);
+    const cab = Array.from({ length: n }, (_, i) => `<th>${i < 4 ? `${i + 1}º` : `P${i - 3}`}</th>`).join('');
+    const linha = (t: Time) =>
+      `<tr class="${t.id === LAKERS_ID ? 'destaque' : ''}"><td>${esc(t.sigla)}</td>${Array.from({ length: n }, (_, i) => `<td>${t.parciais?.[i] ?? '–'}</td>`).join('')}<td><strong>${t.placar ?? '–'}</strong></td></tr>`;
+    return `<div class="tabela-rolagem"><table class="tabela parciais"><thead><tr><th>Quarto</th>${cab}<th>Total</th></tr></thead><tbody>${linha(fora)}${linha(casa)}</tbody></table></div>`;
+  }
+
+  function comparacao(resumo: any, casa: Time, fora: Time) {
+    const est: Record<string, Record<string, string>> = {};
+    for (const t of resumo?.boxscore?.teams || []) {
+      est[t.team.abbreviation] = Object.fromEntries((t.statistics || []).map((s: any) => [s.name, s.displayValue]));
+    }
+    const a = est[fora.sigla];
+    const b = est[casa.sigla];
+    if (!a || !b) return '';
+    const chaves = ['fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'totalRebounds', 'assists', 'totalTurnovers', 'pointsInPaint', 'fastBreakPoints'];
+    const linhas = chaves
+      .filter((k) => a[k] !== undefined && b[k] !== undefined)
+      .map((k) => {
+        const va = parseFloat(a[k]) || 0;
+        const vb = parseFloat(b[k]) || 0;
+        const total = va + vb || 1;
+        return `<div class="barra-est">
+          <span class="${fora.id === LAKERS_ID ? 'lal' : ''}">${esc(a[k])}</span>
+          <div class="trilho"><i class="${fora.id === LAKERS_ID ? 'lal' : ''}" style="width:${(va / total) * 100}%"></i><i class="${casa.id === LAKERS_ID ? 'lal' : ''}" style="width:${(vb / total) * 100}%"></i></div>
+          <span class="${casa.id === LAKERS_ID ? 'lal' : ''}">${esc(b[k])}</span>
+          <small>${esc((ROTULOS_ESTATISTICA as any)[k] || k)}</small>
+        </div>`;
+      })
+      .join('');
+    return `<div class="comparacao"><h3>Em números</h3><div class="comparacao-cab"><span>${esc(fora.sigla)}</span><span>${esc(casa.sigla)}</span></div>${linhas}</div>`;
+  }
+
+  function destaques(resumo: any) {
+    const blocos = (resumo?.leaders || [])
+      .map((t: any) => {
+        const sigla = t.team?.abbreviation;
+        const cats = (t.leaders || [])
+          .filter((c: any) => ['points', 'rebounds', 'assists'].includes(c.name))
+          .map((c: any) => {
+            const l = c.leaders?.[0];
+            if (!l) return '';
+            const rot = { points: 'PTS', rebounds: 'REB', assists: 'AST' }[c.name as 'points'];
+            return `<li>${l.athlete?.headshot?.href ? `<img src="${esc(l.athlete.headshot.href)}" alt="" width="44" height="32" loading="lazy">` : ''}<span>${esc(l.athlete?.shortName || l.athlete?.displayName)}</span><b>${esc(String(l.displayValue).split(',')[0])}</b><small>${rot}</small></li>`;
+          })
+          .join('');
+        return `<div class="destaque-time ${t.team?.id === LAKERS_ID ? 'lal' : ''}"><h4>${esc(sigla)}</h4><ul>${cats}</ul></div>`;
+      })
+      .join('');
+    return blocos ? `<div class="destaques"><h3>Destaques</h3><div class="destaques-grade">${blocos}</div></div>` : '';
+  }
+
+  function render(el: HTMLElement, modo: string, j: any, resumo: any, tv: string) {
+    const casa: Time = j.casa;
+    const fora: Time = j.fora;
+    const pre = j.estado === 'pre';
+    const status = pre ? quandoBR(j.data) : j.estado === 'post' ? `${diaBR(j.data)}${j.periodo > 4 ? ' · com prorrogação' : ''}` : statusPt(j);
+    const extra = pre ? esc(contagem(j.data)) : esc(tv);
+
+    if (modo === 'barra') {
+      el.innerHTML = `<div class="barra">
+        <div class="barra-marca">SHOWTIME <span>Brasil</span></div>
+        <div class="barra-time ${fora.id === LAKERS_ID ? 'lal' : ''}"><img src="${esc(fora.logo)}" alt=""><span>${esc(fora.sigla)}</span><b>${pre ? '' : (fora.placar ?? '')}</b></div>
+        <div class="barra-status ${j.estado}">${esc(status)}</div>
+        <div class="barra-time casa ${casa.id === LAKERS_ID ? 'lal' : ''}"><b>${pre ? '' : (casa.placar ?? '')}</b><span>${esc(casa.sigla)}</span><img src="${esc(casa.logo)}" alt=""></div>
+      </div>`;
+      return;
+    }
+
+    const placar = (t: Time) => (pre ? '' : String(t.placar ?? '–'));
+    let html = cabecalho(j.estado, status, extra);
+    html += `<div class="placar-grande">${lado(fora, placar(fora), 'fora')}<div class="contra">${pre ? '@' : 'x'}</div>${lado(casa, placar(casa), 'casa')}</div>`;
+    html += `<p class="painel-local">${esc(j.local || '')}${pre && tv ? ` · ${esc(tv)} no Brasil` : ''}</p>`;
+    if (modo === 'completo' && !pre) {
+      html += parciais(casa, fora);
+      html += `<div class="painel-dois">${comparacao(resumo, casa, fora)}${destaques(resumo)}</div>`;
+    }
+    if (modo === 'compacto') {
+      html += `<p class="painel-link"><a href="/ao-vivo/${pre ? '' : `?jogo=${esc(j.id)}`}">${pre ? 'Painel do jogo' : 'Ver o jogo em números'} →</a></p>`;
+    }
+    el.innerHTML = html;
+  }
+
+  async function iniciar(el: HTMLElement) {
+    const modo = el.dataset.modo || 'completo';
+    const agenda: any[] = JSON.parse(el.dataset.agenda || '[]');
+    const tvDe = (id: string) => agenda.find((a) => a.id === id)?.tv || '';
+
+    // Na página do OBS existem dois painéis; só o do ?modo= escolhido consulta a ESPN.
+    if (location.pathname.startsWith('/obs')) {
+      const modoObs = params.get('modo') === 'completo' ? 'completo' : 'barra';
+      if (modo !== modoObs) return;
+    }
+
+    async function ciclo() {
+      if (!el.isConnected) return;
+      let espera = 300_000;
+      try {
+        let j: any = null;
+        let resumo: any = null;
+        if (jogoForcado) {
+          resumo = await json(`${ESPN}/summary?event=${encodeURIComponent(jogoForcado)}`);
+          const comp = resumo.header?.competitions?.[0];
+          j = normalizar({ id: jogoForcado, date: comp?.date, competitions: [{ ...comp, venue: resumo.gameInfo?.venue }] });
+        } else {
+          const sb = await json(`${ESPN}/scoreboard`);
+          const ev = (sb.events || []).find((e: any) => e.competitions?.[0]?.competitors?.some((c: any) => String(c.id) === LAKERS_ID));
+          if (ev) {
+            j = normalizar(ev);
+            if (j.estado !== 'pre' && modo === 'completo') resumo = await json(`${ESPN}/summary?event=${j.id}`);
+          }
+        }
+        // Sem jogo do Lakers hoje: mostra o próximo da agenda (gerada nas Actions).
+        if (!j) {
+          const prox = agenda.find((a) => new Date(a.data).getTime() > Date.now() - 3 * 3600e3);
+          if (!prox) {
+            el.innerHTML = '<div class="painel-carregando">Sem jogos na agenda. Volta na próxima temporada!</div>';
+            return;
+          }
+          j = { ...prox, estado: 'pre', status: 'STATUS_SCHEDULED' };
+        }
+        render(el, modo, j, resumo, tvDe(j.id));
+        el.dataset.estado = j.estado;
+        espera = j.estado === 'in' ? 15_000 : j.estado === 'pre' ? 60_000 : 600_000;
+        if (jogoForcado && j.estado === 'post') return; // jogo encerrado: não precisa repetir
+      } catch (e) {
+        if (!el.querySelector('.painel-topo, .barra')) {
+          el.innerHTML = '<div class="painel-carregando">Não deu para carregar o placar agora. Tentando de novo…</div>';
+        }
+        espera = 60_000;
+      }
+      setTimeout(ciclo, espera);
+    }
+    ciclo();
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-painel]').forEach(iniciar);
+</script>
+
+<style>
+  .painel {
+    --tam-placar: clamp(3.2rem, 9vw, 5.5rem);
+  }
+  .painel-completo,
+  .painel-compacto {
+    background:
+      radial-gradient(600px 200px at 50% 0%, rgba(253, 185, 39, 0.12), transparent 70%),
+      linear-gradient(180deg, var(--fundo-3), var(--fundo-2));
+    border: 1px solid var(--linha);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .painel-compacto {
+    --tam-placar: 3.4rem;
+  }
+  :global(.painel-carregando) {
+    padding: 2rem;
+    text-align: center;
+    color: var(--texto-suave);
+  }
+  .painel :global(.painel-topo) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .painel :global(.pilula) {
+    font-weight: 600;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+  }
+  .painel :global(.pilula.aovivo) {
+    background: #e0242b;
+    color: #fff;
+  }
+  .painel :global(.pilula.final) {
+    background: var(--branco);
+    color: var(--fundo);
+  }
+  .painel :global(.pilula.proximo) {
+    background: var(--dourado);
+    color: var(--fundo);
+  }
+  .painel :global(.painel-status) {
+    color: var(--branco);
+    font-weight: 500;
+  }
+  .painel :global(.painel-extra) {
+    margin-left: auto;
+    color: var(--dourado);
+  }
+  .painel :global(.placar-grande) {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .painel :global(.time) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .painel :global(.time.casa) {
+    grid-template-columns: auto 1fr auto;
+    direction: rtl;
+  }
+  .painel :global(.time.casa > *) {
+    direction: ltr;
+  }
+  .painel :global(.time img) {
+    width: clamp(44px, 8vw, 72px);
+    height: auto;
+  }
+  .painel :global(.time-nome) {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .painel :global(.time.casa .time-nome) {
+    text-align: right;
+  }
+  .painel :global(.time-nome strong) {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 1.7rem;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .painel :global(.time-nome small) {
+    color: var(--texto-suave);
+  }
+  .painel :global(.time-placar) {
+    font-family: var(--titulo);
+    font-size: var(--tam-placar);
+    line-height: 1;
+    color: var(--branco);
+    min-width: 2ch;
+    text-align: center;
+  }
+  .painel :global(.time.lal .time-placar),
+  .painel :global(.time.lal .time-nome strong) {
+    color: var(--dourado);
+  }
+  .painel :global(.contra) {
+    font-family: var(--titulo);
+    font-size: 1.6rem;
+    color: var(--texto-suave);
+  }
+  .painel :global(.painel-local) {
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.85rem;
+    margin: 0 0 1rem;
+  }
+  .painel :global(.painel-link) {
+    text-align: center;
+    margin: 0;
+  }
+  .painel :global(.parciais) {
+    margin-bottom: 1.25rem;
+  }
+  .painel :global(.parciais td),
+  .painel :global(.parciais th) {
+    text-align: center;
+  }
+  .painel :global(.painel-dois) {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 800px) {
+    .painel :global(.painel-dois) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .painel :global(.comparacao-cab) {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+  .painel :global(.barra-est) {
+    display: grid;
+    grid-template-columns: 3.2rem 1fr 3.2rem;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.35rem 0 0.15rem;
+  }
+  .painel :global(.barra-est > span) {
+    font-weight: 600;
+    color: var(--branco);
+  }
+  .painel :global(.barra-est > span:last-of-type) {
+    text-align: right;
+  }
+  .painel :global(.barra-est > span.lal) {
+    color: var(--dourado);
+  }
+  .painel :global(.barra-est small) {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: -0.2rem;
+  }
+  .painel :global(.trilho) {
+    display: flex;
+    gap: 3px;
+    height: 8px;
+  }
+  .painel :global(.trilho i) {
+    display: block;
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+  }
+  .painel :global(.trilho i.lal) {
+    background: var(--dourado);
+  }
+  .painel :global(.destaques-grade) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .painel :global(.destaque-time h4) {
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .painel :global(.destaque-time.lal h4) {
+    color: var(--dourado);
+  }
+  .painel :global(.destaque-time ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .painel :global(.destaque-time li) {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 0.4rem;
+    white-space: nowrap;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 0.9rem;
+  }
+  .painel :global(.destaque-time li span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .painel :global(.destaque-time li img) {
+    width: 40px;
+    height: 32px;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .painel :global(.destaque-time li b) {
+    color: var(--branco);
+    font-size: 1.1rem;
+  }
+  .painel :global(.destaque-time li small) {
+    color: var(--texto-suave);
+    font-size: 0.7rem;
+  }
+
+  /* ---------- Faixa para o OBS ---------- */
+  .painel-barra :global(.barra) {
+    display: inline-flex;
+    align-items: stretch;
+    height: 64px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    font-family: var(--titulo);
+    text-transform: uppercase;
+    background: var(--fundo);
+  }
+  .painel-barra :global(.barra-marca) {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0 1rem;
+    background: var(--roxo);
+    color: var(--branco);
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+  }
+  .painel-barra :global(.barra-marca span) {
+    font-family: var(--assinatura);
+    font-style: italic;
+    font-weight: 700;
+    text-transform: none;
+    color: var(--dourado);
+    font-size: 1.15rem;
+  }
+  .painel-barra :global(.barra-time) {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0 1rem;
+    color: var(--branco);
+    font-size: 2rem;
+  }
+  .painel-barra :global(.barra-time img) {
+    width: 42px;
+    height: 42px;
+  }
+  .painel-barra :global(.barra-time b) {
+    font-weight: 400;
+    font-size: 2.6rem;
+    min-width: 2.2ch;
+    text-align: center;
+  }
+  .painel-barra :global(.barra-time.lal) {
+    background: linear-gradient(180deg, #6a2fa3, var(--roxo));
+  }
+  .painel-barra :global(.barra-time.lal b) {
+    color: var(--dourado);
+  }
+  .painel-barra :global(.barra-status) {
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+    background: var(--dourado);
+    color: var(--fundo);
+    font-size: 1.5rem;
+    min-width: 9rem;
+    justify-content: center;
+  }
+  .painel-barra :global(.barra-status.in) {
+    background: var(--branco);
+  }
+</style>

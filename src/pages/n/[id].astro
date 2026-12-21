@@ -1,0 +1,29 @@
+---
+// Link curto: www.showtimebrasil.com/n/12/ leva para a matéria completa.
+// É o link que vai no post do X. No Cloudflare Pages, o arquivo _redirects
+// faz o mesmo com um 301 de verdade; esta página é a reserva (GitHub Pages).
+import { materiasPublicadas, urlNoticia } from '../../lib/dados';
+import { SITE } from '../../config';
+
+export async function getStaticPaths() {
+  const todas = await materiasPublicadas();
+  return todas.map((n) => ({ params: { id: String(n.data.id) }, props: { destino: urlNoticia(n), titulo: n.data.titulo } }));
+}
+const { destino, titulo } = Astro.props;
+const absoluto = `${SITE.url}${destino}`;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>{titulo}</title>
+    <link rel="canonical" href={absoluto} />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0; url=${destino}`} />
+    <script is:inline define:vars={{ destino }}>location.replace(destino);</script>
+  </head>
+  <body>
+    <p><a href={destino}>{titulo}</a></p>
+  </body>
+</html>

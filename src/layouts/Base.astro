@@ -1,0 +1,196 @@
+---
+import '../styles/global.css';
+import { SITE, NAV } from '../config';
+import Ticker from '../components/Ticker.astro';
+import Logo from '../components/Logo.astro';
+import Rodape from '../components/Rodape.astro';
+import { temEpisodioPublicado } from '../lib/dados';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  imagem?: string;
+  tipo?: 'website' | 'article';
+  jsonLd?: object | object[];
+  semIndex?: boolean;
+  publicado?: Date;
+  modificado?: Date;
+  limpo?: boolean; // sem cabeçalho, ticker e rodapé (OBS e cards)
+}
+
+const {
+  titulo,
+  descricao = SITE.descricao,
+  imagem = '/og-padrao.png',
+  tipo = 'website',
+  jsonLd,
+  semIndex = false,
+  publicado,
+  modificado,
+  limpo = false,
+} = Astro.props;
+
+const menu = (await temEpisodioPublicado()) ? NAV : NAV.filter((i) => !('soComEpisodios' in i));
+const tituloCompleto =titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: ${SITE.slogan}`;
+const canonica = new URL(Astro.url.pathname, SITE.url).toString();
+const imagemAbs = new URL(imagem, SITE.url).toString();
+const caminho = Astro.url.pathname;
+
+const ldSite = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.nome,
+  alternateName: 'Showtime Brasil Lakers',
+  url: SITE.url + '/',
+  inLanguage: 'pt-BR',
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.nome,
+    url: SITE.url + '/',
+    logo: { '@type': 'ImageObject', url: `${SITE.url}/logo.png` },
+    sameAs: Object.values(SITE.redes).filter(Boolean),
+  },
+};
+const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])].filter(Boolean);
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica} />
+    {semIndex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#1c0a30" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.nome}: notícias`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {SITE.googleVerificacao && <meta name="google-site-verification" content={SITE.googleVerificacao} />}
+    {SITE.adsense.cliente && <meta name="google-adsense-account" content={SITE.adsense.cliente} />}
+
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content={tipo} />
+    <meta property="og:title" content={titulo || tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagemAbs} />
+    {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
+    {modificado && <meta property="article:modified_time" content={modificado.toISOString()} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    {SITE.xUsuario && <meta name="twitter:site" content={`@${SITE.xUsuario}`} />}
+    <meta name="twitter:title" content={titulo || tituloCompleto} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={imagemAbs} />
+
+    {blocosLd.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} />)}
+
+    {
+      SITE.adsense.cliente && !limpo && (
+        <script
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsense.cliente}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body class:list={{ limpo }}>
+    {
+      limpo ? (
+        <slot />
+      ) : (
+        <>
+          <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+          <Ticker />
+          <header class="topo">
+            <div class="container topo-linha">
+              <a href="/" class="topo-marca" aria-label={`${SITE.nome}, página inicial`}>
+                <Logo />
+              </a>
+              <nav aria-label="Principal">
+                <ul>
+                  {menu.map((item) => (
+                    <li>
+                      <a
+                        href={item.href}
+                        aria-current={(item.href === '/' ? caminho === '/' : caminho.startsWith(item.href)) ? 'page' : undefined}
+                      >
+                        {item.texto}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </header>
+          <main id="conteudo">
+            <slot />
+          </main>
+          <Rodape />
+        </>
+      )
+    }
+  </body>
+</html>
+
+<style>
+  .topo {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(28, 10, 48, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(85, 37, 131, 0.6);
+  }
+  .topo-linha {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 64px;
+    flex-wrap: wrap;
+  }
+  .topo-marca {
+    text-decoration: none;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  nav a {
+    color: var(--texto);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.85rem;
+    font-weight: 500;
+    padding: 0.35rem 0;
+    border-bottom: 2px solid transparent;
+  }
+  nav a:hover,
+  nav a[aria-current='page'] {
+    color: var(--dourado);
+    border-bottom-color: var(--dourado);
+  }
+  @media (max-width: 700px) {
+    .topo {
+      position: static;
+    }
+    nav ul {
+      gap: 0.1rem 0.9rem;
+      padding-bottom: 0.6rem;
+    }
+  }
+  body.limpo {
+    background: transparent;
+  }
+</style>

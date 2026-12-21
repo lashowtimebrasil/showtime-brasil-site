@@ -1,0 +1,4145 @@
+{
+  "atualizado": "2026-12-20T22:58:53.202Z",
+  "temporada": "2026-27",
+  "recorde": "22-6",
+  "time": {
+    "id": "13",
+    "sigla": "LAL",
+    "nome": "Lakers",
+    "nomeCompleto": "Los Angeles Lakers",
+    "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png"
+  },
+  "jogos": [
+    {
+      "id": "401909092",
+      "data": "2026-10-22T02:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 127,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "28",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "9",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "9",
+        "sigla": "GS",
+        "nome": "Warriors",
+        "nomeCompleto": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+        "lado": "away",
+        "placar": 105,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ESPN"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909851",
+      "data": "2026-10-24T02:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 125,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "28",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "8",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "12",
+        "sigla": "LAC",
+        "nome": "Clippers",
+        "nomeCompleto": "LA Clippers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+        "lado": "away",
+        "placar": 117,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "ClipperVision"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909861",
+      "data": "2026-10-25T21:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "26",
+        "sigla": "UTAH",
+        "nome": "Jazz",
+        "nomeCompleto": "Utah Jazz",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+        "lado": "home",
+        "placar": 123,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 132,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "52",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "10",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Delta Center",
+      "cidade": "Salt Lake City, UT",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909880",
+      "data": "2026-10-28T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 129,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "41",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "8",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "22",
+        "sigla": "POR",
+        "nome": "Trail Blazers",
+        "nomeCompleto": "Portland Trail Blazers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+        "lado": "away",
+        "placar": 136,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Peacock",
+        "NBC",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909892",
+      "data": "2026-10-29T02:30Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "12",
+        "sigla": "LAC",
+        "nome": "Clippers",
+        "nomeCompleto": "LA Clippers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+        "lado": "home",
+        "placar": 87,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 103,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "23",
+            "jogador": "Q. Grimes",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "5",
+            "jogador": "Q. Grimes",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "10",
+            "jogador": "J. LaRavia",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Intuit Dome",
+      "cidade": "Inglewood, CA",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KTLA",
+        "ClipperVision"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909285",
+      "data": "2026-10-31T02:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "9",
+        "sigla": "GS",
+        "nome": "Warriors",
+        "nomeCompleto": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+        "lado": "home",
+        "placar": 112,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 95,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "37",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "5",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "13",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Chase Center",
+      "cidade": "San Francisco, CA",
+      "tvEUA": [
+        "Prime Video"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909906",
+      "data": "2026-11-02T02:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 131,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "45",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "6",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "15",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "28",
+        "sigla": "TOR",
+        "nome": "Raptors",
+        "nomeCompleto": "Toronto Raptors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+        "lado": "away",
+        "placar": 125,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909921",
+      "data": "2026-11-03T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 138,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "42",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "13",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "15",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "14",
+        "sigla": "MIA",
+        "nome": "Heat",
+        "nomeCompleto": "Miami Heat",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+        "lado": "away",
+        "placar": 117,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909934",
+      "data": "2026-11-05T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "23",
+        "sigla": "SAC",
+        "nome": "Kings",
+        "nomeCompleto": "Sacramento Kings",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+        "lado": "home",
+        "placar": 103,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 116,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "40",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "9",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Golden 1 Center",
+      "cidade": "Sacramento, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909294",
+      "data": "2026-11-07T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 124,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "53",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "5",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "22",
+        "sigla": "POR",
+        "nome": "Trail Blazers",
+        "nomeCompleto": "Portland Trail Blazers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+        "lado": "away",
+        "placar": 118,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909946",
+      "data": "2026-11-08T23:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "8",
+        "sigla": "DET",
+        "nome": "Pistons",
+        "nomeCompleto": "Detroit Pistons",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+        "lado": "home",
+        "placar": 116,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 121,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "43",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "16",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Little Caesars Arena",
+      "cidade": "Detroit, MI",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909952",
+      "data": "2026-11-10T00:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "1",
+        "sigla": "ATL",
+        "nome": "Hawks",
+        "nomeCompleto": "Atlanta Hawks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+        "lado": "home",
+        "placar": 114,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 124,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "32",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "10",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "10",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "State Farm Arena",
+      "cidade": "Atlanta, GA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909971",
+      "data": "2026-11-12T01:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "15",
+        "sigla": "MIL",
+        "nome": "Bucks",
+        "nomeCompleto": "Milwaukee Bucks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+        "lado": "home",
+        "placar": 112,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 123,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "32",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "6",
+            "jogador": "J. LaRavia",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "11",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Fiserv Forum",
+      "cidade": "Milwaukee, WI",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "MyMi",
+        "Bucks App"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909986",
+      "data": "2026-11-15T21:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "21",
+        "sigla": "PHX",
+        "nome": "Suns",
+        "nomeCompleto": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+        "lado": "home",
+        "placar": 123,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 131,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "43",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Mortgage Matchup Center",
+      "cidade": "Phoenix, AZ",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "Arizona's Family 3TV",
+        "Suns Live"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910005",
+      "data": "2026-11-18T04:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 5,
+      "relogio": "5:00",
+      "detalheEn": "Final/OT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 118,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "47",
+            "jogador": "Q. Grimes",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "8",
+            "jogador": "K. Looney",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "30",
+        "sigla": "CHA",
+        "nome": "Hornets",
+        "nomeCompleto": "Charlotte Hornets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+        "lado": "away",
+        "placar": 114,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "NBC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910017",
+      "data": "2026-11-19T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 97,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "29",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "11",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "26",
+        "sigla": "UTAH",
+        "nome": "Jazz",
+        "nomeCompleto": "Utah Jazz",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+        "lado": "away",
+        "placar": 109,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909313",
+      "data": "2026-11-21T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 106,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "25",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "9",
+            "jogador": "S. Mamukelashvili",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "23",
+        "sigla": "SAC",
+        "nome": "Kings",
+        "nomeCompleto": "Sacramento Kings",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+        "lado": "away",
+        "placar": 104,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910044",
+      "data": "2026-11-24T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 109,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "28",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "26",
+        "sigla": "UTAH",
+        "nome": "Jazz",
+        "nomeCompleto": "Utah Jazz",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+        "lado": "away",
+        "placar": 94,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909333",
+      "data": "2026-11-28T02:30Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "24",
+        "sigla": "SA",
+        "nome": "Spurs",
+        "nomeCompleto": "San Antonio Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+        "lado": "home",
+        "placar": 99,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 96,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "31",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "13",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Frost Bank Center",
+      "cidade": "San Antonio, TX",
+      "tvEUA": [
+        "Prime Video"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910051",
+      "data": "2026-11-29T21:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "29",
+        "sigla": "MEM",
+        "nome": "Grizzlies",
+        "nomeCompleto": "Memphis Grizzlies",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+        "lado": "home",
+        "placar": 95,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 103,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "38",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "6",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "16",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "FedExForum",
+      "cidade": "Memphis, TN",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MEM"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910064",
+      "data": "2026-12-01T00:30Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "10",
+        "sigla": "HOU",
+        "nome": "Rockets",
+        "nomeCompleto": "Houston Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+        "lado": "home",
+        "placar": 110,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 105,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "26",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Toyota Center (Houston)",
+      "cidade": "Houston, TX",
+      "tvEUA": [
+        "NBCSN"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910081",
+      "data": "2026-12-03T01:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "3",
+        "sigla": "NO",
+        "nome": "Pelicans",
+        "nomeCompleto": "New Orleans Pelicans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+        "lado": "home",
+        "placar": 123,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 129,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "45",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "11",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Smoothie King Center",
+      "cidade": "New Orleans, LA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401937101",
+      "data": "2026-12-07T00:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "25",
+        "sigla": "OKC",
+        "nome": "Thunder",
+        "nomeCompleto": "Oklahoma City Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+        "lado": "home",
+        "placar": 113,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 117,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "27",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "11",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Paycom Center",
+      "cidade": "Oklahoma City, OK",
+      "tvEUA": [
+        "KSBI",
+        "Thunder App",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401937115",
+      "data": "2026-12-11T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 119,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "34",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "26",
+        "sigla": "UTAH",
+        "nome": "Jazz",
+        "nomeCompleto": "Utah Jazz",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+        "lado": "away",
+        "placar": 120,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KJZZ-TV",
+        "Jazz+"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910114",
+      "data": "2026-12-15T03:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": 111,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "31",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "10",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "10",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "fora": {
+        "id": "3",
+        "sigla": "NO",
+        "nome": "Pelicans",
+        "nomeCompleto": "New Orleans Pelicans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+        "lado": "away",
+        "placar": 103,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910129",
+      "data": "2026-12-17T02:47Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "16",
+        "sigla": "MIN",
+        "nome": "Timberwolves",
+        "nomeCompleto": "Minnesota Timberwolves",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+        "lado": "home",
+        "placar": 118,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 121,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "42",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "12",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Target Center",
+      "cidade": "Minneapolis, MN",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MIN"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910142",
+      "data": "2026-12-19T01:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "16",
+        "sigla": "MIN",
+        "nome": "Timberwolves",
+        "nomeCompleto": "Minnesota Timberwolves",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+        "lado": "home",
+        "placar": 116,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 131,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "42",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "11",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Target Center",
+      "cidade": "Minneapolis, MN",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910148",
+      "data": "2026-12-20T02:00Z",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
+      "casa": {
+        "id": "7",
+        "sigla": "DEN",
+        "nome": "Nuggets",
+        "nomeCompleto": "Denver Nuggets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+        "lado": "home",
+        "placar": 106,
+        "venceu": false,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": 114,
+        "venceu": true,
+        "parciais": [],
+        "recorde": null,
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "27",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "13",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
+      },
+      "local": "Ball Arena",
+      "cidade": "Denver, CO",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910167",
+      "data": "2026-12-22T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/21 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "11",
+        "sigla": "IND",
+        "nome": "Pacers",
+        "nomeCompleto": "Indiana Pacers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN IND"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910184",
+      "data": "2026-12-24T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/23 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "7",
+        "sigla": "DEN",
+        "nome": "Nuggets",
+        "nomeCompleto": "Denver Nuggets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401909099",
+      "data": "2026-12-25T22:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/25 - 5:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "20",
+        "sigla": "PHI",
+        "nome": "76ers",
+        "nomeCompleto": "Philadelphia 76ers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ABC",
+        "ESPN"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910206",
+      "data": "2026-12-28T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/27 - 9:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "29",
+        "sigla": "MEM",
+        "nome": "Grizzlies",
+        "nomeCompleto": "Memphis Grizzlies",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MEM"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910219",
+      "data": "2026-12-30T03:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/29 - 10:30 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "10",
+        "sigla": "HOU",
+        "nome": "Rockets",
+        "nomeCompleto": "Houston Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBC",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910232",
+      "data": "2027-01-01T01:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/31 - 8:00 PM EST",
+      "casa": {
+        "id": "3",
+        "sigla": "NO",
+        "nome": "Pelicans",
+        "nomeCompleto": "New Orleans Pelicans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Smoothie King Center",
+      "cidade": "New Orleans, LA",
+      "tvEUA": [
+        "NBA League Pass",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "GCSEN",
+        "Pelicans.com"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910246",
+      "data": "2027-01-03T01:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/2 - 8:00 PM EST",
+      "casa": {
+        "id": "4",
+        "sigla": "CHI",
+        "nome": "Bulls",
+        "nomeCompleto": "Chicago Bulls",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "United Center",
+      "cidade": "Chicago, IL",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910254",
+      "data": "2027-01-04T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/3 - 7:00 PM EST",
+      "casa": {
+        "id": "28",
+        "sigla": "TOR",
+        "nome": "Raptors",
+        "nomeCompleto": "Toronto Raptors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Scotiabank Arena",
+      "cidade": "Toronto, ON",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910268",
+      "data": "2027-01-06T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/5 - 7:00 PM EST",
+      "casa": {
+        "id": "27",
+        "sigla": "WSH",
+        "nome": "Wizards",
+        "nomeCompleto": "Washington Wizards",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Capital One Arena",
+      "cidade": "Washington, DC",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "MNMT"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910289",
+      "data": "2027-01-08T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/7 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "2",
+        "sigla": "BOS",
+        "nome": "Celtics",
+        "nomeCompleto": "Boston Celtics",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910297",
+      "data": "2027-01-09T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/8 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "8",
+        "sigla": "DET",
+        "nome": "Pistons",
+        "nomeCompleto": "Detroit Pistons",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910318",
+      "data": "2027-01-12T03:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/11 - 10:30 PM EST",
+      "casa": {
+        "id": "12",
+        "sigla": "LAC",
+        "nome": "Clippers",
+        "nomeCompleto": "LA Clippers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Intuit Dome",
+      "cidade": "Inglewood, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "ClipperVision"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910333",
+      "data": "2027-01-14T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/13 - 10:00 PM EST",
+      "casa": {
+        "id": "22",
+        "sigla": "POR",
+        "nome": "Trail Blazers",
+        "nomeCompleto": "Portland Trail Blazers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Moda Center",
+      "cidade": "Portland, OR",
+      "tvEUA": [
+        "KUNP 16",
+        "Spectrum Sports Net",
+        "BlazerVision",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910341",
+      "data": "2027-01-15T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/14 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "19",
+        "sigla": "ORL",
+        "nome": "Magic",
+        "nomeCompleto": "Orlando Magic",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBA TV",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910364",
+      "data": "2027-01-18T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/17 - 9:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "15",
+        "sigla": "MIL",
+        "nome": "Bucks",
+        "nomeCompleto": "Milwaukee Bucks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "MyMi",
+        "Bucks App"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910374",
+      "data": "2027-01-20T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/19 - 10:00 PM EST",
+      "casa": {
+        "id": "23",
+        "sigla": "SAC",
+        "nome": "Kings",
+        "nomeCompleto": "Sacramento Kings",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Golden 1 Center",
+      "cidade": "Sacramento, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910388",
+      "data": "2027-01-22T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/21 - 10:00 PM EST",
+      "casa": {
+        "id": "9",
+        "sigla": "GS",
+        "nome": "Warriors",
+        "nomeCompleto": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Chase Center",
+      "cidade": "San Francisco, CA",
+      "tvEUA": [
+        "Prime Video"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910398",
+      "data": "2027-01-23T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/22 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "23",
+        "sigla": "SAC",
+        "nome": "Kings",
+        "nomeCompleto": "Sacramento Kings",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910408",
+      "data": "2027-01-24T21:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/24 - 4:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "27",
+        "sigla": "WSH",
+        "nome": "Wizards",
+        "nomeCompleto": "Washington Wizards",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "MNMT"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910427",
+      "data": "2027-01-27T04:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/26 - 11:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "25",
+        "sigla": "OKC",
+        "nome": "Thunder",
+        "nomeCompleto": "Oklahoma City Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBC",
+        "Spectrum Sports Net",
+        "KSBI",
+        "Spectrum Sports Net +",
+        "Thunder App"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910437",
+      "data": "2027-01-29T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/28 - 7:00 PM EST",
+      "casa": {
+        "id": "11",
+        "sigla": "IND",
+        "nome": "Pacers",
+        "nomeCompleto": "Indiana Pacers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Gainbridge Fieldhouse",
+      "cidade": "Indianapolis, IN",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910457",
+      "data": "2027-01-31T01:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/30 - 8:30 PM EST",
+      "casa": {
+        "id": "18",
+        "sigla": "NY",
+        "nome": "Knicks",
+        "nomeCompleto": "New York Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Madison Square Garden",
+      "cidade": "New York, NY",
+      "tvEUA": [
+        "ABC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910464",
+      "data": "2027-02-01T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "1/31 - 7:00 PM EST",
+      "casa": {
+        "id": "30",
+        "sigla": "CHA",
+        "nome": "Hornets",
+        "nomeCompleto": "Charlotte Hornets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Spectrum Center",
+      "cidade": "Charlotte, NC",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN CHA"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910477",
+      "data": "2027-02-03T01:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/2 - 8:00 PM EST",
+      "casa": {
+        "id": "2",
+        "sigla": "BOS",
+        "nome": "Celtics",
+        "nomeCompleto": "Boston Celtics",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "TD Garden",
+      "cidade": "Boston, MA",
+      "tvEUA": [
+        "NBC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910489",
+      "data": "2027-02-05T00:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/4 - 7:30 PM EST",
+      "casa": {
+        "id": "17",
+        "sigla": "BKN",
+        "nome": "Nets",
+        "nomeCompleto": "Brooklyn Nets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Barclays Center",
+      "cidade": "Brooklyn, NY",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN (YES)"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910511",
+      "data": "2027-02-07T01:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/6 - 8:30 PM EST",
+      "casa": {
+        "id": "24",
+        "sigla": "SA",
+        "nome": "Spurs",
+        "nomeCompleto": "San Antonio Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Frost Bank Center",
+      "cidade": "San Antonio, TX",
+      "tvEUA": [
+        "ABC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910527",
+      "data": "2027-02-09T02:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/8 - 9:30 PM EST",
+      "casa": {
+        "id": "21",
+        "sigla": "PHX",
+        "nome": "Suns",
+        "nomeCompleto": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Mortgage Matchup Center",
+      "cidade": "Phoenix, AZ",
+      "tvEUA": [
+        "NBCSN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910544",
+      "data": "2027-02-11T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/10 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "12",
+        "sigla": "LAC",
+        "nome": "Clippers",
+        "nomeCompleto": "LA Clippers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KTLA",
+        "ClipperVision"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910559",
+      "data": "2027-02-13T03:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/12 - 10:30 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "7",
+        "sigla": "DEN",
+        "nome": "Nuggets",
+        "nomeCompleto": "Denver Nuggets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910580",
+      "data": "2027-02-17T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/16 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "4",
+        "sigla": "CHI",
+        "nome": "Bulls",
+        "nomeCompleto": "Chicago Bulls",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910598",
+      "data": "2027-02-19T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/18 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "10",
+        "sigla": "HOU",
+        "nome": "Rockets",
+        "nomeCompleto": "Houston Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910615",
+      "data": "2027-02-27T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/26 - 10:00 PM EST",
+      "casa": {
+        "id": "7",
+        "sigla": "DEN",
+        "nome": "Nuggets",
+        "nomeCompleto": "Denver Nuggets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Ball Arena",
+      "cidade": "Denver, CO",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910624",
+      "data": "2027-02-28T20:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "2/28 - 3:30 PM EST",
+      "casa": {
+        "id": "6",
+        "sigla": "DAL",
+        "nome": "Mavericks",
+        "nomeCompleto": "Dallas Mavericks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "American Airlines Center",
+      "cidade": "Dallas, TX",
+      "tvEUA": [
+        "ABC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910639",
+      "data": "2027-03-03T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/2 - 7:00 PM EST",
+      "casa": {
+        "id": "19",
+        "sigla": "ORL",
+        "nome": "Magic",
+        "nomeCompleto": "Orlando Magic",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Kia Center",
+      "cidade": "Orlando, FL",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910656",
+      "data": "2027-03-05T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/4 - 7:00 PM EST",
+      "casa": {
+        "id": "20",
+        "sigla": "PHI",
+        "nome": "76ers",
+        "nomeCompleto": "Philadelphia 76ers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Xfinity Mobile Arena",
+      "cidade": "Philadelphia, PA",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910673",
+      "data": "2027-03-07T01:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/6 - 8:30 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "25",
+        "sigla": "OKC",
+        "nome": "Thunder",
+        "nomeCompleto": "Oklahoma City Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ABC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910680",
+      "data": "2027-03-08T03:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/7 - 10:30 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "17",
+        "sigla": "BKN",
+        "nome": "Nets",
+        "nomeCompleto": "Brooklyn Nets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN (YES)"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910711",
+      "data": "2027-03-12T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/11 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "18",
+        "sigla": "NY",
+        "nome": "Knicks",
+        "nomeCompleto": "New York Knicks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Prime Video"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910718",
+      "data": "2027-03-13T03:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/12 - 10:00 PM EST",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "5",
+        "sigla": "CLE",
+        "nome": "Cavaliers",
+        "nomeCompleto": "Cleveland Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN CLE"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910733",
+      "data": "2027-03-15T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/14 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "9",
+        "sigla": "GS",
+        "nome": "Warriors",
+        "nomeCompleto": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910747",
+      "data": "2027-03-17T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/16 - 10:00 PM EDT",
+      "casa": {
+        "id": "22",
+        "sigla": "POR",
+        "nome": "Trail Blazers",
+        "nomeCompleto": "Portland Trail Blazers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Moda Center",
+      "cidade": "Portland, OR",
+      "tvEUA": [
+        "KUNP 16",
+        "Spectrum Sports Net",
+        "BlazerVision",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910755",
+      "data": "2027-03-18T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/17 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "21",
+        "sigla": "PHX",
+        "nome": "Suns",
+        "nomeCompleto": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "Arizona's Family 3TV",
+        "Suns Live"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910770",
+      "data": "2027-03-20T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/19 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "1",
+        "sigla": "ATL",
+        "nome": "Hawks",
+        "nomeCompleto": "Atlanta Hawks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910785",
+      "data": "2027-03-22T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/21 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "6",
+        "sigla": "DAL",
+        "nome": "Mavericks",
+        "nomeCompleto": "Dallas Mavericks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910796",
+      "data": "2027-03-24T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/23 - 8:00 PM EDT",
+      "casa": {
+        "id": "14",
+        "sigla": "MIA",
+        "nome": "Heat",
+        "nomeCompleto": "Miami Heat",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Kaseya Center",
+      "cidade": "Miami, FL",
+      "tvEUA": [
+        "NBC",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910811",
+      "data": "2027-03-25T23:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/25 - 7:00 PM EDT",
+      "casa": {
+        "id": "5",
+        "sigla": "CLE",
+        "nome": "Cavaliers",
+        "nomeCompleto": "Cleveland Cavaliers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Rocket Arena",
+      "cidade": "Cleveland, OH",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN CLE"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910833",
+      "data": "2027-03-28T19:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/28 - 3:00 PM EDT",
+      "casa": {
+        "id": "10",
+        "sigla": "HOU",
+        "nome": "Rockets",
+        "nomeCompleto": "Houston Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Toyota Center (Houston)",
+      "cidade": "Houston, TX",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910851",
+      "data": "2027-03-31T00:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "3/30 - 8:00 PM EDT",
+      "casa": {
+        "id": "29",
+        "sigla": "MEM",
+        "nome": "Grizzlies",
+        "nomeCompleto": "Memphis Grizzlies",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "FedExForum",
+      "cidade": "Memphis, TN",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MEM"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910867",
+      "data": "2027-04-02T01:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/1 - 9:30 PM EDT",
+      "casa": {
+        "id": "25",
+        "sigla": "OKC",
+        "nome": "Thunder",
+        "nomeCompleto": "Oklahoma City Thunder",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "Paycom Center",
+      "cidade": "Oklahoma City, OK",
+      "tvEUA": [
+        "Prime Video",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910894",
+      "data": "2027-04-05T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/4 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "24",
+        "sigla": "SA",
+        "nome": "Spurs",
+        "nomeCompleto": "San Antonio Spurs",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "NBC"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910906",
+      "data": "2027-04-07T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/6 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "6",
+        "sigla": "DAL",
+        "nome": "Mavericks",
+        "nomeCompleto": "Dallas Mavericks",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "KFAA-TV",
+        "MavsTV"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910916",
+      "data": "2027-04-08T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/7 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "16",
+        "sigla": "MIN",
+        "nome": "Timberwolves",
+        "nomeCompleto": "Minnesota Timberwolves",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "ESPN",
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "DAZN MIN"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910934",
+      "data": "2027-04-10T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/9 - 10:00 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "16",
+        "sigla": "MIN",
+        "nome": "Timberwolves",
+        "nomeCompleto": "Minnesota Timberwolves",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +"
+      ],
+      "temporadaTipo": 2
+    },
+    {
+      "id": "401910951",
+      "data": "2027-04-12T00:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "4/11 - 8:30 PM EDT",
+      "casa": {
+        "id": "13",
+        "sigla": "LAL",
+        "nome": "Lakers",
+        "nomeCompleto": "Los Angeles Lakers",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+        "lado": "home",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "fora": {
+        "id": "21",
+        "sigla": "PHX",
+        "nome": "Suns",
+        "nomeCompleto": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+        "lado": "away",
+        "placar": null,
+        "venceu": null,
+        "parciais": [],
+        "recorde": null,
+        "lideres": []
+      },
+      "local": "crypto.com Arena",
+      "cidade": "Los Angeles, CA",
+      "tvEUA": [
+        "Spectrum Sports Net",
+        "Spectrum Sports Net +",
+        "Suns Live",
+        "Arizona's Family 3TV"
+      ],
+      "temporadaTipo": 2
+    }
+  ]
+}

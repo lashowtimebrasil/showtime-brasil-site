@@ -1,0 +1,196 @@
+---
+import Base from '../../layouts/Base.astro';
+import Classificacao from '../../components/Classificacao.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { lakers, proximosJogos, tvBrasil, resultadoLakers, posJogoDe, carimbo } from '../../lib/dados';
+import { ladoLakers, diaBR, horaBR, fmtBR } from '../../lib/espn.js';
+import { SITE } from '../../config';
+
+const proximos = proximosJogos(100);
+const concluidos = lakers.jogos.filter((j) => j.concluido).reverse();
+
+// Mês a mês (em Brasília)
+const porMes = new Map<string, typeof proximos>();
+for (const j of proximos) {
+  const mes = fmtBR(j.data, { month: 'long', year: 'numeric' });
+  if (!porMes.has(mes)) porMes.set(mes, []);
+  porMes.get(mes)!.push(j);
+}
+
+// Dados estruturados SportsEvent para os próximos 10 jogos (ajuda no Google)
+const ld = proximos.slice(0, 10).map((j) => ({
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${j.fora.nomeCompleto} x ${j.casa.nomeCompleto}`,
+  startDate: j.data,
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  sport: 'Basketball',
+  location: { '@type': 'Place', name: j.local || 'A definir', address: j.cidade || undefined },
+  homeTeam: { '@type': 'SportsTeam', name: j.casa.nomeCompleto },
+  awayTeam: { '@type': 'SportsTeam', name: j.fora.nomeCompleto },
+  competitor: [
+    { '@type': 'SportsTeam', name: j.casa.nomeCompleto },
+    { '@type': 'SportsTeam', name: j.fora.nomeCompleto },
+  ],
+  url: `${SITE.url}/jogos/`,
+}));
+---
+
+<Base
+  titulo="Jogos do Lakers em horário de Brasília"
+  descricao={`Agenda completa do Los Angeles Lakers na temporada ${lakers.temporada} em horário de Brasília, onde assistir no Brasil, resultados e classificação.`}
+  jsonLd={ld}
+>
+  <div class="container secao">
+    <span class="chapeu">Temporada {lakers.temporada} · campanha {lakers.recorde}</span>
+    <h1>Jogos do Lakers</h1>
+    <p class="suave">
+      Todos os horários são de Brasília. A transmissão no Brasil é confirmada jogo a jogo; sem confirmação, vale o NBA League Pass. Agenda e resultados se atualizam
+      sozinhos (última atualização: {carimbo(lakers.atualizado)}).
+    </p>
+
+    <div class="grade com-lateral">
+      <div>
+        <h2>Próximos jogos</h2>
+        {
+          [...porMes.entries()].map(([mes, jogos]) => (
+            <section class="mes">
+              <h3>{mes}</h3>
+              <ul class="lista">
+                {jogos.map((j) => {
+                  const { adversario, emCasa } = ladoLakers(j);
+                  return (
+                    <li>
+                      <time datetime={j.data}>
+                        <span>{diaBR(j.data)}</span>
+                        <b>{horaBR(j.data)}</b>
+                      </time>
+                      <span class="adv">
+                        <img class="escudo" src={adversario.logo} alt="" width="30" height="30" loading="lazy" />
+                        <span>
+                          {emCasa ? 'x' : '@'} {adversario.nomeCompleto}
+                          <small>{emCasa ? 'em casa' : 'fora'} · {j.local}</small>
+                        </span>
+                      </span>
+                      <span class="tv">{tvBrasil(j)}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))
+        }
+        <Anuncio posicao="meioDaPagina" />
+
+        <h2 id="resultados">Resultados</h2>
+        <ul class="lista">
+          {
+            concluidos.map((j) => {
+              const r = resultadoLakers(j);
+              return (
+                <li>
+                  <time datetime={j.data}>
+                    <span>{diaBR(j.data)}</span>
+                  </time>
+                  <span class="adv">
+                    <img class="escudo" src={r.a.logo} alt="" width="30" height="30" loading="lazy" />
+                    <span>
+                      {r.emCasa ? 'x' : '@'} {r.a.nomeCompleto}
+                    </span>
+                  </span>
+                  <span class="tv">
+                    <span class={r.venceu ? 'v' : 'd'}>{r.venceu ? 'V' : 'D'}</span> <b>{r.placar}</b>
+                    {posJogoDe(j.id) && (
+                      <>
+                        {' '}
+                        · <a href={`/jogos/${j.id}/`}>números</a>
+                      </>
+                    )}
+                  </span>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+      <aside id="classificacao" class="lateral">
+        <Classificacao completa />
+        <Classificacao conferencia="leste" completa />
+        <Anuncio posicao="lateral" formato="rectangle" />
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .mes h3 {
+    color: var(--dourado);
+    margin-top: 1.5rem;
+    font-size: 1.5rem;
+  }
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .lista li {
+    display: grid;
+    grid-template-columns: 6rem 1fr auto;
+    gap: 0.8rem;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  time {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+  time b {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 1.7rem;
+    color: var(--dourado);
+  }
+  .adv {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--branco);
+  }
+  .adv small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+  }
+  .tv {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    text-align: right;
+  }
+  .tv b {
+    color: var(--branco);
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 1.4rem;
+  }
+  .lateral {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  @media (max-width: 600px) {
+    .lista li {
+      grid-template-columns: 4.6rem 1fr;
+    }
+    .tv {
+      grid-column: 2;
+      text-align: left;
+      margin-top: -0.4rem;
+    }
+  }
+</style>

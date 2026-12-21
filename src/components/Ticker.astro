@@ -1,0 +1,238 @@
+---
+// Barra rolante com os placares da rodada da NBA e as últimas notícias.
+// Na publicação já vem preenchida (dados das Actions); no navegador, se atualiza sozinha
+// direto da ESPN a cada 60 s (20 s com jogo rolando).
+import { placares, noticiasPublicadas, urlNoticia } from '../lib/dados';
+import { statusPt, LAKERS_ID, escudoPequeno } from '../lib/espn.js';
+
+const noticias = (await noticiasPublicadas()).slice(0, 5);
+const jogos = [...placares.jogos].sort(
+  (a, b) => Number(b.casa.id === LAKERS_ID || b.fora.id === LAKERS_ID) - Number(a.casa.id === LAKERS_ID || a.fora.id === LAKERS_ID),
+);
+---
+
+<div class="ticker" data-ticker>
+  <a class="ticker-rotulo" href="/ao-vivo/">
+    <span class="ponto" aria-hidden="true"></span>
+    <span data-ticker-rotulo>Rodada NBA</span>
+  </a>
+  <div class="ticker-janela">
+    <div class="ticker-trilho" data-trilho>
+      <ul class="ticker-itens" data-itens>
+        {
+          jogos.map((j) => (
+            <li class:list={['placar', { lal: j.casa.id === LAKERS_ID || j.fora.id === LAKERS_ID, aovivo: j.estado === 'in' }]} data-placar>
+              <img class="escudo-mini" src={escudoPequeno(j.fora.sigla)} alt={j.fora.nome} title={j.fora.nomeCompleto} width="22" height="22" decoding="async" />
+              <b>{j.estado === 'pre' ? '' : j.fora.placar}</b>
+              <span class="x">{j.estado === 'pre' ? '@' : 'x'}</span>
+              <b>{j.estado === 'pre' ? '' : j.casa.placar}</b>
+              <img class="escudo-mini" src={escudoPequeno(j.casa.sigla)} alt={j.casa.nome} title={j.casa.nomeCompleto} width="22" height="22" decoding="async" />
+              <em>{statusPt(j)}</em>
+            </li>
+          ))
+        }
+        {
+          noticias.map((n) => (
+            <li class="noticia" data-noticia>
+              <a href={urlNoticia(n)}>{n.data.titulo}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { ESPN, LAKERS_ID, jogo, statusPt, escudoPequeno } from '../lib/espn.js';
+
+  const escudo = (t: any) =>
+    `<img class="escudo-mini" src="${escudoPequeno(t.sigla)}" alt="${esc(t.nome)}" title="${esc(t.nomeCompleto)}" width="22" height="22" decoding="async">`;
+
+  const raiz = document.querySelector<HTMLElement>('[data-ticker]');
+  const trilho = raiz?.querySelector<HTMLElement>('[data-trilho]');
+  const lista = raiz?.querySelector<HTMLUListElement>('[data-itens]');
+  const rotulo = raiz?.querySelector<HTMLElement>('[data-ticker-rotulo]');
+
+  const esc = (s: unknown) =>
+    String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function montarClone() {
+    if (!trilho || !lista) return;
+    trilho.querySelectorAll('[data-clone]').forEach((n) => n.remove());
+    const clone = lista.cloneNode(true) as HTMLElement;
+    clone.removeAttribute('data-itens');
+    clone.setAttribute('data-clone', '');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a').forEach((a) => a.setAttribute('tabindex', '-1'));
+    trilho.appendChild(clone);
+    // Velocidade constante (~70 px/s), qualquer que seja o tamanho da lista.
+    const largura = lista.scrollWidth;
+    trilho.style.setProperty('--duracao', `${Math.max(20, largura / 70)}s`);
+  }
+
+  async function atualizar(): Promise<number> {
+    try {
+      const r = await fetch(`${ESPN}/scoreboard`, { cache: 'no-store' });
+      if (!r.ok) throw new Error(String(r.status));
+      const sb = await r.json();
+      const jogos = (sb.events || []).map(jogo);
+      const temLakers = (j: any) => j.casa?.id === LAKERS_ID || j.fora?.id === LAKERS_ID;
+      jogos.sort((a: any, b: any) => Number(temLakers(b)) - Number(temLakers(a)));
+      const html = jogos
+        .map((j: any) => {
+          const pre = j.estado === 'pre';
+          const cls = ['placar', temLakers(j) ? 'lal' : '', j.estado === 'in' ? 'aovivo' : ''].join(' ');
+          return `<li class="${cls}" data-placar>${escudo(j.fora)}<b>${pre ? '' : esc(j.fora.placar)}</b><span class="x">${pre ? '@' : 'x'}</span><b>${pre ? '' : esc(j.casa.placar)}</b>${escudo(j.casa)}<em>${esc(statusPt(j))}</em></li>`;
+        })
+        .join('');
+      if (lista) {
+        lista.querySelectorAll('[data-placar]').forEach((n) => n.remove());
+        lista.insertAdjacentHTML('afterbegin', html);
+        montarClone();
+      }
+      const aoVivo = jogos.some((j: any) => j.estado === 'in');
+      raiz?.classList.toggle('tem-aovivo', aoVivo);
+      if (rotulo) rotulo.textContent = aoVivo ? 'Ao vivo' : 'Rodada NBA';
+      return aoVivo ? 20_000 : 60_000;
+    } catch {
+      return 120_000; // ESPN fora do ar: mantém o que veio na publicação
+    }
+  }
+
+  async function ciclo() {
+    const espera = await atualizar();
+    setTimeout(ciclo, document.hidden ? Math.max(espera, 120_000) : espera);
+  }
+
+  montarClone();
+  ciclo();
+</script>
+
+<style>
+  .ticker {
+    display: flex;
+    align-items: stretch;
+    background: #120620;
+    border-bottom: 1px solid var(--linha);
+    font-size: 0.85rem;
+    height: 36px;
+    overflow: hidden;
+  }
+  .ticker-rotulo {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0 0.9rem;
+    background: var(--roxo);
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    z-index: 1;
+    box-shadow: 6px 0 12px #120620;
+  }
+  .ponto {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dourado);
+  }
+  .tem-aovivo .ponto {
+    background: #ff3b3b;
+    animation: pisca 1.2s infinite;
+  }
+  @keyframes pisca {
+    50% {
+      opacity: 0.25;
+    }
+  }
+  .ticker-janela {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+  }
+  .ticker-trilho {
+    display: flex;
+    width: max-content;
+    animation: rolar var(--duracao, 60s) linear infinite;
+  }
+  .ticker:hover .ticker-trilho,
+  .ticker:focus-within .ticker-trilho {
+    animation-play-state: paused;
+  }
+  @keyframes rolar {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticker-trilho {
+      animation: none;
+    }
+    .ticker-janela {
+      overflow-x: auto;
+    }
+  }
+  :global(.ticker-itens) {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    height: 36px;
+  }
+  :global(.ticker-itens li) {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 1.1rem;
+    white-space: nowrap;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--texto);
+  }
+  :global(.ticker-itens .escudo-mini) {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    flex: none;
+  }
+  :global(.ticker-itens li.placar b) {
+    color: var(--branco);
+    font-weight: 600;
+  }
+  :global(.ticker-itens li.placar .x) {
+    color: var(--texto-suave);
+  }
+  :global(.ticker-itens li.placar em) {
+    font-style: normal;
+    color: var(--texto-suave);
+    font-size: 0.75rem;
+    margin-left: 0.25rem;
+  }
+  :global(.ticker-itens li.lal) {
+    background: rgba(85, 37, 131, 0.45);
+  }
+  :global(.ticker-itens li.lal span) {
+    color: var(--dourado);
+    font-weight: 600;
+  }
+  :global(.ticker-itens li.aovivo em) {
+    color: #ff6b6b;
+  }
+  :global(.ticker-itens li.noticia a) {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  :global(.ticker-itens li.noticia a::before) {
+    content: '★ ';
+    color: var(--dourado);
+  }
+  :global(.ticker-itens li.noticia a:hover) {
+    color: var(--dourado);
+  }
+</style>

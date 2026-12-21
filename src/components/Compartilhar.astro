@@ -1,0 +1,73 @@
+---
+import { intentX, intentWhatsApp } from '../lib/dados';
+import { SITE } from '../config';
+
+interface Props {
+  texto: string;
+  url: string; // de preferência o link curto
+  postX?: string; // texto pronto para o X (só aparece no npm run dev, para o Pedro)
+}
+const { texto, url, postX } = Astro.props;
+const via = SITE.xUsuario ? ` via @${SITE.xUsuario}` : '';
+const textoPost = postX || texto;
+const tamanho = textoPost.length + 1 + 23; // o X conta todo link como 23 caracteres
+---
+
+<div class="compartilhar">
+  <span class="suave pequeno">Compartilhe:</span>
+  <a class="botao contorno" href={intentX(`${texto}${via}`, url)} target="_blank" rel="noopener">Postar no X</a>
+  <a class="botao contorno" href={intentWhatsApp(texto, url)} target="_blank" rel="noopener">WhatsApp</a>
+  <button class="botao contorno" type="button" data-copiar={url}>Copiar link</button>
+</div>
+
+{
+  import.meta.env.DEV && (
+    <div class="post-pronto">
+      <strong>Post pronto para o X (só você vê isto)</strong>
+      <p>
+        {textoPost} <span class="dourado">{url}</span>
+      </p>
+      <p class="pequeno suave">{tamanho} de 280 caracteres.</p>
+      <a class="botao" href={intentX(textoPost, url)} target="_blank" rel="noopener">
+        Abrir o post no X
+      </a>
+    </div>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copiar]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(b.dataset.copiar || '');
+        const antes = b.textContent;
+        b.textContent = 'Copiado!';
+        setTimeout(() => (b.textContent = antes), 1500);
+      } catch {}
+    }),
+  );
+</script>
+
+<style>
+  .compartilhar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+  }
+  .compartilhar .botao {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.8rem;
+  }
+  .post-pronto {
+    margin: 1rem 0 2rem;
+    padding: 1rem 1.2rem;
+    border: 2px dashed #ff9f1c;
+    border-radius: var(--raio);
+    background: rgba(255, 159, 28, 0.08);
+  }
+  .post-pronto p {
+    margin: 0.5rem 0;
+  }
+</style>

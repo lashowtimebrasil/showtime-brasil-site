@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PainelAoVivo from '../components/PainelAoVivo.astro';
+import ProximosJogos from '../components/ProximosJogos.astro';
+import Anuncio from '../components/Anuncio.astro';
+---
+
+<Base
+  titulo="Lakers ao vivo: placar, parciais e números do jogo"
+  descricao="Acompanhe o jogo do Los Angeles Lakers ao vivo: placar, quarto a quarto, comparação de estatísticas e destaques, atualizado sozinho a cada 15 segundos."
+>
+  <div class="container secao">
+    <span class="chapeu">Atualiza sozinho a cada 15 segundos durante o jogo</span>
+    <h1>Lakers ao vivo</h1>
+    <div class="grade com-lateral">
+      <div>
+        <PainelAoVivo modo="completo" />
+        <Anuncio posicao="meioDaPagina" />
+        {import.meta.env.DEV && (<section class="obs cartao">
+          <h2>Para quem faz live: use no OBS</h2>
+          <p class="pequeno suave">(Só você vê: este quadro não aparece no site publicado. Os endereços continuam funcionando.)</p>
+          <p>Este painel também funciona como sobreposição no OBS. Adicione uma <strong>Fonte de navegador</strong> com um destes endereços:</p>
+          <ul>
+            <li><code>/obs/?modo=barra</code>: faixa de placar (largura 1100, altura 90)</li>
+            <li><code>/obs/?modo=completo</code>: painel inteiro (largura 1280, altura 900)</li>
+            <li>Acrescente <code>&fundo=escuro</code> para fundo roxo em vez de transparente, e <code>&jogo=ID</code> para fixar um jogo.</li>
+          </ul>
+        </section>)}
+      </div>
+      <aside class="lateral">
+        <ProximosJogos />
+        <Anuncio posicao="lateral" formato="rectangle" />
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .obs code {
+    color: var(--dourado);
+  }
+  .lateral {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+</style>

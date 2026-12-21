@@ -1,0 +1,4 @@
+{
+  "_comoUsar": "Transmissão no Brasil por jogo. Chave = id do jogo (aparece na URL /jogos/<id>/ ou em src/data/lakers.json) ou a data AAAA-MM-DD do jogo em Brasília. Sem entrada aqui, o site mostra o tvPadrao de src/config.ts.",
+  "401909099": "ESPN e Disney+"
+}

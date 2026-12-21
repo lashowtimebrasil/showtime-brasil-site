@@ -1,0 +1,94 @@
+---
+import { classificacao, carimbo } from '../lib/dados';
+
+interface Props {
+  conferencia?: 'oeste' | 'leste';
+  limite?: number;
+  completa?: boolean;
+}
+const { conferencia = 'oeste', limite = 99, completa = false } = Astro.props;
+const linhas = classificacao[conferencia].slice(0, limite);
+const nome = conferencia === 'oeste' ? 'Oeste' : 'Leste';
+---
+
+<section class:list={['classificacao', { cartao: !completa }]}>
+  <h2 class="h-tab">Classificação · {nome}</h2>
+  <div class="tabela-rolagem">
+    <table class="tabela">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col" class="esq">Time</th>
+          <th scope="col" title="Vitórias">V</th>
+          <th scope="col" title="Derrotas">D</th>
+          <th scope="col" title="Aproveitamento">%</th>
+          <th scope="col" title="Jogos atrás do líder">JA</th>
+          {completa && <th scope="col" title="Últimos 10 jogos">Últ. 10</th>}
+          {completa && <th scope="col" title="Sequência">Seq.</th>}
+        </tr>
+      </thead>
+      <tbody>
+        {
+          linhas.map((t, i) => (
+            <tr class:list={{ destaque: t.id === '13', corte: i === 6 || i === 10 }}>
+              <td>{t.semente ?? i + 1}</td>
+              <td class="esq nome">
+                <img class="escudo" src={t.logo} alt="" width="22" height="22" loading="lazy" /> {t.nome}
+              </td>
+              <td>{t.v}</td>
+              <td>{t.d}</td>
+              <td>{t.pct}</td>
+              <td>{t.atras}</td>
+              {completa && <td>{t.ultimos10}</td>}
+              {completa && (
+                <td class:list={{ v: String(t.sequencia).startsWith('W'), d: String(t.sequencia).startsWith('L') }}>
+                  {String(t.sequencia).replace('W', 'V').replace('L', 'D')}
+                </td>
+              )}
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+  <p class="carimbo suave">Atualizada sozinha · {carimbo(classificacao.atualizado)}</p>
+  {!completa && <a class="mais" href="/jogos/#classificacao">Tabela completa →</a>}
+  {completa && <p class="suave pequeno">1º ao 6º: playoffs direto. 7º ao 10º: play-in.</p>}
+</section>
+
+<style>
+  .carimbo {
+    font-size: 0.72rem;
+    margin: 0.4rem 0 0;
+  }
+  .h-tab {
+    font-size: 1.8rem;
+  }
+  .escudo {
+    width: 22px;
+    height: 22px;
+    margin-right: 0.3rem;
+  }
+  .tabela {
+    font-size: 0.9rem;
+  }
+  .tabela :is(th, td) {
+    padding-inline: 0.35rem;
+  }
+  .nome {
+    max-width: 9.5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  tr.corte td {
+    border-top: 2px solid rgba(253, 185, 39, 0.35);
+  }
+  .mais {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>

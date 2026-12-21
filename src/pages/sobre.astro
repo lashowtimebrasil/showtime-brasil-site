@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import kit from '../data/midia-kit.json';
+import { SITE } from '../config';
+import { temEpisodioPublicado } from '../lib/dados';
+
+const dev = import.meta.env.DEV;
+const grupos = [
+  ['Seguidores', kit.seguidores],
+  ['Alcance', kit.alcance],
+  ['Público', kit.publico],
+] as const;
+const linhas = (obj: Record<string, unknown>) => Object.entries(obj).filter(([, v]) => v !== null || dev);
+const temNumeros = grupos.some(([, g]) => Object.values(g).some((v) => v !== null));
+
+const almanaqueNoAr = await temEpisodioPublicado();
+const produtos = [
+  ['Giro Lakers', 'Toda semana, em vídeo: o que aconteceu, o que vem e o que a torcida está discutindo.'],
+  ...(almanaqueNoAr ? [['Almanaque Lakers', 'Um episódio por mês sobre a história do Lakers, com pesquisa, roteiro e ótica própria.']] : []),
+  ['Shorts animados', 'Vídeos de até 90 segundos para Shorts, Reels e TikTok, com diagramas e movimento nas cores do Lakers.'],
+  ['Pós-jogo em números', 'Card e números de cada jogo, publicados logo depois da partida.'],
+  ['Radar de notícias', 'A notícia do dia, curta no X e completa aqui no site.'],
+  ['Análises e artigos', 'O que os números e a tabela dizem sobre o Lakers, e textos de fundo sobre a temporada e a história do time.'],
+  ['Bolões', 'Bolões nos grandes jogos e eventos, com a comunidade no WhatsApp.'],
+];
+const formatos = [
+  ['Menção no Giro Lakers', 'Patrocínio de episódio com chamada falada e link na descrição.'],
+  ['Post ou carrossel patrocinado', 'Peça no Instagram feita no padrão visual do Showtime.'],
+  ['Banner no site', 'Espaço fixo no topo ou na lateral por mês.'],
+  ['Bolão patrocinado', 'Prêmio e marca no bolão de um jogo grande (Natal, playoffs, finais).'],
+];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Sobre o ${SITE.nome}`,
+  url: `${SITE.url}/sobre/`,
+  mainEntity: {
+    '@type': 'Organization',
+    name: SITE.nome,
+    slogan: SITE.slogan,
+    url: SITE.url + '/',
+    logo: `${SITE.url}/logo.png`,
+    sameAs: Object.values(SITE.redes).filter(Boolean),
+    ...(SITE.email ? { email: SITE.email } : {}),
+  },
+};
+---
+
+<Base titulo="Sobre o Showtime Brasil e mídia kit" descricao="Quem faz o Showtime Brasil, a casa da Lakernation no Brasil, o que publicamos e como anunciar com a gente." jsonLd={ld}>
+  <div class="container secao">
+    <Logo tamanho="grande" />
+    <h1 class="mt">Sobre</h1>
+    <div class="prosa">
+      <p>
+        O <strong>Showtime Brasil</strong> é a casa da Lakernation no Brasil. Uma fanpage independente, feita por torcedores, que acompanha o Los Angeles Lakers em português:
+        notícia, jogo, história e muita conversa com a comunidade.
+      </p>
+      <p>
+        O nome vem da era Showtime de Magic Johnson e Kareem Abdul-Jabbar, o Lakers que transformou basquete em espetáculo. É esse o espírito: levar a sério o que importa e
+        se divertir com o resto.
+      </p>
+      <p class="suave pequeno">O Showtime Brasil não tem ligação oficial com o Los Angeles Lakers nem com a NBA. Marcas e nomes pertencem aos seus donos.</p>
+    </div>
+
+    <h2 class="mt">O que fazemos</h2>
+    <div class="grade tres">
+      {produtos.map(([t, d]) => (
+        <div class="cartao">
+          <h3>{t}</h3>
+          <p class="suave">{d}</p>
+        </div>
+      ))}
+    </div>
+
+    <section id="midia-kit" class="midia-kit">
+      <span class="chapeu">Para marcas</span>
+      <h2>Mídia kit</h2>
+      <p>Uma audiência que acompanha o Lakers toda semana, do Brasil inteiro.{temNumeros && ' Os números abaixo são atualizados todo mês.'}</p>
+      {
+        temNumeros || dev ? (
+          <div class="grade tres">
+            {grupos.map(([nome, g]) => (
+              <div class="cartao">
+                <h3>{nome}</h3>
+                <dl>
+                  {linhas(g).map(([k, v]) => (
+                    <div>
+                      <dt>{k}</dt>
+                      <dd>{v ?? <span class="selo-rascunho">preencher</span>}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p class="vazio">Números de audiência sob consulta: fale com a gente.</p>
+        )
+      }
+      {kit.atualizadoEm && <p class="pequeno suave">Atualizado em {kit.atualizadoEm}.</p>}
+
+      <h3 class="mt">Formatos</h3>
+      <ul class="formatos">
+        {formatos.map(([t, d]) => (
+          <li>
+            <strong>{t}.</strong> <span class="suave">{d}</span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        {
+          SITE.email ? (
+            <a class="botao" href={`mailto:${SITE.email}?subject=Anunciar no Showtime Brasil`}>Falar sobre parceria</a>
+          ) : SITE.redes.instagram ? (
+            <a class="botao" href={SITE.redes.instagram} target="_blank" rel="noopener">Falar pelo Instagram</a>
+          ) : null
+        }
+      </p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .mt {
+    margin-top: 2rem;
+  }
+  .midia-kit {
+    margin-top: 3rem;
+    padding: 2rem;
+    border-radius: 14px;
+    border: 1px solid var(--linha);
+    background: linear-gradient(140deg, rgba(85, 37, 131, 0.55), rgba(28, 10, 48, 0.4));
+  }
+  dl {
+    margin: 0;
+  }
+  dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  dt {
+    color: var(--texto-suave);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+    color: var(--branco);
+    text-align: right;
+  }
+  .formatos {
+    padding-left: 1.2rem;
+  }
+  .formatos li {
+    margin-bottom: 0.4rem;
+  }
+</style>

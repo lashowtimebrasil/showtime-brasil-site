@@ -1,0 +1,284 @@
+# Site do Showtime Brasil
+
+A casa da Lakernation no Brasil, agora com endereço próprio. Este guia é para o Pedro: o que o site faz, como usar no dia a dia e o passo a passo para colocá-lo no ar. Custo mensal: zero. O único gasto é o domínio `showtimebrasil.com` (comprado na HostGator; veja a renovação no passo 3).
+
+## Como funciona, em quatro linhas
+
+1. **Astro** gera o site inteiro como páginas HTML prontas: rápidas, boas para o Google e para o AdSense.
+2. **GitHub** guarda os arquivos. Uma **GitHub Action** roda de hora em hora, baixa agenda, resultados, classificação e números de cada jogo (dados públicos da ESPN) e atualiza o site sozinha.
+3. **Cloudflare Pages** publica de graça a cada atualização.
+4. O **placar ao vivo** e a **barra rolante** buscam os dados direto no navegador de quem visita, sem servidor. Testamos: a ESPN permite (CORS aberto) e o `cdn.nba.com` bloqueia (dá 403 fora do site da NBA). Por isso não precisa de Cloudflare Worker.
+
+## O que tem no site
+
+| Página | Endereço | O que faz |
+| --- | --- | --- |
+| Início | `/` | Placar ou próximo jogo, últimas notícias, resultados, próximos jogos e classificação |
+| Barra rolante | todas as páginas | Placares da rodada da NBA e manchetes. Atualiza sozinha a cada 60 s (20 s com jogo rolando) |
+| Ao vivo | `/ao-vivo/` | Placar, quarto a quarto, comparação de estatísticas e destaques, a cada 15 s |
+| OBS | `/obs/?modo=barra` | Faixa de placar com fundo transparente para usar em live ou vídeo gravado |
+| Jogos | `/jogos/` | Agenda da temporada em horário de Brasília, onde assistir, resultados e classificação dos dois lados |
+| Pós-jogo em números | `/jogos/<id>/` | Página automática de cada jogo encerrado |
+| Card do pós-jogo | `/card/<id>/` | Arte 1080×1350 do pós-jogo, pronta para print e Instagram |
+| Notícias | `/noticias/` | Matérias completas, com botão de postar no X |
+| Link curto | `/n/<número>/` | Leva à matéria. É o link que vai no post do X |
+| Almanaque | `/almanaque/` | Página do podcast de história. **Escondida até a estreia** (veja abaixo) |
+| Episódios | `/episodios/` | Giro, Almanaque e podcast, cada um com transcrição. Também escondida até o primeiro episódio |
+| Sobre | `/sobre/` | Quem somos e mídia kit |
+| Links | `/links/` | Página para a bio das redes, com a portinha do LA Brazucas |
+| Privacidade | `/privacidade/` | Exigida pelo AdSense |
+
+E, para o Google: `sitemap-index.xml`, `robots.txt`, `rss.xml`, dados estruturados (NewsArticle, SportsEvent, PodcastEpisode) e meta tags de compartilhamento em todas as páginas.
+
+## Rodar no seu computador
+
+O Node.js já está instalado nesta máquina. Na primeira vez, dentro da pasta `site`:
+
+```powershell
+npm install
+```
+
+Para abrir o site em http://localhost:4321:
+
+```powershell
+npm run dev
+```
+
+O `npm run dev` baixa placar, agenda e tabela atualizados antes de abrir. Sem internet, abre com os últimos dados que tiver.
+
+No modo `npm run dev` você vê coisas que o público não vê: matérias em rascunho (selo laranja), caixas tracejadas onde entram os anúncios e, em cada matéria, o **post pronto para o X**.
+
+## Placar e tabela: você não atualiza nada
+
+| O quê | Como se atualiza | De quanto em quanto tempo |
+| --- | --- | --- |
+| Placar no painel ao vivo e no OBS | O navegador de quem está vendo busca direto na ESPN | A cada 15 s durante o jogo |
+| Barra rolante com os placares da rodada | Direto da ESPN, no navegador | A cada 20 s com jogo rolando, 60 s sem jogo |
+| Classificação, agenda, resultados e pós-jogo | A GitHub Action baixa os dados e republica o site | De hora em hora, 24 horas por dia |
+
+A tabela e a agenda mostram a hora da última atualização ("Atualizada sozinha · 20/12 às 19h58"). Se um dia essa hora parar de andar, a Action parou: veja o passo 4 do "Passo a passo".
+
+Antes de o site estar no ar, a Action ainda não roda. No seu computador, os dados se atualizam toda vez que você abre o `npm run dev`, ou na hora com:
+
+```powershell
+npm run dados
+```
+
+## Dia a dia
+
+### Publicar uma notícia
+
+1. Crie o arquivo, dizendo de quem é a foto (de quem jogou o jogo ou de quem é o assunto):
+
+   ```powershell
+   npm run nova-noticia -- "Lakers vencem o Pacers e chegam a cinco vitórias seguidas" --foto "Austin Reaves"
+   ```
+
+2. Abra o arquivo criado em `src/content/noticias/` e preencha:
+   - `legendaFoto`: quem está na foto e, se for foto de arquivo, diga isso (ex.: "LeBron James nos tempos de Lakers (foto de arquivo)").
+   - `linhaFina`: o resumo que aparece embaixo do título e no Google.
+   - `postX`: o texto do post no X, até 230 caracteres (o link curto entra depois).
+   - o texto da matéria, embaixo da segunda linha `---`. Use `##` para intertítulos e `**negrito**`.
+3. Confira em `npm run dev`. Quando estiver bom, troque `rascunho: true` para `rascunho: false`.
+4. Envie para o GitHub (veja "Enviar mudanças"). Em um ou dois minutos está no ar.
+5. Na página da matéria, no seu computador, clique em **Abrir o post no X**: o X abre com o texto e o link curto prontos. É de graça, sem API.
+
+As primeiras nove matérias (seis notícias, duas análises e um artigo) já estão publicadas, com dados conferidos em 21/12 e foto. Próximo número livre: 10 (o `npm run nova-noticia` calcula sozinho).
+
+### Notícia, análise ou artigo
+
+O site tem três seções, e cada card mostra o tipo na etiqueta amarela:
+
+| Tipo | O que é | Pasta | Exemplo que já está lá |
+| --- | --- | --- | --- |
+| **Notícia** | O fato: resultado, lesão, troca, agenda | `src/content/noticias/` | "Reaves faz 35 pontos duas noites seguidas" |
+| **Análise** | O que os números e a tabela dizem | `src/content/analises/` | "Lakers estão a um jogo do topo do Oeste" |
+| **Artigo** | Texto de fundo, com argumento ou história; sem dia fixo | `src/content/artigos/` | "36,4 pontos por jogo: a temporada do Luka" |
+
+Os três têm a mesma ficha (foto obrigatória, fontes, post do X, link curto). Para criar, é o mesmo comando, com `--analise` ou `--artigo` no fim:
+
+```powershell
+npm run nova-noticia -- "Por que o Lakers defende melhor sem o Luka" --foto "Austin Reaves" --artigo
+```
+
+Para mudar o tipo de uma matéria, mova o arquivo `.md` de uma pasta para a outra. O número do link curto (`/n/7/`) é um só para os três tipos; o comando já escolhe o próximo livre. Na home, as notícias vêm primeiro; análises e artigos aparecem em blocos próprios logo abaixo.
+
+### Vitrine do YouTube e do Spotify
+
+A home tem o bloco "Assista e ouça":
+
+- **YouTube:** os 3 últimos vídeos do canal aparecem sozinhos (a Action confere de hora em hora, pelo feed público do YouTube, sem chave nem custo). O vídeo só carrega quando a pessoa clica, no modo de privacidade do YouTube. Basta o link do canal em `src/config.ts` estar certo; se a descoberta automática falhar, cole o código `UC...` do canal em `youtubeCanalId`.
+- **Spotify:** cole o link do programa (`https://open.spotify.com/show/...`) em `redes.spotify` e o player com os últimos episódios aparece ao lado.
+
+Enquanto o canal não tiver vídeos e o Spotify não tiver link, o bloco mostra o botão "Inscreva-se no canal" e o aviso de que o podcast vem aí.
+
+**Radar de notícias com o Claude:** a tarefa agendada do Claude pode criar o rascunho direto em `src/content/noticias/` no mesmo formato, sempre com `rascunho: true` e com a foto de quem está na notícia. Você só revisa, troca para `false` e envia.
+
+### Fotos: toda matéria tem foto, com crédito
+
+- **A foto é obrigatória.** Matéria sem foto, ou com foto que não esteja no banco, não passa na publicação: o site acusa o erro e não vai ao ar.
+- **A foto é de quem está na notícia.** Vitória do Lakers: alguém que jogou aquele jogo (o cestinha, por exemplo). Notícia sobre o Luka: foto do Luka.
+- **Nunca repetir foto (regra de 21/12).** Cada matéria tem uma imagem diferente, para o leitor não achar que é a mesma notícia. Se o Luka já tem uma matéria com a foto dele, a próxima usa outra foto do Luka. No seu computador (`npm run dev`) aparece um aviso dourado embaixo da foto quando ela já está em outra matéria. A ordem de preferência:
+  1. **O que veio com a notícia:** o print do vídeo ou a imagem do post que trouxe o assunto, com o crédito de quem publicou.
+  2. **Logo, quando o assunto é uma empresa:** canal de TV, patrocinador, liga.
+  3. **Foto livre nova** do Wikimedia, de jogador, ginásio ou torcida.
+- **Segunda foto do mesmo jogador:** `npm run foto -- "Luka Doncic" --arquivo "File:Nome do arquivo.jpg" --chave luka-doncic-3` (a `--chave` guarda a foto nova sem apagar as outras).
+- **Ginásio, torcida ou outro lugar do Wikimedia:** `npm run foto -- --chave ball-arena --nome "Ball Arena, em Denver" --arquivo "File:Nome do arquivo.jpg"`.
+- **Print de vídeo ou imagem de post:** `npm run foto -- --externa --chave reaves-entrevista --nome "Austin Reaves em entrevista" --url "link da imagem" --credito "Reprodução / quem publicou" --fonte "link do post"`. Com um arquivo do seu computador, troque `--url` por `--local "C:\caminho\imagem.jpg"`. A legenda mostra "Imagem: Reprodução / ...".
+- **Logo:** igual ao print, com `--logo` (monta um cartão branco com a logo no meio, inteira em qualquer recorte). Exemplo: a da Spectrum SportsNet.
+- **O jeito mais fácil:** me mande o link ou o print aqui na conversa, que eu baixo, recorto e coloco.
+- **Só fotos livres.** O `npm run foto -- "Nome do jogador"` busca no Wikimedia Commons uma foto com licença livre (Creative Commons ou domínio público), dando preferência às fotos com a camisa do Lakers. Ele baixa, deixa leve para o site e anota autor e licença em `src/data/fotos.json`. O crédito aparece embaixo da foto, como a licença exige.
+- **Outra foto do mesmo jogador:** o comando mostra as outras opções. Para trocar: `npm run foto -- "Luka Doncic" --arquivo "File:Nome do arquivo.jpg"`.
+- **Foto de arquivo:** fotos livres quase nunca são do jogo da véspera. Nesses casos, diga "foto de arquivo" na legenda.
+- **Foto sua ou de parceiro:** coloque o arquivo em `public/fotos/`, acrescente uma entrada em `src/data/fotos.json` com o mesmo formato (com `credito` e `licenca`) e rode `npm run foto -- --otimizar-todas` para deixá-la leve.
+- **Sem foto livre:** o comando avisa e não inventa nada. Evite foto do Google Imagens e de agências (Getty, AP, Reuters), que são protegidas. Print de post ou vídeo é decisão sua (o risco jurídico é seu, como combinado); sempre com o crédito de quem publicou.
+- **Enquadramento:** se o rosto ficar cortado no recorte, acrescente `"foco": "50% 15%"` na foto em `src/data/fotos.json` (o segundo número sobe ou desce o recorte).
+
+Já estão no banco: Austin Reaves, LeBron James (com a camisa do Lakers) e Luka Dončić (com a camisa do Lakers, janeiro de 2026).
+
+### Almanaque e episódios: escondidos até a estreia
+
+Enquanto não houver nenhum episódio com `rascunho: false`, o Almanaque e os Episódios não aparecem no menu, na home, no Sobre, no sitemap nem no Google. No dia em que você publicar o primeiro episódio, tudo isso aparece sozinho, inclusive o banner do Almanaque na home.
+
+### Publicar um episódio
+
+Copie `src/content/episodios/almanaque-01-showtime-ano-zero.md`, troque os dados no topo (número, data, `spotifyEmbed` ou `youtubeId`, duração) e cole a transcrição no corpo. A transcrição é o que faz o episódio aparecer no Google. `programa` pode ser `almanaque`, `giro` ou `podcast`.
+
+### Onde assistir no Brasil
+
+O site não tem como saber sozinho quem transmite cada jogo no Brasil. Por padrão mostra "NBA League Pass". Para jogos na ESPN, Disney+ ou Prime Video, acrescente uma linha em `src/data/tv-brasil.json` com o número do jogo (está no endereço `/jogos/<id>/` e em `src/data/lakers.json`). O jogo de Natal já está lá.
+
+### Trocar links, @ e textos fixos
+
+Tudo fica em `src/config.ts`: endereço do site, @ das redes, links dos grupos do WhatsApp (`whatsappGrupo` para o Showtime e `laBrazucasWhatsapp` para a portinha do LA Brazucas), e-mail de contato, AdSense e Search Console. Campo vazio faz o item sumir do site. Canal do WhatsApp não entra: só os grupos.
+
+### Mídia kit
+
+Os números ficam em `src/data/midia-kit.json`. Deixe `null` o que ainda não tiver: a linha não aparece no site publicado.
+
+### OBS
+
+Em **Fontes → + → Navegador**, use o endereço do site com:
+
+- `https://www.showtimebrasil.com/obs/?modo=barra`: faixa de placar (largura 1100, altura 90).
+- `https://www.showtimebrasil.com/obs/?modo=completo`: painel inteiro (largura 1280, altura 900).
+- Acrescente `&fundo=escuro` para fundo roxo, `&escala=1.5` para aumentar e `&jogo=<id>` para fixar um jogo (bom para testar com um jogo que já acabou).
+
+Antes de o site estar no ar, funciona com `http://localhost:4321/obs/?modo=barra` e o `npm run dev` aberto.
+
+## Passo a passo para colocar no ar
+
+Meta: primeira versão no ar entre 28 e 30/12. Faça na ordem. Cada passo leva de 5 a 15 minutos.
+
+### 1. GitHub (onde os arquivos ficam)
+
+1. Entre ou crie uma conta em https://github.com. Pode ser a sua pessoal ou uma conta nova só do Showtime.
+2. Instale o **GitHub Desktop** (https://desktop.github.com), que faz tudo com botões. O Git não está instalado nesta máquina e o GitHub Desktop resolve isso.
+3. No GitHub Desktop: **File → Add local repository →** escolha a pasta `D:\D\Showtime Brasil\site` → ele vai oferecer **create a repository**. Aceite.
+4. Clique em **Publish repository**, desmarque **Keep this code private** (repositório público = Actions de graça, sem limite) e publique com o nome `showtime-brasil-site`.
+5. No site do GitHub, no repositório: **Settings → Actions → General → Workflow permissions →** marque **Read and write permissions** e salve. Isso deixa a Action gravar os dados novos.
+
+Só a pasta `site` vai para o GitHub. Áudios, vídeos e o resto da pasta do Showtime ficam no seu computador.
+
+**Enviar mudanças depois:** no GitHub Desktop, escreva um resumo no canto inferior esquerdo, clique em **Commit to main** e depois em **Push origin**.
+
+### 2. Hospedagem: Cloudflare Pages (escolhida em 20/12/2026)
+
+É grátis, faz os links curtos com redirecionamento de verdade e mostra estatísticas de visita sem aviso de cookie. O site já vem com as regras do Cloudflare prontas (`public/_headers` para cache e `_redirects` para os links curtos).
+
+1. Crie uma conta em https://dash.cloudflare.com (plano grátis; não precisa de cartão).
+2. **Workers & Pages → Create → Pages → Connect to Git →** autorize o GitHub e escolha `showtime-brasil-site`.
+3. Configure:
+   - Framework preset: **Astro**
+   - Build command: `npm run build`
+   - Build output directory: `dist`
+   - Environment variables: `SITE_URL` = `https://www.showtimebrasil.com` (a versão do Node já vem no arquivo `.node-version`)
+4. **Save and Deploy.** Em uns 2 minutos o site abre num endereço `*.pages.dev`. Confira a home, uma matéria e o `/ao-vivo/`.
+5. No projeto do Pages: **Metrics → Web Analytics → Enable**. Pronto: visitas por dia, páginas mais lidas e de onde vêm os leitores, sem cookie e sem banner de consentimento. Esses números alimentam o mídia kit.
+
+O plano grátis do Cloudflare Pages permite 500 publicações por mês. A Action só grava (e publica) quando muda algo importante, o que dá por volta de 150 a 250 por mês. Você não precisa fazer nada para publicar: cada envio pelo GitHub Desktop e cada atualização de dados da Action vão ao ar sozinhos.
+
+### 3. Domínio
+
+**`showtimebrasil.com`, comprado na HostGator em 21/12/2026.** O endereço oficial do site é `https://www.showtimebrasil.com`; quem digitar sem o `www` cai no mesmo lugar.
+
+Não precisa contratar hospedagem na HostGator: o domínio só vai "apontar" para o Cloudflare, onde o site fica de graça.
+
+1. No Cloudflare: **Add a domain →** `showtimebrasil.com` → plano **Free**. Ele mostra dois servidores (nameservers), algo como `xxx.ns.cloudflare.com`.
+2. Na HostGator: entre no Portal do Cliente, abra o domínio `showtimebrasil.com`, procure **Alterar servidores DNS (nameservers)** e troque os da HostGator pelos dois do Cloudflare. A troca leva de minutos a algumas horas; o Cloudflare manda um e-mail quando o domínio estiver ativo.
+3. No projeto do Pages: **Custom domains → Set up a custom domain →** `www.showtimebrasil.com` e depois `showtimebrasil.com`. O cadeado (HTTPS) vem de graça.
+4. Para quem digitar sem `www` ir para o endereço oficial: no Cloudflare, abra o domínio, **Rules → Redirect Rules → Create rule →** modelo **Redirect from root to WWW** e salve.
+
+**E-mail de contato grátis (`contato@showtimebrasil.com`):** com o domínio ativo no Cloudflare, abra **Email → Email Routing → Get started**, crie o endereço `contato` e aponte para o seu Gmail. O Cloudflare manda um e-mail de confirmação para o Gmail; clique no link. Pronto: o que chegar em `contato@showtimebrasil.com` cai no seu Gmail. Esse endereço já aparece na página de privacidade e no mídia kit, e o AdSense gosta de ver um contato.
+
+**Renovação:** a HostGator cobra uns R$ 95 por ano na renovação (preço público de dezembro de 2026). Para pagar menos, dá para transferir o domínio para o Cloudflare Registrar depois de 60 dias da compra: lá a renovação sai a preço de custo, cerca de US$ 10,50 por ano. É opcional; anote para olhar antes de dezembro de 2027.
+
+*Se um dia quiser trocar para o GitHub Pages:* no repositório, **Settings → Pages → Source: GitHub Actions** e, em **Settings → Secrets and variables → Actions → Variables**, crie `HOSPEDAGEM` = `github` e `SITE_URL` com o endereço. A Action já sabe publicar lá.
+
+### 4. Primeira rodada da automação
+
+No GitHub: aba **Actions → Dados e publicação → Run workflow**. Deve terminar verde em menos de um minuto. Depois disso ela roda sozinha de hora em hora.
+
+O GitHub desliga Actions agendadas de repositórios sem nenhuma atividade por 60 dias. Os próprios commits de dados contam como atividade, mas, se um dia a aba Actions mostrar o aviso, é só clicar em **Enable workflow**.
+
+### 5. Google Search Console
+
+1. Entre em https://search.google.com/search-console e adicione a propriedade do tipo **Domínio**: `showtimebrasil.com`.
+2. O Google mostra um registro TXT. Como o domínio está no Cloudflare, ele costuma oferecer um botão para verificar direto pelo Cloudflare; se não oferecer, cole o TXT em **DNS → Records → Add record** no Cloudflare.
+3. Em **Sitemaps**, envie `https://www.showtimebrasil.com/sitemap-index.xml`.
+4. Em **Inspeção de URL**, cole o endereço da home e clique em **Solicitar indexação**.
+
+(Se preferir a verificação por **Tag HTML**, cole a meta tag inteira em `googleVerificacao`, em `src/config.ts`.)
+
+### 6. Colar os códigos: AdSense, YouTube e Spotify
+
+Todos ficam em `src/config.ts`, e o site aceita o código do jeito que o serviço entrega: não precisa limpar nada. Os campos novos usam crases (`` ` ``): cole **entre as crases**, mesmo que o código tenha várias linhas.
+
+**Duas formas de mexer no `config.ts` com o site no ar:**
+
+- **Pelo navegador (mais fácil):** no GitHub, abra o repositório → `src/config.ts` → ícone de lápis → cole → **Commit changes**. Em uns 2 minutos o Cloudflare publica.
+- **Me mande o código aqui na conversa**, que eu coloco no arquivo e você envia pelo GitHub Desktop.
+
+Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a Action grava dados novos toda hora, e a sua cópia precisa estar em dia.
+
+**AdSense**
+
+1. Em https://adsense.google.com, adicione o site `showtimebrasil.com`.
+2. O AdSense mostra o **código do AdSense** (um `<script ...ca-pub-...>`) e às vezes a opção de **meta tag** ou **ads.txt**. Cole o script inteiro em `adsense.cliente`. Só isso: o site coloca sozinho o script em todas as páginas, a meta tag `google-adsense-account` e o arquivo `/ads.txt` com o seu código. Qualquer um dos três métodos de verificação que o AdSense pedir vai passar.
+3. Espere uns 2 minutos depois do commit e clique em **Verificar** no AdSense. Depois, **Solicitar análise**.
+4. A aprovação leva de dias a algumas semanas. Com poucas matérias o Google pode recusar por "conteúdo de baixo valor"; se isso acontecer, publique mais e peça de novo (não há penalidade).
+5. Aprovado: ligue os **Anúncios automáticos** no painel do AdSense (só o código do passo 2 já basta). Se quiser controlar as posições, crie blocos em **Anúncios → Por bloco de anúncios** e cole o código de cada um em `adsense.slots` (topo, meio da página, dentro da matéria, lateral, rodapé).
+
+**YouTube**
+
+- O link do canal fica em `redes.youtube`. Hoje está `https://www.youtube.com/@showtime_brasil`, que ainda não abre. Troque pelo link certo do canal (o que aparece no navegador quando você abre o canal).
+- A Action descobre o canal sozinha por esse link e, de hora em hora, põe os 3 últimos vídeos na home, com a miniatura de cada um. Enquanto o canal não tiver vídeo, ficam as capas do Giro Lakers, Shorts e Pós-jogo.
+
+**Spotify**
+
+- No Spotify for Creators (ou no app), abra o programa → **Compartilhar → Copiar link** (ou **Incorporar** e copie o código). Cole em `redes.spotify`.
+- A home passa a mostrar o player com os últimos episódios, e o rodapé e a página `/links` ganham o botão do Spotify.
+
+## Pendências do Pedro
+
+- [ ] Conta do GitHub e repositório (passo 1).
+- [x] Domínio: `showtimebrasil.com`, comprado na HostGator em 21/12/2026.
+- [ ] Apontar o domínio para o Cloudflare (passo 3).
+- [x] Hospedagem: Cloudflare Pages (decidido em 20/12/2026).
+- [ ] Conta no Cloudflare (passo 2).
+- [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
+- [ ] Confirmar os @ depois da troca de nomes de 21/12 (o `youtube.com/@showtime_brasil` ainda não abre) e passar o link do programa no Spotify.
+- [ ] Logo em alta resolução (hoje o site usa o `LOGO 2026.png`, de 640 px).
+- [ ] Ligar o e-mail `contato@showtimebrasil.com` no Cloudflare Email Routing (passo 3).
+- [ ] Números do mídia kit (depois de um mês de Web Analytics).
+- [x] Quatro notícias, uma análise e um artigo publicados (saíram do rascunho em 21/12/2026).
+- [ ] AdSense, YouTube e Spotify (passo 6).
+
+## Para quem for mexer no código
+
+- `src/lib/espn.js`: leitura e tradução dos dados da ESPN. Usado pelo script das Actions e pelo navegador.
+- `scripts/atualizar-dados.mjs`: grava `src/data/lakers.json`, `classificacao.json`, `placares.json` e `jogos/<id>.json`. Se a ESPN falhar, os arquivos antigos ficam.
+- `src/content.config.ts`: campos das notícias e episódios (inclui a regra da foto obrigatória).
+- `scripts/foto.mjs`: busca de fotos livres no Wikimedia Commons e banco de fotos.
+- `.github/workflows/site.yml`: a automação.
+- Os endpoints da ESPN são públicos, mas não oficiais. Se um dia mudarem, o site continua de pé com os últimos dados e só o script precisa de ajuste.

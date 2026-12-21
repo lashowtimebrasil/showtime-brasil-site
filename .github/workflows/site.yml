@@ -1,0 +1,84 @@
+name: Dados e publicação
+
+# Roda sozinho de hora em hora (de graça em repositório público):
+# 1. baixa agenda, resultados, classificação e pós-jogo (ESPN, dados públicos);
+# 2. se algo importante mudou, faz um commit em src/data/;
+# 3. se a hospedagem for o GitHub Pages, gera e publica o site.
+#    (No Cloudflare Pages, o próprio Cloudflare publica a cada commit.)
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7 * * * *' # toda hora, no minuto 7
+  workflow_dispatch: # botão "Run workflow" na aba Actions
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site
+  cancel-in-progress: false
+
+jobs:
+  dados:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      mudou: ${{ steps.commit.outputs.mudou }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Baixar dados da NBA
+        run: node scripts/atualizar-dados.mjs
+      - name: Commit se mudou algo importante
+        id: commit
+        run: |
+          # placares.json muda a cada minuto de jogo; sozinho não vale um commit
+          # (o ticker já se atualiza no navegador). Entra junto quando outra coisa mudou.
+          # youtube.json (vídeo novo no canal) também vale publicar.
+          if git diff --quiet -- src/data/lakers.json src/data/classificacao.json && [ -z "$(git status --porcelain -- src/data/jogos src/data/youtube.json)" ]; then
+            git checkout -- src/data/placares.json || true
+            echo "mudou=nao" >> "$GITHUB_OUTPUT"
+            echo "Nada importante mudou."
+            exit 0
+          fi
+          git config user.name "showtime-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data
+          git commit -m "dados: atualização automática"
+          git push
+          echo "mudou=sim" >> "$GITHUB_OUTPUT"
+
+  publicar:
+    needs: dados
+    # Só quando a hospedagem escolhida for o GitHub Pages (variável HOSPEDAGEM = github).
+    if: >-
+      always() && vars.HOSPEDAGEM == 'github' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch' || needs.dados.outputs.mudou == 'sim')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardEpisodio from '../../components/CardEpisodio.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { episodiosPublicados, temEpisodioPublicado, NOMES_PROGRAMA } from '../../lib/dados';
+
+const todos = await episodiosPublicados();
+const noAr = await temEpisodioPublicado();
+// No site publicado, antes da estreia, quem chegar aqui vai para a home (no npm run dev a página aparece).
+if (!noAr && !import.meta.env.DEV) return Astro.redirect('/');
+const programas = (['almanaque', 'giro', 'podcast'] as const).map((p) => ({ p, eps: todos.filter((e) => e.data.programa === p) })).filter((g) => g.eps.length);
+---
+
+<Base titulo="Episódios: Giro Lakers, Almanaque e podcast" descricao="Todos os episódios do Showtime Brasil com transcrição: Giro Lakers semanal, Almanaque Lakers mensal e o podcast." semIndex={!noAr}>
+  <div class="container secao">
+    <h1>Episódios</h1>
+    <p class="suave">Todos com a transcrição completa na página.</p>
+    <Anuncio posicao="topo" />
+    {
+      programas.length ? (
+        programas.map(({ p, eps }) => (
+          <section class="secao">
+            <div class="secao-cabecalho">
+              <h2>{NOMES_PROGRAMA[p]}</h2>
+            </div>
+            <div class="lista">{eps.map((ep) => <CardEpisodio ep={ep} />)}</div>
+          </section>
+        ))
+      ) : (
+        <p class="vazio">Os episódios chegam em janeiro de 2027.</p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .lista {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

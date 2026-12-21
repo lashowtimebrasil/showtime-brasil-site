@@ -1,0 +1,65 @@
+---
+// Política de privacidade. O AdSense exige uma, com menção a cookies do Google e de parceiros.
+// Revisar (o Pedro é advogado) antes de pedir a aprovação.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config';
+---
+
+<Base titulo="Política de privacidade" descricao="Como o Showtime Brasil trata dados de quem visita o site, cookies e anúncios do Google AdSense.">
+  <div class="container secao prosa">
+    <h1>Política de privacidade</h1>
+    <p class="suave pequeno">Última atualização: 21 de dezembro de 2026.</p>
+    <p>
+      Esta página explica quais dados são tratados quando você visita o site do {SITE.nome} ({SITE.url.replace('https://', '')}), em linha com a Lei Geral de Proteção de Dados
+      (Lei 13.709/2018, a LGPD).
+    </p>
+
+    <h2>Quem somos</h2>
+    <p>
+      O {SITE.nome} é uma fanpage independente sobre o Los Angeles Lakers, feita por torcedores no Brasil. Não temos ligação oficial com o Los Angeles Lakers nem com a NBA.
+    </p>
+
+    <h2>O que coletamos</h2>
+    <p>O site não tem cadastro, login nem formulário. Não pedimos nome, e-mail ou qualquer outro dado pessoal seu.</p>
+    <p>
+      O site é hospedado na Cloudflare. Como em qualquer site, o provedor registra dados técnicos de acesso (endereço IP, navegador, página visitada e horário) para
+      segurança e funcionamento. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não identifica quem visita: vemos só números gerais,
+      como páginas mais lidas e visitas por dia.
+    </p>
+
+    <h2>Anúncios e cookies</h2>
+    <p>
+      O site exibe anúncios do Google AdSense. Fornecedores terceiros, inclusive o Google, usam cookies para veicular anúncios com base em visitas anteriores a este e a
+      outros sites. Com os cookies de publicidade, o Google e os parceiros dele podem mostrar anúncios com base nessas visitas.
+    </p>
+    <p>
+      Você pode desativar a publicidade personalizada nas
+      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>. Para desativar cookies de outros fornecedores de
+      publicidade personalizada, acesse <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Saiba mais em
+      <a href="https://policies.google.com/technologies/ads?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa cookies em publicidade</a>.
+    </p>
+    <p>Você também pode apagar ou bloquear cookies nas configurações do seu navegador.</p>
+
+    <h2>Conteúdo de outros sites</h2>
+    <p>
+      Algumas páginas carregam conteúdo de terceiros: placares e escudos da ESPN, vídeos do YouTube (no modo de privacidade reforçada, que só carrega o vídeo quando você
+      clica nele) e o player do Spotify. Esses serviços têm as suas próprias políticas de privacidade.
+    </p>
+    <p>As fotos de jogadores têm licença livre e o crédito do autor aparece embaixo de cada uma.</p>
+
+    <h2>Seus direitos</h2>
+    <p>
+      Pela LGPD, você pode pedir informações sobre o tratamento de dados, a correção ou a exclusão de dados seus.
+      {SITE.email ? (
+        <>
+          Escreva para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </>
+      ) : (
+        <>Fale com a gente pelas nossas redes sociais.</>
+      )}
+    </p>
+
+    <h2>Mudanças nesta política</h2>
+    <p>Se esta política mudar, a data no alto da página será atualizada.</p>
+  </div>
+</Base>

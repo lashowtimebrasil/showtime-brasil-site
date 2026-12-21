@@ -1,0 +1,24 @@
+{
+  "name": "showtime-brasil-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site do Showtime Brasil, a casa da Lakernation no Brasil",
+  "scripts": {
+    "dev": "node scripts/atualizar-dados.mjs --sem-falha && astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "dados": "node scripts/atualizar-dados.mjs",
+    "foto": "node scripts/foto.mjs",
+    "nova-noticia": "node scripts/nova-noticia.mjs"
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource/league-gothic": "^5.3.1",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  }
+}

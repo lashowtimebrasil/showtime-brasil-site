@@ -1,0 +1,44 @@
+---
+// Marca em texto (leve e nítida). Troque por <img src="/logo.png"> quando chegar o logo em alta.
+interface Props {
+  tamanho?: 'normal' | 'grande';
+}
+const { tamanho = 'normal' } = Astro.props;
+---
+
+<span class:list={['logo', tamanho]}>
+  <img src="/logo.png" alt="" width="44" height="44" />
+  <span class="palavra">Showtime <span class="assinatura marca">Brasil</span></span>
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .logo img {
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+  }
+  .palavra {
+    font-family: var(--titulo);
+    font-size: 2rem;
+    line-height: 1;
+    color: var(--branco);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .palavra .assinatura {
+    margin-left: 0.1em;
+  }
+  .grande img {
+    width: 96px;
+    height: 96px;
+  }
+  .grande .palavra {
+    font-size: 3.6rem;
+  }
+</style>

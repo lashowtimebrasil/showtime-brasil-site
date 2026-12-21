@@ -1,0 +1,121 @@
+---
+// Pós-jogo em números: gerado sozinho para cada jogo encerrado (dados das Actions).
+import Base from '../../layouts/Base.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { posJogos } from '../../lib/dados';
+import { ROTULOS_ESTATISTICA, LAKERS_ID, diaBR, horaBR, fmtBR } from '../../lib/espn.js';
+import { SITE } from '../../config';
+
+export function getStaticPaths() {
+  return posJogos.filter((p) => p.concluido).map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const lal = p.times.find((t: any) => t.id === LAKERS_ID);
+const adv = p.times.find((t: any) => t.id !== LAKERS_ID);
+const fora = p.times.find((t: any) => t.lado === 'away');
+const casa = p.times.find((t: any) => t.lado === 'home');
+const venceu = lal.placar > adv.placar;
+const titulo = `Lakers ${lal.placar} x ${adv.placar} ${adv.nome}: o jogo em números`;
+const descricao = `${venceu ? 'Vitória' : 'Derrota'} do Lakers ${lal.lado === 'home' ? 'em casa' : 'fora'} contra o ${adv.nomeCompleto} em ${fmtBR(p.data, { day: 'numeric', month: 'long' })}: parciais, estatísticas e destaques.`;
+const chaves = ['fieldGoalPct', 'threePointFieldGoalPct', 'freeThrowPct', 'totalRebounds', 'assists', 'steals', 'blocks', 'totalTurnovers', 'pointsInPaint', 'fastBreakPoints', 'turnoverPoints', 'largestLead'];
+const n = Math.max(casa.parciais.length, fora.parciais.length);
+const jogadoresLal = (p.jogadores[lal.sigla] || []).slice(0, 10);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsEvent',
+  name: `${fora.nomeCompleto} x ${casa.nomeCompleto}`,
+  startDate: p.data,
+  eventStatus: 'https://schema.org/EventScheduled',
+  sport: 'Basketball',
+  location: { '@type': 'Place', name: p.local || 'NBA' },
+  homeTeam: { '@type': 'SportsTeam', name: casa.nomeCompleto },
+  awayTeam: { '@type': 'SportsTeam', name: fora.nomeCompleto },
+  url: `${SITE.url}/jogos/${p.id}/`,
+};
+---
+
+<Base titulo={titulo} descricao={descricao} jsonLd={ld}>
+  <div class="container secao">
+    <span class="chapeu">Pós-jogo em números · {diaBR(p.data)} · {horaBR(p.data)}</span>
+    <h1>
+      <span class:list={{ dourado: true }}>{venceu ? 'Vitória' : 'Derrota'}</span>: Lakers {lal.placar} x {adv.placar} {adv.nome}
+    </h1>
+    <p class="suave">{p.local}{p.publico ? ` · público de ${p.publico.toLocaleString('pt-BR')}` : ''}</p>
+
+    <div class="tabela-rolagem">
+      <table class="tabela parciais">
+        <thead>
+          <tr><th>Quarto</th>{Array.from({ length: n }, (_, i) => <th>{i < 4 ? `${i + 1}º` : `P${i - 3}`}</th>)}<th>Total</th></tr>
+        </thead>
+        <tbody>
+          {[fora, casa].map((t) => (
+            <tr class:list={{ destaque: t.id === LAKERS_ID }}>
+              <td><img class="escudo" src={t.logo} alt="" width="22" height="22" /> {t.sigla}</td>
+              {Array.from({ length: n }, (_, i) => <td>{t.parciais[i] ?? '–'}</td>)}
+              <td><strong>{t.placar}</strong></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+
+    <Anuncio posicao="topo" />
+
+    <div class="grade duas">
+      <section class="cartao">
+        <h2>Times</h2>
+        <table class="tabela">
+          <thead><tr><th class="esq">Estatística</th><th>{lal.sigla}</th><th>{adv.sigla}</th></tr></thead>
+          <tbody>
+            {chaves.filter((k) => p.estatisticas[lal.sigla]?.[k] !== undefined).map((k) => (
+              <tr>
+                <td class="esq">{(ROTULOS_ESTATISTICA as any)[k]}</td>
+                <td class="dourado">{p.estatisticas[lal.sigla][k]}</td>
+                <td>{p.estatisticas[adv.sigla]?.[k]}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+      <section class="cartao">
+        <h2>Lakers jogador a jogador</h2>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead><tr><th class="esq">Jogador</th><th>Min</th><th>Pts</th><th>Reb</th><th>Ast</th><th>Arr.</th><th>3pt</th><th>+/-</th></tr></thead>
+            <tbody>
+              {jogadoresLal.map((j: any) => (
+                <tr>
+                  <td class="esq">{j.curto}{j.titular && <small class="suave"> T</small>}</td>
+                  <td>{j.min}</td>
+                  <td><strong>{j.pts}</strong></td>
+                  <td>{j.reb}</td>
+                  <td>{j.ast}</td>
+                  <td>{j.arr}</td>
+                  <td>{j.tres}</td>
+                  <td>{j.maisMenos}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="pequeno suave">T = titular. Arr. = arremessos certos-tentados.</p>
+      </section>
+    </div>
+    <p class="pequeno"><a href={`/card/${p.id}/`}>Card do pós-jogo (1080×1350) para as redes</a> · <a href="/jogos/">Todos os jogos</a></p>
+  </div>
+</Base>
+
+<style>
+  .parciais td,
+  .parciais th {
+    text-align: center;
+  }
+  .parciais td:first-child {
+    text-align: left;
+  }
+  .parciais {
+    margin: 1rem 0;
+    font-size: 1.1rem;
+  }
+</style>

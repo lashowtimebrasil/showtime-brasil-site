@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardEpisodio from '../../components/CardEpisodio.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { episodiosPublicados, temEpisodioPublicado } from '../../lib/dados';
+import { SITE } from '../../config';
+
+const eps = await episodiosPublicados('almanaque');
+// Antes da estreia a página existe, mas fica fora do menu, do sitemap e do Google.
+const noAr = await temEpisodioPublicado();
+// No site publicado, antes da estreia, quem chegar aqui vai para a home (no npm run dev a página aparece).
+if (!noAr && !import.meta.env.DEV) return Astro.redirect('/');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'PodcastSeries',
+  name: 'Almanaque Lakers',
+  description: 'Podcast mensal sobre a história do Los Angeles Lakers, em português, do Showtime Brasil.',
+  url: `${SITE.url}/almanaque/`,
+  inLanguage: 'pt-BR',
+  author: { '@type': 'Organization', name: SITE.nome },
+  ...(SITE.redes.spotify ? { webFeed: SITE.redes.spotify } : {}),
+};
+---
+
+<Base
+  titulo="Almanaque Lakers: a história do Lakers em podcast"
+  descricao="Almanaque Lakers: um episódio por mês contando a história do Los Angeles Lakers com uma ótica própria. Do Showtime de Magic Johnson à era LeBron, com transcrição completa."
+  jsonLd={ld}
+  semIndex={!noAr}
+>
+  <section class="capa">
+    <div class="container">
+      <span class="chapeu">Podcast de história · um episódio por mês</span>
+      <h1>Almanaque <span class="dourado">Lakers</span></h1>
+      <p class="intro">
+        Cada episódio pega um recorte da história do Lakers e conta com uma ótica própria. Não é lista de títulos: é por que deu certo, por que deu errado e o que aquilo
+        diz sobre o Lakers de hoje.
+      </p>
+      <div class="acoes">
+        {SITE.redes.spotify && <a class="botao" href={SITE.redes.spotify} target="_blank" rel="noopener">Ouvir no Spotify</a>}
+        {SITE.redes.youtube && <a class="botao contorno" href={SITE.redes.youtube} target="_blank" rel="noopener">Ver no YouTube</a>}
+      </div>
+    </div>
+  </section>
+  <div class="container secao">
+    <Anuncio posicao="topo" />
+    <div class="secao-cabecalho"><h2>Episódios</h2></div>
+    {eps.length ? <div class="lista">{eps.map((ep) => <CardEpisodio ep={ep} />)}</div> : <p class="vazio">O primeiro episódio sai em janeiro de 2027.</p>}
+  </div>
+</Base>
+
+<style>
+  .capa {
+    padding: 3rem 0 2rem;
+    background:
+      radial-gradient(700px 300px at 80% 0%, rgba(253, 185, 39, 0.2), transparent 70%),
+      linear-gradient(160deg, var(--roxo), transparent 70%);
+    border-bottom: 1px solid var(--linha);
+  }
+  .intro {
+    font-size: 1.25rem;
+    font-weight: 300;
+    max-width: 60ch;
+    color: var(--branco);
+  }
+  .acoes {
+    display: flex;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .lista {
+    display: grid;
+    gap: 1rem;
+  }
+</style>

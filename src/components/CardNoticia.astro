@@ -1,0 +1,85 @@
+---
+import { urlNoticia, dataExtenso, fotoDe, tipoDe, type Materia } from '../lib/dados';
+
+interface Props {
+  noticia: Materia; // notícia ou artigo
+  destaque?: boolean;
+}
+const { noticia, destaque = false } = Astro.props;
+const d = noticia.data;
+const foto = fotoDe(d.foto);
+const tipo = tipoDe(noticia);
+---
+
+<article class:list={['card', { destaque }]}>
+  <a class="card-foto" href={urlNoticia(noticia)} tabindex="-1" aria-hidden="true">
+    <img src={foto.arquivo} alt="" loading={destaque ? 'eager' : 'lazy'} width={foto.largura} height={foto.altura} style={`object-position:${foto.foco}`} />
+  </a>
+  <div class="card-corpo">
+    <span class="chapeu">
+      {tipo.rotulo}
+      {d.rascunho && <span class="selo-rascunho">Rascunho</span>}
+    </span>
+    <h3><a href={urlNoticia(noticia)}>{d.titulo}</a></h3>
+    <p class="suave">{d.linhaFina}</p>
+    <time class="pequeno suave" datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+  </div>
+</article>
+
+<style>
+  .card {
+    background: linear-gradient(180deg, var(--fundo-3), var(--fundo-2));
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    overflow: hidden;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--dourado);
+  }
+  .card-foto {
+    display: block;
+  }
+  .card-foto img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  @media (min-width: 900px) {
+    .destaque {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+    }
+    .destaque .card-foto img {
+      height: 100%;
+      min-height: 320px;
+      aspect-ratio: auto;
+    }
+    .destaque .card-corpo {
+      align-self: center;
+    }
+  }
+  .card-corpo {
+    padding: 1rem 1.1rem 1.2rem;
+  }
+  h3 {
+    font-size: 1.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .destaque h3 {
+    font-size: 2.4rem;
+  }
+  h3 a {
+    color: var(--branco);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--dourado);
+  }
+  p {
+    margin: 0 0 0.5rem;
+  }
+</style>

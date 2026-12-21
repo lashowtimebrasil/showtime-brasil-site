@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardNoticia from '../../components/CardNoticia.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { noticiasPublicadas } from '../../lib/dados';
+
+const noticias = await noticiasPublicadas();
+---
+
+<Base titulo="Notícias do Lakers" descricao="Todas as notícias do Los Angeles Lakers em português: resultados, bastidores, trocas e lesões, com horário de Brasília.">
+  <div class="container secao">
+    <h1>Notícias</h1>
+    <Anuncio posicao="topo" />
+    {
+      noticias.length ? (
+        <div class="grade tres">{noticias.map((n) => <CardNoticia noticia={n} />)}</div>
+      ) : (
+        <p class="vazio">As primeiras matérias chegam em breve.</p>
+      )
+    }
+  </div>
+</Base>

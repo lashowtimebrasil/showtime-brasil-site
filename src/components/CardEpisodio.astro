@@ -1,0 +1,58 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { urlEpisodio, dataExtenso, NOMES_PROGRAMA } from '../lib/dados';
+
+interface Props {
+  ep: CollectionEntry<'episodios'>;
+}
+const { ep } = Astro.props;
+const d = ep.data;
+---
+
+<article class="ep">
+  <div class="num" aria-hidden="true">{d.numero ? `#${d.numero}` : '•'}</div>
+  <div>
+    <span class="chapeu">
+      {NOMES_PROGRAMA[d.programa]}{d.era && ` · ${d.era}`}
+      {d.rascunho && <span class="selo-rascunho">Rascunho</span>}
+    </span>
+    <h3><a href={urlEpisodio(ep)}>{d.titulo}</a></h3>
+    <p class="suave">{d.descricao}</p>
+    <p class="pequeno suave">
+      <time datetime={d.data.toISOString()}>{dataExtenso(d.data)}</time>{d.duracao && ` · ${d.duracao}`}
+    </p>
+  </div>
+</article>
+
+<style>
+  .ep {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1.2rem;
+    padding: 1.2rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: linear-gradient(180deg, var(--fundo-3), var(--fundo-2));
+  }
+  .num {
+    font-family: var(--titulo);
+    font-size: 4.2rem;
+    line-height: 1;
+    color: var(--dourado);
+    text-align: center;
+  }
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 0.2rem;
+  }
+  h3 a {
+    color: var(--branco);
+    text-decoration: none;
+  }
+  h3 a:hover {
+    color: var(--dourado);
+  }
+  p {
+    margin: 0 0 0.4rem;
+  }
+</style>

@@ -1,0 +1,103 @@
+{
+  "austin-reaves": {
+    "nome": "Austin Reaves",
+    "arquivo": "/fotos/austin-reaves.jpg",
+    "largura": 1094,
+    "altura": 1391,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_(51959765431)_(cropped).jpg",
+    "baixadaEm": "2026-12-20"
+  },
+  "austin-reaves-coast-to-coast": {
+    "nome": "Austin Reaves em entrevista",
+    "arquivo": "/fotos/austin-reaves-coast-to-coast.jpg",
+    "largura": 1200,
+    "altura": 872,
+    "credito": "Reprodução / Coast to Coast Brasil (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/brasilcoast2/status/2134647508009689498",
+    "baixadaEm": "2026-12-21",
+    "foco": "50% 30%"
+  },
+  "ball-arena": {
+    "nome": "Ball Arena, em Denver",
+    "arquivo": "/fotos/ball-arena.jpg",
+    "largura": 1200,
+    "altura": 900,
+    "credito": "MhcL947 / Wikimedia Commons",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Ball_Arena_Denver_GSW@DEN.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "crypto-com-arena": {
+    "nome": "Crypto.com Arena",
+    "arquivo": "/fotos/crypto-com-arena.jpg",
+    "largura": 1200,
+    "altura": 708,
+    "credito": "Troutfarm27 / Wikimedia Commons",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_exterior_2023.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "crypto-com-arena-quadra": {
+    "nome": "Crypto.com Arena em dia de jogo do Lakers",
+    "arquivo": "/fotos/crypto-com-arena-quadra.jpg",
+    "largura": 1200,
+    "altura": 858,
+    "credito": "Troutfarm27 / Wikimedia Commons",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_interior_-_Lakers_2022.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "lebron-james": {
+    "nome": "LeBron James",
+    "arquivo": "/fotos/lebron-james.jpg",
+    "largura": 1197,
+    "altura": 1387,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg",
+    "baixadaEm": "2026-12-20"
+  },
+  "luka-doncic": {
+    "nome": "Luka Dončić",
+    "arquivo": "/fotos/luka-doncic.jpg",
+    "largura": 1200,
+    "altura": 1855,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Jarrett_Allen_Donovan_Mitchell_Cavaliers_Jan_2026_(cropped).jpg",
+    "foco": "50% 12%",
+    "baixadaEm": "2026-12-20"
+  },
+  "luka-doncic-2": {
+    "nome": "Luka Dončić",
+    "arquivo": "/fotos/luka-doncic-2.jpg",
+    "largura": 1200,
+    "altura": 800,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Deandre_Hunter_Donovan_Mitchell_Cavaliers_Jan_2026.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "spectrum-sportsnet-logo": {
+    "nome": "Logo da Spectrum SportsNet",
+    "arquivo": "/fotos/spectrum-sportsnet-logo.jpg",
+    "largura": 1200,
+    "altura": 630,
+    "credito": "Spectrum SportsNet / Wikimedia Commons",
+    "licenca": "Domínio público",
+    "licencaUrl": "",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Spectrum_Sportsnet_logo.svg",
+    "baixadaEm": "2026-12-21"
+  }
+}

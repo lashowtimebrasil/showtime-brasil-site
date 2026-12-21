@@ -1,0 +1,18 @@
+---
+import Materia from '../../components/Materia.astro';
+import { analisesPublicadas, noticiasPublicadas } from '../../lib/dados';
+
+export async function getStaticPaths() {
+  const analises = await analisesPublicadas();
+  const noticias = await noticiasPublicadas();
+  return analises.map((analise) => ({
+    params: { slug: analise.id },
+    // "Leia também": outras análises primeiro; se faltar, as notícias mais recentes.
+    props: { analise, relacionadas: [...analises.filter((a) => a.id !== analise.id), ...noticias].slice(0, 2) },
+  }));
+}
+
+const { analise, relacionadas } = Astro.props;
+---
+
+<Materia materia={analise} relacionadas={relacionadas} />

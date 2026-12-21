@@ -1,0 +1,77 @@
+---
+// Espaço de anúncio do Google AdSense.
+// Sem "cliente" no config: some no site publicado e vira caixa tracejada no npm run dev.
+import { SITE } from '../config';
+
+interface Props {
+  posicao: keyof typeof SITE.adsense.slots;
+  formato?: 'auto' | 'fluid' | 'rectangle' | 'horizontal';
+}
+const { posicao, formato = 'auto' } = Astro.props;
+const cliente = SITE.adsense.cliente;
+const slot = SITE.adsense.slots[posicao];
+const dev = import.meta.env.DEV;
+const nomes = {
+  topo: 'topo (728×90 / responsivo)',
+  meioDaPagina: 'meio da página (responsivo)',
+  artigo: 'dentro da matéria (in-article)',
+  lateral: 'lateral (300×250 / 300×600)',
+  rodape: 'rodapé (responsivo)',
+};
+---
+
+{
+  cliente && slot ? (
+    <aside class={`anuncio anuncio-${posicao}`} aria-label="Publicidade">
+      <span class="rotulo">Publicidade</span>
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={cliente}
+        data-ad-slot={slot}
+        data-ad-format={formato === 'fluid' ? 'fluid' : formato}
+        data-ad-layout={formato === 'fluid' ? 'in-article' : undefined}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  ) : dev ? (
+    <aside class={`anuncio anuncio-${posicao} reserva`} aria-hidden="true">
+      <span>Espaço AdSense: {nomes[posicao]}</span>
+    </aside>
+  ) : null
+}
+
+<style>
+  .anuncio {
+    margin: 1.5rem auto;
+    text-align: center;
+  }
+  .rotulo {
+    display: block;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    margin-bottom: 0.25rem;
+  }
+  .reserva {
+    display: grid;
+    place-items: center;
+    min-height: 90px;
+    border: 2px dashed rgba(253, 185, 39, 0.45);
+    border-radius: var(--raio);
+    color: var(--dourado);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: repeating-linear-gradient(
+      -45deg,
+      rgba(253, 185, 39, 0.04) 0 12px,
+      transparent 12px 24px
+    );
+  }
+  .anuncio-lateral.reserva {
+    min-height: 250px;
+  }
+</style>

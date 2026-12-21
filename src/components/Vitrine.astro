@@ -1,0 +1,316 @@
+---
+// "Assista e ouça": últimos vídeos do canal e o podcast no Spotify.
+// Os vídeos vêm de src/data/youtube.json, que a Action atualiza sozinha de hora em hora
+// (feed público do YouTube). O Spotify entra quando o link do programa estiver em src/config.ts.
+// Nada é carregado do YouTube até a pessoa clicar no vídeo (mais rápido e sem cookie).
+import { SITE } from '../config';
+import { dataExtenso } from '../lib/dados';
+
+const arquivo = Object.values(import.meta.glob('../data/youtube.json', { eager: true, import: 'default' }))[0] as
+  | { videos: { id: string; titulo: string; data: string; short?: boolean }[] }
+  | undefined;
+const videos = (arquivo?.videos ?? []).slice(0, 3);
+
+// https://open.spotify.com/show/ID?si=... -> https://open.spotify.com/embed/show/ID
+const spotifyId = SITE.redes.spotify.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?show\/([A-Za-z0-9]+)/)?.[1];
+const spotifyEmbed = spotifyId ? `https://open.spotify.com/embed/show/${spotifyId}?theme=0` : '';
+const temAlgo = videos.length > 0 || SITE.redes.youtube || SITE.redes.spotify;
+const canalInscrever = SITE.redes.youtube ? `${SITE.redes.youtube}?sub_confirmation=1` : '#';
+
+// Capas enquanto o canal não tem vídeo (o Almanaque fica de fora até estrear).
+const programas = [
+  { nome: 'Giro Lakers', titulo1: 'Giro', titulo2: 'Lakers', ritmo: 'Toda semana', sub: 'A semana do Lakers em um vídeo', texto: 'Toda semana no YouTube. Inscreva-se para não perder.' },
+  { nome: 'Shorts', titulo1: '90 segundos', titulo2: 'de Lakers', ritmo: 'Shorts', sub: 'Números, história e bastidores', texto: 'Vídeos curtos no YouTube, Instagram e TikTok.' },
+  { nome: 'Pós-jogo em números', titulo1: 'Pós-jogo', titulo2: 'em números', ritmo: 'Todo jogo', sub: 'O jogo do Lakers em números', texto: 'Depois de cada partida, os números que contam o jogo.' },
+];
+---
+
+{
+  temAlgo && (
+    <section class="vitrine" aria-labelledby="vitrine-titulo">
+      <div class="secao-cabecalho">
+        <h2 id="vitrine-titulo">Assista e ouça</h2>
+      </div>
+
+      <div class="vitrine-grade">
+        <div class="videos">
+          {
+            videos.length > 0 ? (
+              videos.map((v, i) => (
+                <article class:list={['video', { principal: i === 0 }]}>
+                  <button type="button" class="capa" data-video={v.id} aria-label={`Assistir: ${v.titulo}`}>
+                    <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+                    <span class="play" aria-hidden="true">▶</span>
+                  </button>
+                  <h3>
+                    <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener">{v.titulo}</a>
+                  </h3>
+                  {v.data && <time class="pequeno suave" datetime={v.data}>{dataExtenso(new Date(v.data), true)}</time>}
+                </article>
+              ))
+            ) : (
+              // Ainda sem vídeo no canal: capas dos programas, desenhadas na identidade da marca.
+              // Somem sozinhas quando a Action encontrar os primeiros vídeos.
+              programas.map((p, i) => (
+                <article class:list={['video', { principal: i === 0 }]}>
+                  <a class="capa capa-marca" href={canalInscrever} target="_blank" rel="noopener" aria-label={`${p.nome}: ${p.texto}`}>
+                    <img class="selo" src="/logo.png" alt="" width="64" height="64" loading="lazy" />
+                    <span class="capa-tag">{p.ritmo}</span>
+                    <span class="capa-titulo">{p.titulo1} <em>{p.titulo2}</em></span>
+                    <span class="capa-sub">{p.sub}</span>
+                    <span class="play" aria-hidden="true">▶</span>
+                  </a>
+                  <h3><a href={canalInscrever} target="_blank" rel="noopener">{p.nome}</a></h3>
+                  <p class="pequeno suave">{p.texto}</p>
+                </article>
+              ))
+            )
+          }
+          {videos.length === 0 && import.meta.env.DEV && (
+            <p class="pequeno suave nota-dev">(Só você vê: quando o canal tiver vídeos e o link do YouTube em src/config.ts estiver certo, as 3 capas viram os 3 últimos vídeos, sozinhas.)</p>
+          )}
+        </div>
+
+        <aside class="podcast">
+          <p class="chapeu">Podcast</p>
+          {
+            spotifyEmbed ? (
+              <iframe
+                title="Podcast do Showtime Brasil no Spotify"
+                src={spotifyEmbed}
+                width="100%"
+                height="352"
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              />
+            ) : SITE.redes.spotify ? (
+              <a class="botao" href={SITE.redes.spotify} target="_blank" rel="noopener">Ouvir no Spotify</a>
+            ) : (
+              <>
+                <div class="capa-podcast" aria-hidden="true">
+                  <img src="/logo.png" alt="" width="120" height="120" loading="lazy" />
+                  <span class="capa-titulo">Lakers <em>em português</em></span>
+                  <span class="capa-tag">Em breve no Spotify</span>
+                </div>
+                <h3>Showtime Brasil: Lakers em português</h3>
+                <p class="pequeno suave">O podcast da Lakernation no Brasil. Os episódios aparecem aqui assim que estrearem.</p>
+                {import.meta.env.DEV && <p class="pequeno suave">(Só você vê: com o link do programa no Spotify em src/config.ts, aparece aqui o player com os últimos episódios.)</p>}
+              </>
+            )
+          }
+        </aside>
+      </div>
+    </section>
+  )
+}
+
+<script>
+  // Troca a capa pelo player só no clique (youtube-nocookie: modo de privacidade reforçada).
+  document.querySelectorAll<HTMLButtonElement>('.vitrine [data-video]').forEach((b) => {
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.video}?autoplay=1&rel=0`;
+      f.title = b.getAttribute('aria-label') || 'Vídeo do YouTube';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'player';
+      b.replaceWith(f);
+    });
+  });
+</script>
+
+<style>
+  .vitrine {
+    margin: 2.5rem 0;
+  }
+  .vitrine-grade {
+    display: grid;
+    gap: 1.5rem;
+  }
+  @media (min-width: 900px) {
+    .vitrine-grade {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+  .videos {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+  }
+  .video.principal {
+    grid-column: 1 / -1;
+  }
+  .capa,
+  :global(.vitrine .player) {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    overflow: hidden;
+    background: #000;
+    cursor: pointer;
+  }
+  .capa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  .capa:hover img {
+    transform: scale(1.03);
+  }
+  .play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    transform: translate(-50%, -50%);
+    width: 3.2rem;
+    height: 3.2rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--dourado);
+    color: var(--fundo);
+    font-size: 1.2rem;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  }
+  .video h3 {
+    font-size: 1.2rem;
+    margin: 0.5rem 0 0.1rem;
+    line-height: 1.15;
+  }
+  .video.principal h3 {
+    font-size: 1.6rem;
+  }
+  .video h3 a {
+    color: var(--branco);
+    text-decoration: none;
+  }
+  .video h3 a:hover {
+    color: var(--dourado);
+  }
+  .aviso-canal,
+  .podcast {
+    padding: 1.25rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: linear-gradient(160deg, var(--fundo-3), var(--fundo-2));
+  }
+  .aviso-canal {
+    grid-column: 1 / -1;
+  }
+  .podcast {
+    align-self: start;
+  }
+  .podcast h3 {
+    font-size: 1.3rem;
+    margin: 0.75rem 0 0.2rem;
+  }
+  /* Capas desenhadas (antes do primeiro vídeo) */
+  .capa-marca,
+  .capa-podcast {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    padding: 1rem 1.1rem;
+    text-decoration: none;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 90% at 100% 0%, rgba(253, 185, 39, 0.35), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 14px),
+      linear-gradient(135deg, var(--roxo), #1c0a30 75%);
+  }
+  .capa-marca .selo {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.9rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+  }
+  .principal .capa-marca .selo {
+    width: 3.6rem;
+    height: 3.6rem;
+  }
+  .capa-tag {
+    align-self: flex-start;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    background: var(--dourado);
+    color: #1c0a30;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .capa-titulo {
+    font-family: var(--titulo);
+    font-size: 2rem;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--branco);
+  }
+  .principal .capa-titulo {
+    font-size: 3.6rem;
+  }
+  .capa-titulo em {
+    font-style: normal;
+    color: var(--dourado);
+  }
+  .capa-sub {
+    font-size: 0.8rem;
+    color: var(--texto);
+  }
+  .principal .capa-sub {
+    font-size: 1rem;
+  }
+  .capa-marca .play {
+    inset: 50% 1.2rem auto auto;
+    transform: translateY(-50%);
+  }
+  .video:not(.principal) .capa-marca .play {
+    inset: 0.8rem 0.9rem auto auto;
+    transform: none;
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 0.9rem;
+  }
+  .capa-marca:hover .capa-titulo em {
+    color: var(--branco);
+  }
+  .capa-podcast {
+    aspect-ratio: 1;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.6rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+  .capa-podcast img {
+    width: 42%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .capa-podcast .capa-titulo {
+    font-size: 2.2rem;
+  }
+  .capa-podcast .capa-tag {
+    align-self: center;
+  }
+  .nota-dev {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .podcast iframe {
+    border: 0;
+    border-radius: 12px;
+    display: block;
+  }
+</style>

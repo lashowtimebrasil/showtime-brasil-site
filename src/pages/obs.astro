@@ -1,0 +1,45 @@
+---
+// Sobreposição para o OBS (Fonte de navegador). Fundo transparente por padrão.
+//   /obs/?modo=barra            faixa de placar
+//   /obs/?modo=completo         painel inteiro
+//   &fundo=escuro               fundo roxo-escuro (para gravar sem chroma)
+//   &jogo=<id>                  fixa um jogo
+//   &escala=1.5                 aumenta ou diminui tudo
+import Base from '../layouts/Base.astro';
+import PainelAoVivo from '../components/PainelAoVivo.astro';
+---
+
+<Base titulo="Sobreposição OBS" semIndex limpo>
+  <div class="obs" data-obs>
+    <div class="so-barra"><PainelAoVivo modo="barra" /></div>
+    <div class="so-completo"><PainelAoVivo modo="completo" /></div>
+  </div>
+</Base>
+
+<script>
+  const p = new URLSearchParams(location.search);
+  const modo = p.get('modo') === 'completo' ? 'completo' : 'barra';
+  const raiz = document.querySelector<HTMLElement>('[data-obs]')!;
+  raiz.dataset.modo = modo;
+  // Só o painel escolhido fica na página (o outro deixa de consultar a ESPN).
+  raiz.querySelector(modo === 'barra' ? '.so-completo' : '.so-barra')?.remove();
+  if (p.get('fundo') === 'escuro') document.body.classList.add('fundo-escuro');
+  const escala = Number(p.get('escala'));
+  if (escala > 0) raiz.style.zoom = String(escala);
+</script>
+
+<style>
+  :global(body.limpo) {
+    background: transparent;
+    margin: 0;
+  }
+  :global(body.fundo-escuro) {
+    background: #1c0a30;
+  }
+  .obs {
+    padding: 12px;
+  }
+  .obs[data-modo='completo'] {
+    width: 1256px;
+  }
+</style>

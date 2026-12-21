@@ -1,0 +1,247 @@
+---
+import Base from '../layouts/Base.astro';
+import PainelAoVivo from '../components/PainelAoVivo.astro';
+import ProximosJogos from '../components/ProximosJogos.astro';
+import Classificacao from '../components/Classificacao.astro';
+import CardNoticia from '../components/CardNoticia.astro';
+import Anuncio from '../components/Anuncio.astro';
+import Vitrine from '../components/Vitrine.astro';
+import { lakers, noticiasPublicadas, analisesPublicadas, artigosPublicados, episodiosPublicados, ultimosResultados, resultadoLakers, posicaoNoOeste, posJogoDe, urlEpisodio, NOMES_PROGRAMA } from '../lib/dados';
+import { diaBR } from '../lib/espn.js';
+
+const noticias = (await noticiasPublicadas()).slice(0, 7);
+const [principal, ...demais] = noticias;
+const analises = (await analisesPublicadas()).slice(0, 2);
+const artigos = (await artigosPublicados()).slice(0, 2);
+const resultados = ultimosResultados(5);
+const pos = posicaoNoOeste();
+// O banner do Almanaque só aparece depois da estreia (primeiro episódio com rascunho: false).
+const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.rascunho);
+---
+
+<Base>
+  <section class="abertura">
+    <div class="container abertura-grade">
+      <div>
+        <span class="chapeu">Temporada {lakers.temporada}</span>
+        <h1>A casa da <span class="dourado">Lakernation</span> no Brasil</h1>
+        <p class="numeros">
+          <span><b>{lakers.recorde}</b> campanha</span>
+          {pos && <span><b>{pos.posicao}º</b> no Oeste</span>}
+          {pos?.linha.sequencia && <span><b>{String(pos.linha.sequencia).replace('W', 'V').replace('L', 'D')}</b> sequência</span>}
+        </p>
+        <p class="suave">Notícias, agenda em horário de Brasília, placar ao vivo e a história do Lakers, em português.</p>
+      </div>
+      <PainelAoVivo modo="compacto" />
+    </div>
+  </section>
+
+  <div class="container">
+    <Anuncio posicao="topo" />
+
+    <div class="grade com-lateral secao">
+      <div>
+        <div class="secao-cabecalho">
+          <h2>Notícias</h2>
+          <a href="/noticias/">Todas as notícias →</a>
+        </div>
+        {
+          principal ? (
+            <div class="noticias">
+              <CardNoticia noticia={principal} destaque />
+              <div class="grade duas">
+                {demais.slice(0, 4).map((n) => <CardNoticia noticia={n} />)}
+              </div>
+            </div>
+          ) : (
+            <p class="vazio">As primeiras matérias chegam em breve.</p>
+          )
+        }
+
+        <Anuncio posicao="meioDaPagina" />
+
+        <div class="secao-cabecalho">
+          <h2>Resultados</h2>
+          <a href="/jogos/">Todos os jogos →</a>
+        </div>
+        <ul class="resultados">
+          {
+            resultados.map((j) => {
+              const r = resultadoLakers(j);
+              const temPos = Boolean(posJogoDe(j.id));
+              return (
+                <li>
+                  <span class:list={[r.venceu ? 'v' : 'd', 'letra']}>{r.venceu ? 'V' : 'D'}</span>
+                  <span class="quando suave">{diaBR(j.data)}</span>
+                  <span class="adv">
+                    <img class="escudo" src={r.a.logo} alt="" width="26" height="26" loading="lazy" />
+                    {r.emCasa ? 'x' : '@'} {r.a.nome}
+                  </span>
+                  <b class="placar">{r.placar}</b>
+                  {temPos ? <a href={`/jogos/${j.id}/`}>Em números →</a> : <span />}
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+
+      <aside class="lateral">
+        <ProximosJogos />
+        <Anuncio posicao="lateral" formato="rectangle" />
+        <Classificacao limite={10} />
+      </aside>
+    </div>
+
+    <div class="colunas-materias">
+      {
+        [
+          { titulo: 'Análises', link: '/analises/', texto: 'Todas as análises →', lista: analises },
+          { titulo: 'Artigos', link: '/artigos/', texto: 'Todos os artigos →', lista: artigos },
+        ]
+          .filter((s) => s.lista.length > 0)
+          .map((s) => (
+            <section class="bloco-materias">
+              <div class="secao-cabecalho">
+                <h2>{s.titulo}</h2>
+                <a href={s.link}>{s.texto}</a>
+              </div>
+              <div class="lista-materias">{s.lista.map((a) => <CardNoticia noticia={a} />)}</div>
+            </section>
+          ))
+      }
+    </div>
+
+    <Vitrine />
+
+    {almanaque && (
+    <section class="almanaque-chamada">
+      <div>
+        <span class="chapeu">Podcast de história · um episódio por mês</span>
+        <h2>Almanaque <span class="dourado">Lakers</span></h2>
+        <p>Cada episódio conta um pedaço da história do Lakers com uma ótica própria: o Showtime de Magic, a era Jerry West, Shaq e Kobe, a era LeBron.</p>
+        <p>
+          <span class="suave">{NOMES_PROGRAMA.almanaque} #{almanaque.data.numero}:</span>{' '}
+          <a href={urlEpisodio(almanaque)}>{almanaque.data.titulo}</a>
+        </p>
+        <a class="botao" href="/almanaque/">Conhecer o Almanaque</a>
+      </div>
+    </section>
+    )}
+  </div>
+</Base>
+
+<style>
+  .abertura {
+    padding: 2.5rem 0 1rem;
+  }
+  .abertura-grade {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 950px) {
+    .abertura-grade {
+      grid-template-columns: 1fr 1.1fr;
+    }
+  }
+  .numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin: 0.5rem 0 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+  }
+  .numeros b {
+    display: block;
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 2.6rem;
+    letter-spacing: 0.02em;
+    color: var(--dourado);
+    line-height: 1;
+  }
+  .noticias {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .lateral {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  .resultados {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .resultados li {
+    display: grid;
+    grid-template-columns: 1.8rem 5.5rem 1fr auto auto;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .resultados .letra {
+    font-family: var(--titulo);
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  .resultados .placar {
+    font-family: var(--titulo);
+    font-weight: 400;
+    font-size: 1.5rem;
+    color: var(--branco);
+  }
+  .resultados a {
+    font-size: 0.8rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .resultados .adv {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  @media (max-width: 560px) {
+    .resultados li {
+      grid-template-columns: 1.5rem 1fr auto;
+    }
+    .resultados .quando,
+    .resultados li > a,
+    .resultados li > span:last-child {
+      display: none;
+    }
+  }
+  .colunas-materias {
+    display: grid;
+    gap: 0 2rem;
+    margin: 2rem 0;
+  }
+  @media (min-width: 800px) {
+    .colunas-materias {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .lista-materias {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .almanaque-chamada {
+    margin: 1rem 0 2rem;
+    padding: 2rem;
+    border-radius: 14px;
+    background:
+      radial-gradient(500px 220px at 100% 0%, rgba(253, 185, 39, 0.25), transparent 70%),
+      linear-gradient(120deg, var(--roxo), #2b0f4a);
+    border: 1px solid var(--linha);
+  }
+  .almanaque-chamada p {
+    max-width: 60ch;
+  }
+</style>

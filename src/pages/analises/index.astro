@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import CardNoticia from '../../components/CardNoticia.astro';
+import Anuncio from '../../components/Anuncio.astro';
+import { analisesPublicadas } from '../../lib/dados';
+
+const analises = await analisesPublicadas();
+---
+
+<Base titulo="Análises do Lakers" descricao="Análises do Los Angeles Lakers em português: classificação, números, desempenho e tendências da temporada.">
+  <div class="container secao">
+    <h1>Análises</h1>
+    <p class="suave intro">O que os números e a tabela dizem sobre o Lakers.</p>
+    <Anuncio posicao="topo" />
+    {
+      analises.length ? (
+        <div class="grade tres">{analises.map((n) => <CardNoticia noticia={n} />)}</div>
+      ) : (
+        <p class="vazio">As primeiras análises chegam em breve.</p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .intro {
+    margin-top: -0.5rem;
+    max-width: 60ch;
+  }
+</style>
