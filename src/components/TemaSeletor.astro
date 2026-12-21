@@ -1,0 +1,176 @@
+---
+// Botão do topo para escolher o tema (pedido do Pedro, 21/12, inspirado no Dust2 Brasil):
+// Dia (claro), Noite (escuro) ou Automático (segue o celular ou computador da pessoa).
+// A escolha fica guardada no navegador da pessoa (localStorage "tema"). Padrão: Noite.
+// O script que aplica o tema antes de a página aparecer (sem piscar) está no <head> do Base.astro.
+const opcoes = [
+  { valor: 'claro', texto: 'Dia' },
+  { valor: 'escuro', texto: 'Noite' },
+  { valor: 'auto', texto: 'Automático' },
+];
+---
+
+<div class="tema" data-tema-seletor>
+  <button type="button" class="tema-botao" aria-haspopup="true" aria-expanded="false" aria-label="Escolher o tema: dia, noite ou automático" data-tema-abrir>
+    <svg class="ic ic-claro" viewBox="0 0 24 24" aria-hidden="true"
+      ><circle cx="12" cy="12" r="4.2"></circle><path
+        d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"
+      ></path></svg
+    >
+    <svg class="ic ic-escuro" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"></path></svg>
+    <svg class="ic ic-auto" viewBox="0 0 24 24" aria-hidden="true"
+      ><circle cx="12" cy="12" r="8.2"></circle><path class="cheio" d="M12 3.8a8.2 8.2 0 0 1 0 16.4Z"></path></svg
+    >
+  </button>
+  <div class="tema-menu" role="group" aria-label="Tema do site" hidden data-tema-menu>
+    <p>Escolha o tema:</p>
+    <div class="tema-opcoes">
+      {opcoes.map((o) => (
+        <button type="button" data-tema-opcao={o.valor} aria-pressed="false">
+          {o.texto}
+        </button>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  const CHAVE = 'tema';
+  const ler = () => {
+    try {
+      return localStorage.getItem(CHAVE) || 'escuro';
+    } catch {
+      return 'escuro';
+    }
+  };
+  document.querySelectorAll<HTMLElement>('[data-tema-seletor]').forEach((caixa) => {
+    const abrir = caixa.querySelector<HTMLButtonElement>('[data-tema-abrir]')!;
+    const menu = caixa.querySelector<HTMLElement>('[data-tema-menu]')!;
+    const marcar = () => {
+      const t = ler();
+      caixa.dataset.escolhido = t;
+      caixa.querySelectorAll<HTMLButtonElement>('[data-tema-opcao]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaOpcao === t)));
+    };
+    const fechar = () => {
+      menu.hidden = true;
+      abrir.setAttribute('aria-expanded', 'false');
+    };
+    marcar();
+    abrir.addEventListener('click', (e) => {
+      e.stopPropagation();
+      menu.hidden = !menu.hidden;
+      abrir.setAttribute('aria-expanded', String(!menu.hidden));
+    });
+    caixa.querySelectorAll<HTMLButtonElement>('[data-tema-opcao]').forEach((b) =>
+      b.addEventListener('click', () => {
+        try {
+          localStorage.setItem(CHAVE, b.dataset.temaOpcao!);
+        } catch {}
+        (window as unknown as { aplicarTema?: () => void }).aplicarTema?.();
+        marcar();
+        fechar();
+        abrir.focus();
+      }),
+    );
+    document.addEventListener('click', (e) => {
+      if (!caixa.contains(e.target as Node)) fechar();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.hidden) {
+        fechar();
+        abrir.focus();
+      }
+    });
+  });
+</script>
+
+<style>
+  .tema {
+    position: relative;
+  }
+  .tema-botao {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1.5px solid var(--linha);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--dourado);
+    cursor: pointer;
+  }
+  .tema-botao:hover,
+  .tema-botao[aria-expanded='true'] {
+    border-color: var(--dourado);
+  }
+  .ic {
+    width: 20px;
+    height: 20px;
+    display: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ic-escuro {
+    fill: currentColor;
+    stroke: none;
+  }
+  .ic-auto .cheio {
+    fill: currentColor;
+    stroke: none;
+  }
+  /* O ícone mostra a escolha da pessoa: sol (dia), lua (noite) ou meia-lua (automático). */
+  .tema[data-escolhido='claro'] .ic-claro,
+  .tema[data-escolhido='escuro'] .ic-escuro,
+  .tema[data-escolhido='auto'] .ic-auto,
+  .tema:not([data-escolhido]) .ic-escuro {
+    display: block;
+  }
+  .tema-menu {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    z-index: 30;
+    padding: 0.7rem 0.8rem 0.8rem;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    background: var(--fundo-2);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .tema-menu[hidden] {
+    display: none;
+  }
+  .tema-menu p {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+  }
+  .tema-opcoes {
+    display: flex;
+    gap: 0.4rem;
+  }
+  .tema-opcoes button {
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--linha);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .tema-opcoes button:hover {
+    border-color: var(--dourado);
+  }
+  .tema-opcoes button[aria-pressed='true'] {
+    background: var(--dourado);
+    border-color: var(--dourado);
+    color: var(--fundo);
+  }
+</style>

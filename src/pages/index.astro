@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PainelAoVivo from '../components/PainelAoVivo.astro';
 import ProximosJogos from '../components/ProximosJogos.astro';
 import Classificacao from '../components/Classificacao.astro';
+import PodcastLateral from '../components/PodcastLateral.astro';
 import CardNoticia from '../components/CardNoticia.astro';
 import Anuncio from '../components/Anuncio.astro';
 import Vitrine from '../components/Vitrine.astro';
@@ -90,6 +91,7 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
         <ProximosJogos />
         <Anuncio posicao="lateral" formato="rectangle" />
         <Classificacao limite={10} />
+        <PodcastLateral />
       </aside>
     </div>
 
@@ -112,10 +114,10 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
       }
     </div>
 
-    <Vitrine />
+    <Vitrine semPodcast />
 
     {almanaque && (
-    <section class="almanaque-chamada">
+    <section class="almanaque-chamada sempre-escuro">
       <div>
         <span class="chapeu">Podcast de história · um episódio por mês</span>
         <h2>Almanaque <span class="dourado">Lakers</span></h2>
@@ -184,7 +186,7 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
     gap: 0.75rem;
     align-items: center;
     padding: 0.6rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid var(--divisor);
   }
   .resultados .letra {
     font-family: var(--titulo);

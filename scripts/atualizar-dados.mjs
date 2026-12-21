@@ -162,6 +162,39 @@ async function videosYoutube() {
   return { atualizado: new Date().toISOString(), canal, videos: videos.filter((v) => v.id) };
 }
 
+// ---------- Últimos episódios do podcast no Spotify ----------
+// Sem chave e sem conta: a página pública do programa lista os episódios (do mais novo para o mais antigo)
+// e a página de "incorporar" de cada episódio traz título, data, duração e capa.
+async function episodiosSpotify() {
+  const cfg = readFileSync(join(raiz, 'src', 'config.ts'), 'utf8');
+  const show = cfg.match(/spotify:\s*[`'"][^`'"]*show\/([A-Za-z0-9]{22})/)?.[1];
+  if (!show) throw new Error('sem programa do Spotify em src/config.ts');
+  const ua = { 'User-Agent': 'Mozilla/5.0', 'Accept-Language': 'pt-BR' };
+  const r = await fetch(`https://open.spotify.com/show/${show}`, { headers: ua });
+  if (!r.ok) throw new Error(`página do programa: HTTP ${r.status}`);
+  const ids = [...new Set([...(await r.text()).matchAll(/episode\/([A-Za-z0-9]{22})/g)].map((m) => m[1]))].slice(0, 6);
+  if (!ids.length) throw new Error('nenhum episódio na página do programa');
+  const episodios = [];
+  for (const id of ids) {
+    const e = await fetch(`https://open.spotify.com/embed/episode/${id}`, { headers: ua });
+    if (!e.ok) continue;
+    const json = (await e.text()).match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/)?.[1];
+    const ent = json && JSON.parse(json).props?.pageProps?.state?.data?.entity;
+    if (!ent?.name) continue;
+    const capas = ent.relatedEntityCoverArt || ent.visualIdentity?.image || [];
+    episodios.push({
+      id,
+      titulo: ent.name,
+      data: ent.releaseDate?.isoString || null,
+      minutos: ent.duration ? Math.round(ent.duration / 60000) : null,
+      capa: (capas.find((c) => c.maxWidth === 300) || capas[0])?.url || null,
+    });
+  }
+  if (!episodios.length) throw new Error('não consegui ler os episódios');
+  episodios.sort((a, b) => (b.data || '').localeCompare(a.data || ''));
+  return { atualizado: new Date().toISOString(), show, episodios };
+}
+
 const tarefas = [
   ['lakers.json', agendaLakers],
   ['classificacao.json', classificacao],
@@ -189,6 +222,14 @@ try {
   console.log(`youtube.json: ${(await gravar('youtube.json', yt)) ? 'atualizado' : 'sem mudança'} (${yt.videos.length} vídeos)`);
 } catch (e) {
   console.warn(`youtube.json: pulado (${e.message})`);
+}
+
+// Podcast também fica fora da conta: sem episódio novo (ou Spotify fora do ar), fica a lista anterior.
+try {
+  const sp = await episodiosSpotify();
+  console.log(`spotify.json: ${(await gravar('spotify.json', sp)) ? 'atualizado' : 'sem mudança'} (${sp.episodios.length} episódios)`);
+} catch (e) {
+  console.warn(`spotify.json: pulado (${e.message})`);
 }
 
 // Só falha a Action se tudo falhou (fonte fora do ar); falha parcial não para o site.

@@ -6,6 +6,9 @@
 import { SITE } from '../config';
 import { dataExtenso } from '../lib/dados';
 
+// semPodcast: a página já tem o mini player do podcast na lateral (PodcastLateral), então aqui ficam só os vídeos.
+const { semPodcast = false } = Astro.props as { semPodcast?: boolean };
+
 const arquivo = Object.values(import.meta.glob('../data/youtube.json', { eager: true, import: 'default' }))[0] as
   | { videos: { id: string; titulo: string; data: string; short?: boolean }[] }
   | undefined;
@@ -32,7 +35,7 @@ const programas = [
         <h2 id="vitrine-titulo">Assista e ouça</h2>
       </div>
 
-      <div class="vitrine-grade">
+      <div class:list={['vitrine-grade', { 'so-videos': semPodcast }]}>
         <div class="videos">
           {
             videos.length > 0 ? (
@@ -53,7 +56,7 @@ const programas = [
               // Somem sozinhas quando a Action encontrar os primeiros vídeos.
               programas.map((p, i) => (
                 <article class:list={['video', { principal: i === 0 }]}>
-                  <a class="capa capa-marca" href={canalInscrever} target="_blank" rel="noopener" aria-label={`${p.nome}: ${p.texto}`}>
+                  <a class="capa capa-marca sempre-escuro" href={canalInscrever} target="_blank" rel="noopener" aria-label={`${p.nome}: ${p.texto}`}>
                     <img class="selo" src="/logo.png" alt="" width="64" height="64" loading="lazy" />
                     <span class="capa-tag">{p.ritmo}</span>
                     <span class="capa-titulo">{p.titulo1} <em>{p.titulo2}</em></span>
@@ -71,7 +74,7 @@ const programas = [
           )}
         </div>
 
-        <aside class="podcast">
+        {!semPodcast && <aside class="podcast">
           <p class="chapeu">Podcast</p>
           {
             spotifyEmbed ? (
@@ -87,7 +90,7 @@ const programas = [
               <a class="botao" href={SITE.redes.spotify} target="_blank" rel="noopener">Ouvir no Spotify</a>
             ) : (
               <>
-                <div class="capa-podcast" aria-hidden="true">
+                <div class="capa-podcast sempre-escuro" aria-hidden="true">
                   <img src="/logo.png" alt="" width="120" height="120" loading="lazy" />
                   <span class="capa-titulo">Lakers <em>em português</em></span>
                   <span class="capa-tag">Em breve no Spotify</span>
@@ -98,7 +101,7 @@ const programas = [
               </>
             )
           }
-        </aside>
+        </aside>}
       </div>
     </section>
   )
@@ -130,6 +133,16 @@ const programas = [
   @media (min-width: 900px) {
     .vitrine-grade {
       grid-template-columns: 2fr 1fr;
+    }
+    /* Sem o podcast ao lado, os 3 vídeos ficam lado a lado na largura toda. */
+    .vitrine-grade.so-videos {
+      grid-template-columns: 1fr;
+    }
+    .so-videos .videos {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .so-videos .video.principal {
+      grid-column: auto;
     }
   }
   .videos {

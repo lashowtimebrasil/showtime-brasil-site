@@ -40,8 +40,8 @@ jobs:
         run: |
           # placares.json muda a cada minuto de jogo; sozinho não vale um commit
           # (o ticker já se atualiza no navegador). Entra junto quando outra coisa mudou.
-          # youtube.json (vídeo novo no canal) também vale publicar.
-          if git diff --quiet -- src/data/lakers.json src/data/classificacao.json && [ -z "$(git status --porcelain -- src/data/jogos src/data/youtube.json)" ]; then
+          # youtube.json (vídeo novo no canal) e spotify.json (episódio novo do podcast) também valem publicar.
+          if git diff --quiet -- src/data/lakers.json src/data/classificacao.json && [ -z "$(git status --porcelain -- src/data/jogos src/data/youtube.json src/data/spotify.json)" ]; then
             git checkout -- src/data/placares.json || true
             echo "mudou=nao" >> "$GITHUB_OUTPUT"
             echo "Nada importante mudou."

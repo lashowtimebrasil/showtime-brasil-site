@@ -5,7 +5,12 @@
 @import '@fontsource/oswald/600.css';
 @import '@fontsource/playfair-display/700-italic.css';
 
-:root {
+/* Temas (pedido do Pedro, 21/12): escuro (padrão), claro e automático, no botão do topo (TemaSeletor).
+   O tema vai em <html data-tema="claro|escuro">. Os nomes das variáveis ficaram os de antes:
+   --branco é "o texto mais forte" e --dourado é "a cor de destaque"; no claro elas mudam de cor.
+   .sempre-escuro: partes que continuam escuras no tema claro (faixa de placares, rodapé, capas desenhadas). */
+:root,
+.sempre-escuro {
   --roxo: #552583;
   --roxo-claro: #7a3fb3;
   --fundo: #1c0a30;
@@ -17,14 +22,54 @@
   --texto: #ece6f5;
   --texto-suave: #b9a9d0;
   --linha: rgba(253, 185, 39, 0.18);
+  --divisor: rgba(255, 255, 255, 0.07);
+  --painel: linear-gradient(140deg, rgba(85, 37, 131, 0.5), rgba(28, 10, 48, 0.35));
+  --topo-fundo: rgba(28, 10, 48, 0.88);
+  --topo-linha: rgba(85, 37, 131, 0.6);
+  --brilho-1: rgba(85, 37, 131, 0.55);
+  --brilho-2: rgba(85, 37, 131, 0.35);
   --vitoria: #3fd47a;
   --derrota: #ff6b6b;
+  color-scheme: dark;
+}
+.sempre-escuro {
+  color: var(--texto);
+}
+/* Tema claro: fundo branco; o roxo vira a cor dos destaques (o dourado não se lê no branco)
+   e o dourado fica nas bordas e linhas. */
+:root[data-tema='claro'] {
+  --fundo: #ffffff;
+  --fundo-2: #ffffff;
+  --fundo-3: #f7f3fc;
+  --dourado: #552583;
+  --dourado-escuro: #3d1a60;
+  --branco: #1c0a30;
+  --texto: #2a2135;
+  --texto-suave: #6a5c80;
+  --linha: rgba(201, 143, 12, 0.45);
+  --divisor: rgba(28, 10, 48, 0.09);
+  --painel: linear-gradient(140deg, rgba(85, 37, 131, 0.1), rgba(253, 185, 39, 0.12));
+  --topo-fundo: rgba(255, 255, 255, 0.92);
+  --topo-linha: rgba(253, 185, 39, 0.9);
+  --brilho-1: rgba(85, 37, 131, 0.07);
+  --brilho-2: rgba(253, 185, 39, 0.08);
+  --vitoria: #138a43;
+  --derrota: #c73636;
+  color-scheme: light;
+}
+:root[data-tema='claro'] .botao:hover {
+  background: var(--roxo-claro);
+  color: #fff;
+}
+:root[data-tema='claro'] .cartao {
+  box-shadow: 0 2px 10px rgba(28, 10, 48, 0.06);
+}
+:root {
   --titulo: 'League Gothic', 'Oswald', Impact, sans-serif;
   --corpo: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
   --assinatura: 'Playfair Display', Georgia, serif;
   --raio: 10px;
   --largura: 1180px;
-  color-scheme: dark;
 }
 
 *,
@@ -41,8 +86,8 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(1200px 500px at 85% -120px, rgba(85, 37, 131, 0.55), transparent 70%),
-    radial-gradient(900px 400px at -10% 10%, rgba(85, 37, 131, 0.35), transparent 70%),
+    radial-gradient(1200px 500px at 85% -120px, var(--brilho-1), transparent 70%),
+    radial-gradient(900px 400px at -10% 10%, var(--brilho-2), transparent 70%),
     var(--fundo);
   color: var(--texto);
   font-family: var(--corpo);
@@ -256,7 +301,7 @@ h3 {
 .tabela td {
   padding: 0.45rem 0.5rem;
   text-align: right;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--divisor);
   white-space: nowrap;
 }
 .tabela th {
@@ -379,7 +424,7 @@ h3 {
   min-width: 0;
 }
 .prosa td {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--divisor);
 }
 .prosa tr:last-child td {
   border-bottom: 0;

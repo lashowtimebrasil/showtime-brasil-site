@@ -4,6 +4,7 @@ import { SITE, NAV } from '../config';
 import Ticker from '../components/Ticker.astro';
 import Logo from '../components/Logo.astro';
 import Rodape from '../components/Rodape.astro';
+import TemaSeletor from '../components/TemaSeletor.astro';
 import { temEpisodioPublicado } from '../lib/dados';
 
 interface Props {
@@ -64,6 +65,28 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
     <link rel="canonical" href={canonica} />
     {semIndex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#1c0a30" />
+    {
+      !limpo && (
+        // Tema (Dia, Noite ou Automático, no botão do topo): aplicado antes de a página aparecer, para não piscar.
+        // Padrão: Noite. No Automático, segue o celular ou computador da pessoa e muda junto se ele mudar.
+        <script is:inline>
+          (function () {
+            var m = window.matchMedia('(prefers-color-scheme: light)');
+            function aplicar() {
+              var t = 'escuro';
+              try { t = localStorage.getItem('tema') || 'escuro'; } catch (e) {}
+              var claro = t === 'claro' || (t === 'auto' && m.matches);
+              document.documentElement.dataset.tema = claro ? 'claro' : 'escuro';
+              var cor = document.querySelector('meta[name="theme-color"]');
+              if (cor) cor.setAttribute('content', claro ? '#ffffff' : '#1c0a30');
+            }
+            aplicar();
+            m.addEventListener && m.addEventListener('change', aplicar);
+            window.aplicarTema = aplicar;
+          })();
+        </script>
+      )
+    }
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/logo.png" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE.nome}: notícias`} href="/rss.xml" />
@@ -126,6 +149,7 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
                   ))}
                 </ul>
               </nav>
+              <TemaSeletor />
             </div>
           </header>
           <main id="conteudo">
@@ -143,9 +167,9 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
     position: sticky;
     top: 0;
     z-index: 20;
-    background: rgba(28, 10, 48, 0.88);
+    background: var(--topo-fundo);
     backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(85, 37, 131, 0.6);
+    border-bottom: 1px solid var(--topo-linha);
   }
   .topo-linha {
     display: flex;
@@ -157,6 +181,9 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
   }
   .topo-marca {
     text-decoration: none;
+  }
+  nav {
+    margin-left: auto;
   }
   nav ul {
     display: flex;
@@ -188,6 +215,12 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
     nav ul {
       gap: 0.1rem 0.9rem;
       padding-bottom: 0.6rem;
+    }
+    /* No celular: logo e botão do tema na primeira linha, menu embaixo. */
+    nav {
+      order: 3;
+      width: 100%;
+      margin-left: 0;
     }
   }
   body.limpo {

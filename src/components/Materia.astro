@@ -11,6 +11,7 @@ import { urlCurta, urlNoticia, dataExtenso, fotoDe, tipoDe, materiasPublicadas, 
 import { SITE } from '../config';
 import { destacarCitacoes } from '../lib/citacoes';
 import Avatar from './Avatar.astro';
+import PodcastLateral from './PodcastLateral.astro';
 import { pessoaDe, BIO_PADRAO } from '../lib/equipe';
 
 interface Props {
@@ -166,6 +167,7 @@ const ld = [
     <aside class="lateral">
       <ProximosJogos />
       <Anuncio posicao="lateral" formato="rectangle" />
+      <PodcastLateral />
     </aside>
   </div>
 </Base>
@@ -191,7 +193,7 @@ const ld = [
     padding: 1.25rem;
     border: 1px solid var(--linha);
     border-radius: var(--raio);
-    background: linear-gradient(140deg, rgba(85, 37, 131, 0.45), rgba(28, 10, 48, 0.3));
+    background: var(--painel);
   }
   .nome-autor {
     display: block;

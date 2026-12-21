@@ -1,0 +1,172 @@
+---
+// Mini player do podcast na lateral (pedido do Pedro, 21/12): os últimos episódios do Showtime Brasil.
+// A lista vem de src/data/spotify.json, que a Action atualiza sozinha de hora em hora (npm run dados).
+// O player é o do próprio Spotify, só para o episódio escolhido: clicar na lista troca o episódio.
+// Não precisa de chave nem conta. Só carrega quando a pessoa rola até ele (loading="lazy").
+import { SITE } from '../config';
+import { dataExtenso } from '../lib/dados';
+
+const arquivo = Object.values(import.meta.glob('../data/spotify.json', { eager: true, import: 'default' }))[0] as
+  | { episodios: { id: string; titulo: string; data: string | null; minutos: number | null; capa: string | null }[] }
+  | undefined;
+const episodios = (arquivo?.episodios ?? []).slice(0, 5);
+const show = SITE.redes.spotify.match(/open\.spotify\.com\/show\/([A-Za-z0-9]+)/)?.[1];
+const primeiro = episodios[0];
+const embed = (id: string) => `https://open.spotify.com/embed/episode/${id}?theme=0`;
+---
+
+{
+  show && (
+    <section class="cartao podcast-lateral" aria-labelledby="podcast-lateral-titulo">
+      <h2 id="podcast-lateral-titulo" class="h-pod">Ouça o podcast</h2>
+      <div class="tocador">
+      <iframe
+        class="player"
+        title={primeiro ? `Ouvir: ${primeiro.titulo}` : 'Podcast do Showtime Brasil no Spotify'}
+        src={primeiro ? embed(primeiro.id) : `https://open.spotify.com/embed/show/${show}?theme=0`}
+        width="100%"
+        height="152"
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+      />
+      </div>
+      {
+        episodios.length > 1 && (
+          <ol class="episodios">
+            {episodios.map((e, i) => (
+              <li>
+                <button type="button" class:list={['ep', { ativo: i === 0 }]} data-src={embed(e.id)} data-titulo={e.titulo} aria-pressed={i === 0 ? 'true' : 'false'}>
+                  {e.capa && <img src={e.capa} alt="" width="44" height="44" loading="lazy" />}
+                  <span class="texto">
+                    <span class="ep-titulo">{e.titulo}</span>
+                    <span class="ep-info">
+                      {[e.data && dataExtenso(new Date(e.data)), e.minutos && `${e.minutos} min`].filter(Boolean).join(' · ')}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        )
+      }
+      <a class="mais" href={SITE.redes.spotify} target="_blank" rel="noopener">Todos os episódios no Spotify →</a>
+    </section>
+  )
+}
+
+<script>
+  // O player do Spotify precisa de pelo menos 300 px de largura (com menos, aparecem barras de rolagem).
+  // Na lateral estreita, ele é desenhado com 300 px e encolhido por inteiro para caber.
+  const MINIMO = 300;
+  // Clicar num episódio troca o player lá em cima.
+  document.querySelectorAll<HTMLElement>('.podcast-lateral').forEach((caixa) => {
+    const player = caixa.querySelector<HTMLIFrameElement>('.player');
+    const tocador = caixa.querySelector<HTMLElement>('.tocador');
+    if (player && tocador) {
+      const alturaOriginal = Number(player.getAttribute('height')) || 152;
+      const ajustar = () => {
+        const w = tocador.clientWidth;
+        const escala = w < MINIMO ? w / MINIMO : 1;
+        player.style.width = escala < 1 ? `${MINIMO}px` : '100%';
+        player.style.transform = escala < 1 ? `scale(${escala})` : '';
+        tocador.style.height = `${Math.ceil(alturaOriginal * escala)}px`;
+      };
+      ajustar();
+      new ResizeObserver(ajustar).observe(tocador);
+    }
+    caixa.querySelectorAll<HTMLButtonElement>('.ep').forEach((b) =>
+      b.addEventListener('click', () => {
+        if (!player || !b.dataset.src) return;
+        player.src = b.dataset.src;
+        player.title = `Ouvir: ${b.dataset.titulo}`;
+        caixa.querySelectorAll('.ep').forEach((o) => {
+          o.classList.toggle('ativo', o === b);
+          o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+        });
+      }),
+    );
+  });
+</script>
+
+<style>
+  .h-pod {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+  }
+  .tocador {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .player {
+    display: block;
+    transform-origin: top left;
+    border: 0;
+    border-radius: 12px;
+    background: #121212;
+  }
+  .episodios {
+    list-style: none;
+    margin: 0.75rem 0 0;
+    padding: 0;
+  }
+  .ep {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.45rem 0.4rem;
+    border: 0;
+    border-top: 1px solid var(--divisor);
+    border-radius: 6px;
+    background: none;
+    color: var(--texto);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+  }
+  li:first-child .ep {
+    border-top: 0;
+  }
+  .ep:hover,
+  .ep.ativo {
+    background: var(--painel);
+  }
+  .ep img {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 6px;
+  }
+  .texto {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+  .ep-titulo {
+    font-family: var(--titulo);
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    line-height: 1.05;
+    color: var(--branco);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .ep.ativo .ep-titulo {
+    color: var(--dourado);
+  }
+  .ep-info {
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+  }
+  .mais {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+</style>

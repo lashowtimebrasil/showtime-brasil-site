@@ -393,7 +393,7 @@ const agenda = proximosJogos(12).map((j) => ({ id: j.id, data: j.data, tv: tvBra
   }
   .painel :global(.trilho i) {
     display: block;
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(140, 128, 160, 0.4);
     border-radius: 4px;
   }
   .painel :global(.trilho i.lal) {
@@ -423,7 +423,7 @@ const agenda = proximosJogos(12).map((j) => ({ id: j.id, data: j.data, tv: tvBra
     gap: 0.4rem;
     white-space: nowrap;
     padding: 0.3rem 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid var(--divisor);
     font-size: 0.9rem;
   }
   .painel :global(.destaque-time li span) {

@@ -22,7 +22,7 @@ export const SITE = {
     x: 'https://x.com/showtime_brasil',
     tiktok: 'https://www.tiktok.com/@showtime_brasil',
     // Spotify: cole entre as crases o link do programa ou o código "Incorporar" do Spotify.
-    spotify: ``,
+    spotify: `https://open.spotify.com/show/7601jmOIZRFvdJZEtOckDg`,
     // Canal do WhatsApp: não usamos (decisão de 20/12). Só os grupos abaixo.
   },
 
