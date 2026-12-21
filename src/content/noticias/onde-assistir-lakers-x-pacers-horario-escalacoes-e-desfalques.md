@@ -26,7 +26,7 @@ O Lakers recebe o Indiana Pacers na **madrugada de terça-feira (22), à 0h de B
 
 Nos Estados Unidos, o jogo passa na **NBA TV** e, para a região de Los Angeles, na **Spectrum SportsNet** (e no Spectrum SportsNet +, o streaming). O Indiana tem a transmissão local da **DAZN**.
 
-No Brasil, a ESPN ainda não divulgou a programação desta partida. Sem canal anunciado, o caminho garantido é o **NBA League Pass**, que transmite os jogos da temporada. Se a ESPN ou o Disney+ entrarem na grade, atualizamos aqui.
+No Brasil, o jogo é **exclusivo do NBA League Pass**, o serviço de streaming da liga. Não há transmissão na TV aberta nem nos canais fechados.
 
 ## Escalação provável do Lakers
 
