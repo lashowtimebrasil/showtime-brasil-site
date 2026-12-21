@@ -4,8 +4,8 @@ titulo: "Preview: Luka reencontra Carlisle e Zubac na volta do Lakers a Los Ange
 autor: "Raphael Silva"
 linhaFina: "O analista Iztok Franko destaca o ataque mais quente da NBA em dezembro, o Pacers de Rick Carlisle, e a chance de Luka Doncic enfrentar seu primeiro treinador na liga."
 data: 2026-12-21T15:53:00-03:00
-foto: "iztok-preview-lakers-pacers"
-legendaFoto: "Pascal Siakam, do Pacers, é marcado por Luka Doncic em jogo entre as duas equipes. Foto: reprodução / Iztok Franko (X)"
+foto: "ajuste-7923237832-foto-1"
+legendaFoto: "Luka Doncic, do Lakers, arremessa sobre a marcação de um jogador do Pacers em jogo entre as duas equipes. Foto: reprodução"
 tags: ["Lakers", "Pacers", "Luka Doncic", "Preview"]
 postX: "Luka contra Rick Carlisle, outro duelo com Zubac e o ataque mais quente da NBA contra a zona de Redick. O preview de Lakers x Pacers, nesta madrugada, à 0h de Brasília:"
 fontes:
