@@ -25,7 +25,7 @@ const embed = (id: string) => `https://open.spotify.com/embed/episode/${id}?them
         title={primeiro ? `Ouvir: ${primeiro.titulo}` : 'Podcast do Showtime Brasil no Spotify'}
         src={primeiro ? embed(primeiro.id) : `https://open.spotify.com/embed/show/${show}?theme=0`}
         width="100%"
-        height="152"
+        height="232"
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
       />
@@ -55,25 +55,9 @@ const embed = (id: string) => `https://open.spotify.com/embed/episode/${id}?them
 }
 
 <script>
-  // O player do Spotify precisa de pelo menos 300 px de largura (com menos, aparecem barras de rolagem).
-  // Na lateral estreita, ele é desenhado com 300 px e encolhido por inteiro para caber.
-  const MINIMO = 300;
   // Clicar num episódio troca o player lá em cima.
   document.querySelectorAll<HTMLElement>('.podcast-lateral').forEach((caixa) => {
     const player = caixa.querySelector<HTMLIFrameElement>('.player');
-    const tocador = caixa.querySelector<HTMLElement>('.tocador');
-    if (player && tocador) {
-      const alturaOriginal = Number(player.getAttribute('height')) || 152;
-      const ajustar = () => {
-        const w = tocador.clientWidth;
-        const escala = w < MINIMO ? w / MINIMO : 1;
-        player.style.width = escala < 1 ? `${MINIMO}px` : '100%';
-        player.style.transform = escala < 1 ? `scale(${escala})` : '';
-        tocador.style.height = `${Math.ceil(alturaOriginal * escala)}px`;
-      };
-      ajustar();
-      new ResizeObserver(ajustar).observe(tocador);
-    }
     caixa.querySelectorAll<HTMLButtonElement>('.ep').forEach((b) =>
       b.addEventListener('click', () => {
         if (!player || !b.dataset.src) return;
@@ -93,13 +77,14 @@ const embed = (id: string) => `https://open.spotify.com/embed/episode/${id}?them
     font-size: 1.8rem;
     margin-bottom: 0.75rem;
   }
+  /* O player do Spotify precisa de uns 300 px de largura: com menos, aparecem barras de rolagem
+     (e com a pessoa logada no Spotify ele fica mais alto, por isso 232 de altura).
+     Na lateral do computador (320 px), ele avança sobre a margem do cartão para chegar a 310 px. */
   .tocador {
-    overflow: hidden;
-    border-radius: 12px;
+    margin-inline: -1rem;
   }
   .player {
     display: block;
-    transform-origin: top left;
     border: 0;
     border-radius: 12px;
     background: #121212;
