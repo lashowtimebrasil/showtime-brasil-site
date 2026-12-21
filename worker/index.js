@@ -31,18 +31,22 @@ async function receberPauta(request, env, ctx) {
   const tipo = texto(d.tipo, 40);
   const autor = texto(d.autor, 80);
   const remetente = texto(d.remetente, 80);
-  const observacao = texto(d.observacao, 1000);
+  const observacao = texto(d.observacao, 4000);
 
   if (codigo !== env.CODIGO_PAUTA) {
     await espera(1500); // atrasa quem tenta adivinhar o código
     return json(401, { erro: 'Código da diretoria errado.' });
   }
-  let url;
-  try {
-    url = new URL(link);
-    if (!/^https?:$/.test(url.protocol)) throw new Error();
-  } catch {
-    return json(400, { erro: 'Cole um link completo, começando com https://' });
+  let url = null;
+  if (link) {
+    try {
+      url = new URL(link);
+      if (!/^https?:$/.test(url.protocol)) throw new Error();
+    } catch {
+      return json(400, { erro: 'Cole um link completo, começando com https://' });
+    }
+  } else if (!observacao) {
+    return json(400, { erro: 'Sem link, explique a pauta na observação.' });
   }
   if (!TIPOS.includes(tipo)) return json(400, { erro: 'Escolha o tipo da matéria.' });
   if (!AUTORES.includes(autor)) return json(400, { erro: 'Escolha quem assina a matéria.' });
@@ -50,11 +54,11 @@ async function receberPauta(request, env, ctx) {
 
   const numero = await criarIssue(
     env,
-    tituloDaPauta(tipo, remetente, url.href),
-    corpoDaPauta({ link: url.href, tipo, autor, observacao, remetente, origem: 'pela página de pauta do site' }),
+    tituloDaPauta(tipo, remetente, url ? url.href : observacao),
+    corpoDaPauta({ link: url ? url.href : '', tipo, autor, observacao, remetente, origem: 'pela página de pauta do site' }),
   );
   if (!numero) return json(502, { erro: 'O GitHub não aceitou a pauta agora. Tente de novo em um minuto ou avise o Pedro.' });
-  ctx.waitUntil(avisarPautaDoSite(env, numero, remetente, tipo, url.href).catch(() => {}));
+  ctx.waitUntil(avisarPautaDoSite(env, numero, remetente, tipo, url ? url.href : observacao.slice(0, 200)).catch(() => {}));
   return json(200, { ok: true, numero });
 }
 

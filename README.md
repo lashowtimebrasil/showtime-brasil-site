@@ -267,9 +267,12 @@ Viu uma notícia de insider no celular? Mande o link para o robô **Pauta Showti
 
 **Para quem manda (uns 20 segundos):**
 
-1. No X, toque em **Compartilhar → Telegram → Pauta Showtime**. (Ou copie o link e cole na conversa com o robô.)
-2. Se quiser, mande também: 🎙️ um **áudio** com observações (o robô transcreve), 📸 uma **foto** para a manchete, ou um texto.
-3. Toque no tipo (**Notícia, Análise, Artigo**) e em **quem assina**. Pronto: "Pauta nº X enviada!".
+1. Mande para o robô o que tiver, em quantas mensagens quiser, em qualquer ordem. **O link é opcional.**
+   - 🔗 um **link** (no X: **Compartilhar → Telegram → Pauta Showtime**, ou copie e cole);
+   - 🎙️ um **áudio** ou ✍️ um **texto** explicando a pauta, por exemplo "faz a matéria de onde assistir Pacers x Lakers" (o robô transcreve o áudio);
+   - 📄 um **documento Word ou PDF** com um texto pronto (até 20 MB). Texto de alguém da diretoria é revisado, não reescrito: as ideias e a opinião continuam do autor;
+   - 📸 uma **foto** para a manchete.
+2. Toque no tipo (**Notícia, Análise, Artigo**) e em **quem assina**. Pronto: "Pauta nº X enviada!".
 
 Sem foto? A automação escolhe pela regra do manual (imagem do post, logo, ou foto livre nova). **Toda matéria sai com foto.** Quem mandou a pauta é avisado quando ela vira matéria e quando é publicada.
 
@@ -299,7 +302,7 @@ A página `www.showtimebrasil.com/pauta/` continua funcionando como reserva (sem
 6. **Guardar a chave do robô em dois lugares**, com o nome `TELEGRAM_BOT_TOKEN`:
    - **Cloudflare:** Workers e Pages → `showtime-brasil-site` → **Configurações → Variáveis e segredos → Adicionar**, tipo **Segredo**.
    - **GitHub:** repositório → **Settings → Secrets and variables → Actions → New repository secret**.
-7. **Ligar o robô:** abra no navegador `https://www.showtimebrasil.com/api/telegram/ligar?codigo=` seguido do código da diretoria. Tem que aparecer "Robô ligado!".
+7. **Ligar o robô:** abra no navegador `https://www.showtimebrasil.com/api/telegram/ligar?codigo=` seguido do código da diretoria. Tem que aparecer "Robô ligado!". (Pode abrir de novo sem medo; refaça depois de cada mudança no robô que peça isso.)
 8. **Você entra primeiro:** no Telegram, abra o robô → **Start** → mande `/entrar` seguido do código → toque em **Pedro Xerebeu**. Assim as matérias chegam para você aprovar.
 9. **A diretoria entra:** cada um instala o **Telegram** (App Store ou Play Store), abre o link `t.me/` + usuário do robô (por exemplo `t.me/PautaShowtimeBot`), toca em **Start**, manda `/entrar` + código e toca no próprio nome. Cada nome só pode ser usado por uma pessoa.
 

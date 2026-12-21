@@ -17,13 +17,13 @@ const tipos = [
 <Base titulo="Pauta" descricao="Caixa de pautas da diretoria do Showtime Brasil." semIndex>
   <div class="pauta container">
     <h1>Mandar pauta</h1>
-    <p class="suave">Cole o link. O Claude escreve a matéria e o Pedro aprova antes de ir ao ar.</p>
+    <p class="suave">Cole o link ou explique a pauta. O Claude escreve a matéria e o Pedro aprova antes de ir ao ar. Para mandar áudio, foto ou documento, use o robô do Telegram.</p>
 
     <form id="form-pauta" novalidate>
       <label class="campo">
-        <span class="rotulo">Link</span>
+        <span class="rotulo">Link <small>(se tiver)</small></span>
         <div class="linha-link">
-          <input id="link" name="link" type="url" inputmode="url" placeholder="https://x.com/..." autocomplete="off" required />
+          <input id="link" name="link" type="url" inputmode="url" placeholder="https://x.com/..." autocomplete="off" />
           <button type="button" id="colar" class="botao contorno">Colar</button>
         </div>
       </label>
@@ -56,8 +56,8 @@ const tipos = [
       </label>
 
       <label class="campo">
-        <span class="rotulo">Observação <small>(opcional)</small></span>
-        <textarea id="observacao" name="observacao" rows="3" maxlength="1000" placeholder='Ex.: "foca na lesão", "é rumor, não confirmado"'></textarea>
+        <span class="rotulo">Observação <small>(obrigatória se não tiver link)</small></span>
+        <textarea id="observacao" name="observacao" rows="4" maxlength="4000" placeholder='Ex.: "foca na lesão", "é rumor, não confirmado"'></textarea>
       </label>
 
       <label class="campo">
@@ -235,7 +235,9 @@ const tipos = [
     e.preventDefault();
     aviso.hidden = true;
     const dados = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    if (!/^https?:\/\/\S+$/.test((dados.link || '').trim())) return mostrarAviso('Cole um link completo, começando com https://');
+    const temLink = (dados.link || '').trim();
+    if (temLink && !/^https?:\/\/\S+$/.test(temLink)) return mostrarAviso('Cole um link completo, começando com https://');
+    if (!temLink && !(dados.observacao || '').trim()) return mostrarAviso('Sem link, explique a pauta na observação.');
     if (!dados.remetente) return mostrarAviso('Escolha o seu nome em "Quem está mandando".');
     if (!dados.codigo) return mostrarAviso('Digite o código da diretoria.');
 

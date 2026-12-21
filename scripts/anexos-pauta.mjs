@@ -1,9 +1,11 @@
-// Baixa as fotos que a diretoria mandou pelo Telegram para a pasta anexos/ (usada pela automação da Caixa de pautas).
-//   node scripts/anexos-pauta.mjs issue 12        fotos da pauta nº 12
-//   node scripts/anexos-pauta.mjs comentario 345  fotos de um pedido de ajuste (comentário nº 345)
+// Baixa o que a diretoria mandou pelo Telegram para a pasta anexos/ (usada pela automação da Caixa de pautas).
+//   node scripts/anexos-pauta.mjs issue 12        anexos da pauta nº 12
+//   node scripts/anexos-pauta.mjs comentario 345  anexos de um pedido de ajuste (comentário nº 345)
 // Precisa de: GH_TOKEN (GitHub) e CHAVE_ROBO (o mesmo TELEGRAM_BOT_TOKEN do Cloudflare).
-// As fotos ficam em anexos/foto-1.jpg, foto-2.jpg... (a pasta não vai para o repositório).
+// Fotos: anexos/foto-1.jpg, foto-2.jpg...  Documentos: anexos/doc-1-<nome>; Word e PDF ganham também um .txt com o texto.
+// A pasta anexos/ não vai para o repositório.
 
+import { execFileSync } from 'node:child_process';
 import { mkdir, writeFile } from 'node:fs/promises';
 
 const [modo, numero] = process.argv.slice(2);
@@ -21,20 +23,66 @@ const r = await fetch(`${API}${caminho}`, {
   headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'showtime-brasil' },
 });
 const corpo = r.ok ? (await r.json()).body || '' : '';
-const ids = (corpo.match(/<!-- telegram-fotos: ([^>]+?) -->/)?.[1] || '').split(',').map((s) => s.trim()).filter(Boolean);
-if (!ids.length) {
-  console.log('Nenhuma foto enviada pelo Telegram.');
+const lista = (marca) => (corpo.match(new RegExp(`<!-- telegram-${marca}: ([^>]+?) -->`))?.[1] || '').split(',').map((s) => s.trim()).filter(Boolean);
+const fotos = lista('fotos');
+const docs = lista('docs').map((s) => {
+  const [id, nome = 'documento'] = s.split('|');
+  return { id, nome: decodeURIComponent(nome) };
+});
+if (!fotos.length && !docs.length) {
+  console.log('Nada enviado pelo Telegram.');
   process.exit(0);
 }
-await mkdir('anexos', { recursive: true });
-let n = 0;
-for (const id of ids) {
+
+async function baixar(id) {
   const f = await fetch(`${SITE}/api/anexo?file_id=${encodeURIComponent(id)}`, { headers: { 'x-chave': CHAVE_ROBO } });
   if (!f.ok) {
-    console.log(`Não consegui baixar uma foto (${f.status}).`);
-    continue;
+    console.log(`Não consegui baixar um anexo (${f.status}).`);
+    return null;
   }
+  return Buffer.from(await f.arrayBuffer());
+}
+
+/** Texto de um .docx (é um zip com word/document.xml). */
+function textoDoWord(arquivo) {
+  const xml = execFileSync('unzip', ['-p', arquivo, 'word/document.xml'], { maxBuffer: 50e6 }).toString('utf8');
+  return xml
+    .replace(/<w:tab\/>/g, '\t')
+    .replace(/<w:br[^>]*\/>/g, '\n')
+    .replace(/<\/w:p>/g, '\n\n')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
+
+await mkdir('anexos', { recursive: true });
+let n = 0;
+for (const id of fotos) {
+  const b = await baixar(id);
+  if (!b) continue;
   n += 1;
-  await writeFile(`anexos/foto-${n}.jpg`, Buffer.from(await f.arrayBuffer()));
+  await writeFile(`anexos/foto-${n}.jpg`, b);
   console.log(`Baixada: anexos/foto-${n}.jpg`);
+}
+let d = 0;
+for (const doc of docs) {
+  const b = await baixar(doc.id);
+  if (!b) continue;
+  d += 1;
+  const nome = doc.nome.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w.-]+/g, '-').slice(-80);
+  const arquivo = `anexos/doc-${d}-${nome}`;
+  await writeFile(arquivo, b);
+  console.log(`Baixado: ${arquivo}`);
+  try {
+    if (/\.docx$/i.test(nome)) {
+      await writeFile(`${arquivo}.txt`, textoDoWord(arquivo));
+      console.log(`Texto do Word: ${arquivo}.txt`);
+    } else if (/\.pdf$/i.test(nome)) {
+      execFileSync('pdftotext', ['-layout', arquivo, `${arquivo}.txt`]);
+      console.log(`Texto do PDF: ${arquivo}.txt`);
+    }
+  } catch (e) {
+    console.log(`Não consegui tirar o texto de ${arquivo} (${e.message.split('\n')[0]}). O Claude lê o original.`);
+  }
 }

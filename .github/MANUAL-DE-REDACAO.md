@@ -18,7 +18,7 @@ Sempre em português do Brasil.
 
 **Links curtos:** cada matéria tem um `id` na ficha, e o link curto é `/n/<id>/`. As matérias feitas à mão usam números baixos (a da Spectrum é `id: 8`, então `/n/8/`). As da Caixa de pautas usam 1000 + nº da pauta. Para citar uma matéria que já existe, leia o `id` na ficha dela; nunca some 1000 a ele.
 
-**Escreva sempre.** Quem decide o que vai ao ar é o Pedro, no botão Publicar do Telegram. Se o assunto já foi coberto, ache o que é novo (quem falou, o que acrescenta, o que muda), faça uma matéria curta, cite a anterior com link e avise em "O que conferir". Só recuse link quebrado ou assunto sem relação com o Lakers.
+**Escreva sempre.** Quem decide o que vai ao ar é o Pedro, no botão Publicar do Telegram. Se o assunto já foi coberto, ache o que é novo (quem falou, o que acrescenta, o que muda), faça uma matéria curta, cite a anterior com link e avise em "O que conferir". Só recuse quando não houver como saber do que se trata (link quebrado e nada mais) ou o assunto não tiver relação com o Lakers. O link é opcional: muita pauta chega só com áudio, texto ou documento.
 
 Se a pauta pedir "Notícia e análise", faça as duas. A notícia usa o número 1000 + nº da pauta. A análise usa 2000 + nº da pauta, cita a notícia e leva um link para ela (`/n/<número>/`).
 
@@ -28,6 +28,8 @@ Se a pauta pedir "Notícia e análise", faça as duas. A notícia usa o número 
    - Post do X: troque `x.com` ou `twitter.com` por `api.fxtwitter.com` e leia o JSON (`curl -s https://api.fxtwitter.com/status/<id>`). Ali estão o texto, o autor, as fotos e o vídeo.
    - Notícia da ESPN: o texto completo sai em `https://content.core.api.espn.com/v1/sports/news/<id>`.
    - Outros sites: WebFetch.
+   - **Pauta sem link:** o assunto está na observação (às vezes um áudio transcrito, como "faz a matéria de onde assistir Pacers x Lakers"). Pesquise você mesmo em fontes confiáveis (ESPN, NBA.com, o site do Lakers, a programação das emissoras brasileiras) e liste essas fontes em `fontes:`.
+   - **Documento anexado** (`anexos/doc-*`, com o texto ao lado em `.txt`): se for um texto pronto de alguém da diretoria (normalmente tipo Artigo), **o texto é dele**: mantenha as ideias, a opinião e a voz do autor, e só revise (português, fatos, números, o estilo do site, título, linha fina, intertítulos). Não reescreva do zero nem mude a opinião. Se o documento for material de apoio (comunicado, tabela, reportagem), use como fonte.
 2. **Conferir os fatos.** Todo número (pontos, recorde, campanha, posição na tabela, data, salário) precisa ser conferido numa fonte confiável antes de entrar. Use a ESPN, a NBA ou o próprio Lakers. Os dados da ESPN que o site já baixa ficam em `src/data/lakers.json` e `src/data/classificacao.json`. Se não conseguir confirmar, não use o número, ou diga de onde veio ("segundo o insider X").
 3. **Rumor tem cara de rumor.** Se a fonte é um insider falando de troca, interesse ou bastidor, o título e o texto deixam claro que é informação de bastidor, e de quem ("segundo Shams Charania, da ESPN..."). Nunca transforme rumor em fato.
 4. **Escolher a imagem** (veja a seção abaixo).

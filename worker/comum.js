@@ -26,19 +26,24 @@ export function achaLink(texto) {
   return m ? m[0].replace(/[).,;!?]+$/, '') : '';
 }
 
-export function tituloDaPauta(tipo, remetente, link) {
-  let fonte = link;
+/** Título da issue. "resumo" é o link ou, sem link, o começo da observação ou o nome do documento. */
+export function tituloDaPauta(tipo, remetente, resumo) {
+  let fonte = String(resumo || 'sem link').replace(/\s+/g, ' ').trim();
   try {
-    const u = new URL(link);
+    const u = new URL(fonte);
     fonte = (u.hostname.replace(/^www\./, '') + u.pathname).replace(/\/$/, '');
   } catch {}
-  return `[Pauta] ${tipo} (${remetente}): ${fonte.slice(0, 60)}`;
+  return `[Pauta] ${tipo} (${remetente}): ${fonte.length > 60 ? fonte.slice(0, 59) + '…' : fonte}`;
 }
 
+/** Documentos (Word, PDF...) enviados pelo Telegram, num comentário HTML que a automação lê. */
+export const marcaDocs = (docs) => `<!-- telegram-docs: ${docs.map((d) => `${d.id}|${encodeURIComponent(d.nome)}`).join(',')} -->`;
+
 /** Corpo da issue: o mesmo formato do formulário do GitHub, mais os anexos do Telegram em comentários HTML. */
-export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem, fotos = [], chat }) {
+export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem, fotos = [], docs = [], chat }) {
   return [
-    '### Link', '', link, '',
+    '### Link', '', link || '_Sem link: a pauta está na observação e nos documentos._', '',
+    ...(docs.length ? ['### Documentos', '', ...docs.map((d) => `- ${d.nome}`), '', 'A automação baixa em anexos/ (Word vira também .txt).', ''] : []),
     '### Tipo', '', tipo, '',
     '### Autor', '', autor, '',
     '### Observação (opcional)', '', observacao || '_No response_', '',
@@ -47,6 +52,7 @@ export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem,
     '',
     '### Enviado por', '', `${remetente} (${origem})`, '',
     fotos.length ? `<!-- telegram-fotos: ${fotos.join(',')} -->` : '',
+    docs.length ? marcaDocs(docs) : '',
     chat ? `<!-- telegram-chat: ${chat} -->` : '',
   ].join('\n');
 }
