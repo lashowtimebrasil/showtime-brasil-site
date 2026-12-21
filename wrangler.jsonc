@@ -1,7 +1,7 @@
 // Configuração do Cloudflare Workers: publica a pasta dist/ (o site pronto).
 // O nome precisa ser igual ao "Nome do projeto" no painel do Cloudflare.
 // Os arquivos _headers (cache) e _redirects (links curtos /n/12/) continuam valendo.
-// worker/index.js só atende /api/... (a página de pauta); o resto sai direto da pasta dist/.
+// worker/index.js só atende /api/... (página de pauta e robô do Telegram); o resto sai direto da pasta dist/.
 {
   "name": "showtime-brasil-site",
   "compatibility_date": "2026-12-01",
@@ -13,5 +13,12 @@
     "html_handling": "auto-trailing-slash",
     "run_worker_first": ["/api/*"]
   },
+  // Memória do robô do Telegram (grátis no plano Free).
+  "durable_objects": {
+    "bindings": [{ "name": "ESTADO", "class_name": "Estado" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Estado"] }],
+  // Áudio vira texto (Whisper), grátis até ~200 minutos por dia.
+  "ai": { "binding": "AI" },
   "observability": { "enabled": true }
 }

@@ -263,44 +263,49 @@ Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a 
 
 ## Caixa de pautas (link do celular vira matéria)
 
-Viu uma notícia de insider no celular? Mande o link para a Caixa de pautas. O Claude escreve a matéria sozinho e você só aprova. Funciona com o computador desligado e serve para a diretoria toda. Custo: zero, porque usa a sua assinatura do Claude.
+Viu uma notícia de insider no celular? Mande o link para o robô **Pauta Showtime** no Telegram. O Claude escreve a matéria sozinho, ela chega no seu Telegram e você aprova com um toque. Funciona com o computador desligado e serve para a diretoria toda. Custo: zero (Telegram, Cloudflare e a sua assinatura do Claude).
 
 **Para quem manda (uns 20 segundos):**
 
-1. No X, toque em **Compartilhar → Copiar link**.
-2. Abra o atalho **Pauta Showtime** (a página `www.showtimebrasil.com/pauta/`). Toque em **Colar**, escolha o tipo e o seu nome, e toque em **Enviar pauta**.
-3. Aparece "Pauta recebida!". O código da diretoria só é pedido na primeira vez: o celular guarda.
+1. No X, toque em **Compartilhar → Telegram → Pauta Showtime**. (Ou copie o link e cole na conversa com o robô.)
+2. Se quiser, mande também: 🎙️ um **áudio** com observações (o robô transcreve), 📸 uma **foto** para a manchete, ou um texto.
+3. Toque no tipo (**Notícia, Análise, Artigo**) e em **quem assina**. Pronto: "Pauta nº X enviada!".
 
-Ninguém precisa de conta no GitHub nem de app para mandar pauta.
+Sem foto? A automação escolhe pela regra do manual (imagem do post, logo, ou foto livre nova). **Toda matéria sai com foto.** Quem mandou a pauta é avisado quando ela vira matéria e quando é publicada.
 
-**Para você, que aprova:**
+**Para você, que aprova (tudo no Telegram):**
 
-1. Em uns 5 a 10 minutos chega a notificação do app GitHub: **"Notícia: ..."**. Abra e leia a matéria pronta, com foto, título, texto, o post do X para copiar e o que o Claude achou que vale conferir.
-2. Gostou: **Merge pull request → Confirm merge**. Em 2 minutos está no ar.
-   Quer mudar: escreva um comentário no próprio pedido, do jeito que falaria com um redator, por exemplo "encurta o título e tira o último parágrafo". Em uns 5 minutos ele refaz, atualiza a matéria e responde dizendo o que mudou.
-   Não quer publicar: **Close pull request**.
+1. Em uns 5 a 10 minutos chega a matéria pronta: foto, título, linha fina, texto completo, o post do X para copiar e o que o Claude achou que vale conferir.
+2. Embaixo, três botões:
+   - ✅ **Publicar** (pede confirmação). Em 2 minutos está no ar, e o robô manda o link curto e o post do X.
+   - ✏️ **Ajustar**: responda por texto ou 🎙️ áudio, do jeito que falaria com um redator ("encurta o título e tira o último parágrafo"), ou mande uma 📸 foto nova. Em uns 5 minutos chega a versão nova.
+   - 🗑️ **Descartar** (pede confirmação).
 
-**Nada vai ao ar sem o seu merge.**
+**Nada vai ao ar sem o seu Publicar.** Você nunca precisa abrir o GitHub.
+
+A página `www.showtimebrasil.com/pauta/` continua funcionando como reserva (sem áudio nem foto); a matéria dela também chega no seu Telegram.
 
 **Preparação (uma vez só):**
 
 1. [x] App do Claude instalado no repositório (21/12/2026).
 2. [x] Chave da assinatura guardada no GitHub como `CLAUDE_CODE_OAUTH_TOKEN` (21/12/2026). Para gerar de novo: no PowerShell, `npx.cmd -y @anthropic-ai/claude-code setup-token`. **Nunca mande essa chave para ninguém, nem para o Claude no chat.**
-3. **Chave do GitHub para a página de pauta** (ela só consegue abrir pautas, nada mais): GitHub → foto no canto → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**.
-   - Nome: `Pauta do site`. Validade: **1 ano** (põe na agenda para renovar).
-   - **Repository access → Only select repositories →** `showtime-brasil-site`.
-   - **Permissions → Repository permissions → Issues → Read and write.** Mais nada.
-   - **Generate token** e copie a chave (começa com `github_pat_`).
-4. **Segredos no Cloudflare:** Workers e Pages → `showtime-brasil-site` → **Configurações → Variáveis e segredos → Adicionar**. Crie os dois como tipo **Segredo**:
-   - `GITHUB_TOKEN`: a chave do passo 3.
-   - `CODIGO_PAUTA`: o código da diretoria, que você inventa (uma palavra fácil de lembrar e difícil de adivinhar, por exemplo `showtime-magic-1987`). Passe o código para a diretoria pelo grupo fechado.
-   Se o código vazar, troque aqui e mande o novo para o pessoal.
-5. **Atalho no celular** (cada pessoa no próprio celular): abra `https://www.showtimebrasil.com/pauta/`.
-   - **iPhone:** no **Safari** → botão **Compartilhar** (quadrado com seta para cima) → **Adicionar à Tela de Início** → nome "Pauta Showtime" → **Adicionar**.
-   - **Android:** no **Chrome** → menu **⋮** → **Adicionar à tela inicial** → nome "Pauta Showtime" → **Adicionar**.
-   Para você: instale o app **GitHub** (App Store ou Play Store) e deixe as notificações ligadas.
+3. [x] Chave do GitHub `Pauta do site` e segredos `GITHUB_TOKEN` e `CODIGO_PAUTA` no Cloudflare (21/12/2026).
+4. **Dar mais duas permissões à chave do GitHub** (o Publicar e o Descartar precisam): GitHub → foto no canto → **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Pauta do site → Edit**. Em **Repository permissions**, deixe **Issues**, **Pull requests** e **Contents** em **Read and write** → **Update**. A chave continua a mesma; não precisa mexer no Cloudflare.
+5. **Criar o robô:** no Telegram, procure **@BotFather** (tem o selo azul) → **Start** → mande `/newbot`.
+   - Nome: `Pauta Showtime`.
+   - Usuário: um nome terminado em `bot`, por exemplo `PautaShowtimeBot` (se estiver ocupado, tente `PautaShowtimeBrasilBot`).
+   - O BotFather responde com a **chave do robô** (algo como `123456:ABC...`). **Não mande essa chave para ninguém, nem para o Claude no chat.**
+   - Opcional: `/setuserpic` para pôr o logo como foto do robô.
+6. **Guardar a chave do robô em dois lugares**, com o nome `TELEGRAM_BOT_TOKEN`:
+   - **Cloudflare:** Workers e Pages → `showtime-brasil-site` → **Configurações → Variáveis e segredos → Adicionar**, tipo **Segredo**.
+   - **GitHub:** repositório → **Settings → Secrets and variables → Actions → New repository secret**.
+7. **Ligar o robô:** abra no navegador `https://www.showtimebrasil.com/api/telegram/ligar?codigo=` seguido do código da diretoria. Tem que aparecer "Robô ligado!".
+8. **Você entra primeiro:** no Telegram, abra o robô → **Start** → mande `/entrar` seguido do código → toque em **Pedro Xerebeu**. Assim as matérias chegam para você aprovar.
+9. **A diretoria entra:** cada um instala o **Telegram** (App Store ou Play Store), abre o link `t.me/` + usuário do robô (por exemplo `t.me/PautaShowtimeBot`), toca em **Start**, manda `/entrar` + código e toca no próprio nome. Cada nome só pode ser usado por uma pessoa.
 
-**Detalhes técnicos:** a página é `src/pages/pauta.astro` e envia para `worker/index.js` (Cloudflare), que abre a pauta no GitHub. A automação fica em `.github/workflows/pauta.yml` e as regras de escrita, em `.github/MANUAL-DE-REDACAO.md` (edite o manual para mudar o estilo). O formulário do próprio GitHub (`.github/ISSUE_TEMPLATE/pauta.yml`) continua funcionando como reserva, para quem tem conta. A lista de nomes vem de `src/data/autores.json`. A matéria da pauta nº N ganha o link curto `/n/(1000 + N)/`. Cada pauta gasta um pouco do limite de uso da sua assinatura do Claude.
+Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pessoal (quem já entrou continua dentro).
+
+**Detalhes técnicos:** o robô fica em `worker/telegram.js` (Cloudflare Worker), com a memória num Durable Object (`worker/estado.js`) e o áudio transcrito pelo Whisper do Workers AI (grátis até uns 200 minutos de áudio por dia). A pauta vira uma issue no GitHub, como antes. A automação (`.github/workflows/pauta.yml`) baixa a foto enviada (`scripts/anexos-pauta.mjs`), chama o Claude, que segue `.github/MANUAL-DE-REDACAO.md` (edite o manual para mudar o estilo), e no fim `scripts/avisar-pauta.mjs` marca a matéria para publicar e manda tudo para o seu Telegram. O botão Publicar faz o merge pela API do GitHub; o Ajustar vira comentário no pedido de publicação, que dispara o job "ajustar". A lista de nomes vem de `src/data/autores.json`. A matéria da pauta nº N ganha o link curto `/n/(1000 + N)/`. Cada pauta gasta um pouco do limite de uso da sua assinatura do Claude.
 ## Pendências do Pedro
 
 - [x] Conta do GitHub e repositório `lashowtimebrasil/showtime-brasil-site` (21/12/2026).
@@ -310,7 +315,7 @@ Ninguém precisa de conta no GitHub nem de app para mandar pauta.
 - [ ] **Sempre usar HTTPS:** Cloudflare → domínio → SSL/TLS → Certificados de borda → ligar "Sempre usar HTTPS".
 - [ ] Rodar o Action uma vez à mão (Actions → Dados e publicação → Run workflow) e conferir em Settings → Actions → General se está "Read and write permissions".
 - [ ] Google Search Console, verificação por DNS (passo 5).
-- [ ] Caixa de pautas: chave do GitHub, segredos no Cloudflare (`GITHUB_TOKEN`, `CODIGO_PAUTA`) e atalho no celular (seção "Caixa de pautas", passos 3 a 5).
+- [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
 - [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
 - [ ] Confirmar os @ depois da troca de nomes de 21/12 (o `youtube.com/@showtime_brasil` ainda não abre) e passar o link do programa no Spotify.

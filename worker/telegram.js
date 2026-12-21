@@ -1,0 +1,457 @@
+// Robô "Pauta Showtime" no Telegram.
+//
+// Diretoria: manda o link (dá para compartilhar direto do app do X), depois áudio, foto ou texto com observações,
+// escolhe o tipo e quem assina. O robô abre a pauta no GitHub, e a automação chama o Claude.
+// Pedro (editor): recebe a matéria pronta aqui, com os botões Publicar, Ajustar e Descartar.
+//
+// Segredos no Cloudflare: TELEGRAM_BOT_TOKEN (do @BotFather), CODIGO_PAUTA, GITHUB_TOKEN.
+// Áudio vira texto pelo Workers AI (Whisper), grátis até ~200 minutos por dia.
+
+import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaLink, corpoDaPauta, espera, json, sha256hex, tituloDaPauta } from './comum.js';
+import { criarIssue, gh } from './github.js';
+import { estado } from './estado.js';
+
+const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
+
+export async function tg(env, metodo, params) {
+  try {
+    const r = await fetch(`${API(env)}/bot${env.TELEGRAM_BOT_TOKEN}/${metodo}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(params),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!d.ok) console.log('Telegram recusou', metodo, JSON.stringify(d).slice(0, 300));
+    return d;
+  } catch (e) {
+    console.log('Telegram fora do ar', metodo, String(e));
+    return { ok: false };
+  }
+}
+
+export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const enviar = (env, chat_id, text, extra = {}) =>
+  tg(env, 'sendMessage', { chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true, ...extra });
+const teclado = (linhas) => ({ inline_keyboard: linhas });
+const segredoWebhook = async (env) => (await sha256hex(`webhook:${env.TELEGRAM_BOT_TOKEN}`)).slice(0, 64);
+
+const AJUDA = [
+  '<b>Como mandar pauta</b>',
+  '1. Mande o link da notícia. No app do X: Compartilhar → Telegram → este robô.',
+  '2. Se quiser, mande também: 🎙️ áudio com observações, 📸 foto para a manchete, ou texto.',
+  '3. Toque no tipo (Notícia, Análise, Artigo) e em quem assina.',
+  '',
+  'Sem foto? A gente escolhe uma. Toda matéria sai com imagem.',
+  'O Pedro aprova antes de ir ao ar, e eu te aviso quando sair.',
+  '',
+  '/cancelar desiste da pauta que você está montando.',
+].join('\n');
+
+// ---------- Botões ----------
+
+const botoesTipo = () =>
+  teclado([
+    [{ text: '📰 Notícia', callback_data: 'tipo:0' }, { text: '📊 Análise', callback_data: 'tipo:1' }],
+    [{ text: '✍️ Artigo', callback_data: 'tipo:2' }, { text: '📰+📊 Notícia e análise', callback_data: 'tipo:3' }],
+    [{ text: '❌ Cancelar', callback_data: 'cancelar' }],
+  ]);
+
+const botoesAutor = () => {
+  const linhas = [];
+  AUTORES.forEach((a, i) => {
+    if (i % 2 === 0) linhas.push([]);
+    linhas[linhas.length - 1].push({ text: a, callback_data: `autor:${i}` });
+  });
+  linhas.push([{ text: '↩️ Voltar', callback_data: 'voltar' }]);
+  return teclado(linhas);
+};
+
+export const botoesAprovacao = (pr) =>
+  teclado([
+    [{ text: '✅ Publicar', callback_data: `pub:${pr}` }],
+    [{ text: '✏️ Ajustar', callback_data: `aj:${pr}` }, { text: '🗑️ Descartar', callback_data: `desc:${pr}` }],
+  ]);
+
+function painel(r) {
+  const linhas = [`📝 <b>Pauta em montagem</b>`, esc(r.link)];
+  if (r.fotos.length) linhas.push(`📸 ${r.fotos.length} foto${r.fotos.length > 1 ? 's' : ''} para a manchete`);
+  for (const o of r.obs) linhas.push(`• ${esc(o.length > 300 ? o.slice(0, 300) + '…' : o)}`);
+  if (r.tipo) linhas.push(`Tipo: <b>${esc(r.tipo)}</b>`);
+  linhas.push('', r.tipo ? 'Quem assina a matéria?' : 'Pode mandar áudio, foto ou texto. Quando terminar, escolha o tipo:');
+  return linhas.join('\n');
+}
+
+// ---------- Áudio ----------
+
+async function baixarArquivo(env, fileId) {
+  const f = await tg(env, 'getFile', { file_id: fileId });
+  if (!f.ok) return null;
+  const r = await fetch(`${API(env)}/file/bot${env.TELEGRAM_BOT_TOKEN}/${f.result.file_path}`);
+  return r.ok ? r : null;
+}
+
+async function transcrever(env, fileId) {
+  if (!env.AI) return null;
+  try {
+    const r = await baixarArquivo(env, fileId);
+    if (!r) return null;
+    const buf = new Uint8Array(await r.arrayBuffer());
+    let bin = '';
+    for (let i = 0; i < buf.length; i += 0x8000) bin += String.fromCharCode(...buf.subarray(i, i + 0x8000));
+    try {
+      const out = await env.AI.run('@cf/openai/whisper-large-v3-turbo', { audio: btoa(bin), language: 'pt' });
+      if (out?.text?.trim()) return out.text.trim();
+    } catch (e) {
+      console.log('Whisper turbo falhou, tentando o Whisper comum', String(e));
+    }
+    const out = await env.AI.run('@cf/openai/whisper', { audio: [...buf] });
+    return (out?.text || '').trim() || null;
+  } catch (e) {
+    console.log('Falha ao transcrever', String(e));
+    return null;
+  }
+}
+
+// ---------- Entrada do webhook ----------
+
+export async function webhook(request, env, ctx) {
+  if (request.method !== 'POST') return new Response('ok');
+  if (!env.TELEGRAM_BOT_TOKEN) return new Response('robô desligado', { status: 503 });
+  if (request.headers.get('x-telegram-bot-api-secret-token') !== (await segredoWebhook(env))) {
+    return new Response('proibido', { status: 403 });
+  }
+  const update = await request.json().catch(() => null);
+  if (update) ctx.waitUntil(tratar(update, env).catch((e) => console.log('Erro no robô', e?.stack || String(e))));
+  return new Response('ok');
+}
+
+/** Liga o robô: aponta o Telegram para este site. Abrir uma vez: /api/telegram/ligar?codigo=CÓDIGO */
+export async function ligar(request, env) {
+  const codigo = new URL(request.url).searchParams.get('codigo') || '';
+  if (!env.TELEGRAM_BOT_TOKEN || !env.CODIGO_PAUTA) return json(503, { erro: 'Faltam os segredos TELEGRAM_BOT_TOKEN e CODIGO_PAUTA no Cloudflare.' });
+  if (codigo !== env.CODIGO_PAUTA) {
+    await espera(1500);
+    return json(401, { erro: 'Código da diretoria errado.' });
+  }
+  const url = `${new URL(request.url).origin}/api/telegram`;
+  const w = await tg(env, 'setWebhook', {
+    url,
+    secret_token: await segredoWebhook(env),
+    allowed_updates: ['message', 'callback_query'],
+    drop_pending_updates: true,
+  });
+  await tg(env, 'setMyCommands', {
+    commands: [
+      { command: 'ajuda', description: 'Como mandar pauta' },
+      { command: 'cancelar', description: 'Desistir da pauta em montagem' },
+      { command: 'entrar', description: 'Entrar com o código da diretoria' },
+    ],
+  });
+  const eu = await tg(env, 'getMe', {});
+  return w.ok
+    ? new Response(`Robô ligado! Abra o Telegram e procure @${eu.result?.username}. Mande /entrar CÓDIGO.`, { headers: { 'content-type': 'text/plain; charset=utf-8' } })
+    : json(502, { erro: 'O Telegram não aceitou. Confira o TELEGRAM_BOT_TOKEN.', detalhe: w.description });
+}
+
+// ---------- Mensagens ----------
+
+async function tratar(update, env) {
+  const db = estado(env);
+  if (update.callback_query) return botao(update.callback_query, env, db);
+  const m = update.message;
+  if (!m || m.chat.type !== 'private') return;
+  const uid = String(m.from.id);
+  const chat = m.chat.id;
+  const texto = (m.text || m.caption || '').trim();
+
+  if (/^\/start\b/.test(texto)) {
+    const u = await db.ler(`usuario:${uid}`);
+    return enviar(env, chat, u ? `Oi, ${esc(u.nome)}!\n\n${AJUDA}` : 'Oi! Sou o robô de pautas do Showtime Brasil.\nPara entrar, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
+  }
+  if (/^\/entrar\b/.test(texto)) return entrar(env, db, uid, chat, texto.split(/\s+/)[1] || '');
+
+  const usuario = await db.ler(`usuario:${uid}`);
+  if (!usuario) return enviar(env, chat, 'Para usar o robô, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
+  if (/^\/ajuda\b/.test(texto)) return enviar(env, chat, AJUDA);
+  if (/^\/cancelar\b/.test(texto)) {
+    await db.apagar(`rascunho:${uid}`);
+    await db.apagar(`ajuste:${uid}`);
+    return enviar(env, chat, 'Cancelado. Quando quiser, é só mandar um link novo.');
+  }
+
+  const audio = m.voice || m.audio;
+  const fotoId = m.photo?.length ? m.photo[m.photo.length - 1].file_id : /^image\//.test(m.document?.mime_type || '') ? m.document.file_id : null;
+  const link = achaLink(texto);
+
+  // Pedro pediu ajuste: a próxima mensagem dele (texto, áudio ou foto) é a instrução.
+  const ajuste = await db.ler(`ajuste:${uid}`);
+  if (ajuste && !link) return enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId });
+
+  let transcricao = null;
+  if (audio) {
+    await tg(env, 'sendChatAction', { chat_id: chat, action: 'typing' });
+    transcricao = await transcrever(env, audio.file_id);
+  }
+
+  let r = await db.ler(`rascunho:${uid}`);
+  if (link) {
+    if (ajuste) await db.apagar(`ajuste:${uid}`);
+    if (r) await enviar(env, chat, 'A pauta que você estava montando foi trocada por esta.');
+    r = { link, obs: [], fotos: [], chat };
+    const resto = texto.replace(link, '').replace(/\s+([.,;:!?]+)(\s|$)/g, '$2').trim();
+    if (resto) r.obs.push(resto);
+    if (fotoId) r.fotos.push(fotoId);
+    await db.gravar(`rascunho:${uid}`, r);
+    return enviar(env, chat, painel(r), { reply_markup: botoesTipo() });
+  }
+  if (!r) {
+    return enviar(env, chat, 'Primeiro mande o <b>link</b> da notícia (do X, da ESPN, de onde for). Depois dá para mandar áudio, foto ou texto com observações.\n\n/ajuda mostra o passo a passo.');
+  }
+  if (audio) {
+    if (!transcricao) return enviar(env, chat, 'Não consegui entender o áudio. Pode mandar de novo ou escrever?', { reply_markup: r.tipo ? botoesAutor() : botoesTipo() });
+    r.obs.push(`(áudio) ${transcricao}`);
+    await db.gravar(`rascunho:${uid}`, r);
+    return enviar(env, chat, `🎙️ Anotei o áudio:\n<i>${esc(transcricao)}</i>\n\n${r.tipo ? 'Quem assina?' : 'Mais alguma coisa? Senão, escolha o tipo:'}`, { reply_markup: r.tipo ? botoesAutor() : botoesTipo() });
+  }
+  if (fotoId) {
+    r.fotos.push(fotoId);
+    if (texto) r.obs.push(texto);
+    await db.gravar(`rascunho:${uid}`, r);
+    return enviar(env, chat, `📸 Foto da manchete guardada.\n\n${r.tipo ? 'Quem assina?' : 'Mais alguma coisa? Senão, escolha o tipo:'}`, { reply_markup: r.tipo ? botoesAutor() : botoesTipo() });
+  }
+  if (texto) {
+    r.obs.push(texto);
+    await db.gravar(`rascunho:${uid}`, r);
+    return enviar(env, chat, `📝 Anotado.\n\n${r.tipo ? 'Quem assina?' : 'Mais alguma coisa? Senão, escolha o tipo:'}`, { reply_markup: r.tipo ? botoesAutor() : botoesTipo() });
+  }
+}
+
+async function entrar(env, db, uid, chat, codigo) {
+  if (!codigo) return enviar(env, chat, 'Mande junto o código: <code>/entrar CÓDIGO</code>');
+  if (codigo !== env.CODIGO_PAUTA) {
+    await espera(1500);
+    return enviar(env, chat, 'Código errado. Peça o código da diretoria ao Pedro.');
+  }
+  const usuarios = await db.listar('usuario:');
+  const ocupados = Object.entries(usuarios).filter(([k]) => k !== `usuario:${uid}`).map(([, u]) => u.nome);
+  const livres = REMETENTES.map((n, i) => [n, i]).filter(([n]) => !ocupados.includes(n));
+  if (!livres.length) return enviar(env, chat, 'Todos os nomes da diretoria já estão cadastrados. Fale com o Pedro.');
+  await db.gravar(`entrando:${uid}`, true);
+  return enviar(env, chat, 'Código certo! Quem é você?', {
+    reply_markup: teclado(livres.map(([n, i]) => [{ text: n, callback_data: `eu:${i}` }])),
+  });
+}
+
+async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId }) {
+  let instrucao = texto;
+  if (audio) {
+    await tg(env, 'sendChatAction', { chat_id: chat, action: 'typing' });
+    const t = await transcrever(env, audio.file_id);
+    if (!t) return enviar(env, chat, 'Não consegui entender o áudio. Pode mandar de novo ou escrever?');
+    instrucao = `(áudio) ${t}`;
+  }
+  if (!instrucao && !fotoId) return enviar(env, chat, 'Me diga o que mudar: escreva, mande um áudio ou uma foto nova.');
+  const corpo = [
+    instrucao || 'Troque a imagem da manchete pela foto enviada.',
+    fotoId ? '\n(Foto nova enviada pelo Telegram: use como imagem da manchete. A automação baixa em anexos/.)' : '',
+    fotoId ? `<!-- telegram-fotos: ${fotoId} -->` : '',
+    '\n_Pedido de ajuste enviado pelo Telegram._',
+  ].join('\n');
+  const c = await gh(env, `/repos/${REPO}/issues/${ajuste.pr}/comments`, { method: 'POST', body: { body: corpo } });
+  if (!c.ok) return enviar(env, chat, '⚠️ O GitHub não aceitou o pedido de ajuste agora. Tente de novo em um minuto.');
+  await db.apagar(`ajuste:${uid}`);
+  return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.`);
+}
+
+// ---------- Botões ----------
+
+async function botao(q, env, db) {
+  const uid = String(q.from.id);
+  const chat = q.message?.chat.id;
+  const msgId = q.message?.message_id;
+  const [acao, arg] = String(q.data || '').split(':');
+  const responder = (text = '') => tg(env, 'answerCallbackQuery', { callback_query_id: q.id, text });
+  const editar = (text, reply_markup) =>
+    tg(env, 'editMessageText', { chat_id: chat, message_id: msgId, text, parse_mode: 'HTML', disable_web_page_preview: true, reply_markup });
+  const tirarBotoes = () => tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msgId, reply_markup: teclado([]) });
+
+  if (acao === 'eu') {
+    if (!(await db.ler(`entrando:${uid}`))) return responder('Mande /entrar CÓDIGO primeiro.');
+    const nome = REMETENTES[Number(arg)];
+    const usuarios = await db.listar('usuario:');
+    if (!nome || Object.entries(usuarios).some(([k, u]) => k !== `usuario:${uid}` && u.nome === nome)) return responder('Esse nome já está cadastrado.');
+    await db.gravar(`usuario:${uid}`, { nome, chat });
+    await db.apagar(`entrando:${uid}`);
+    if (nome === EDITOR) await db.gravar('editor', { uid, chat });
+    await responder('Cadastrado!');
+    await editar(`✅ Pronto, ${esc(nome)}! Você está cadastrado.${nome === EDITOR ? '\n\nVocê é o editor: as matérias prontas chegam aqui para você aprovar.' : ''}`);
+    return enviar(env, chat, AJUDA);
+  }
+
+  const usuario = await db.ler(`usuario:${uid}`);
+  if (!usuario) return responder('Mande /entrar CÓDIGO primeiro.');
+
+  if (acao === 'tipo' || acao === 'autor' || acao === 'voltar' || acao === 'cancelar') {
+    const r = await db.ler(`rascunho:${uid}`);
+    if (!r) {
+      await responder('Essa pauta já foi enviada ou cancelada.');
+      return tirarBotoes();
+    }
+    if (acao === 'cancelar') {
+      await db.apagar(`rascunho:${uid}`);
+      await responder('Cancelada');
+      return editar('❌ Pauta cancelada.');
+    }
+    if (acao === 'voltar') {
+      delete r.tipo;
+      await db.gravar(`rascunho:${uid}`, r);
+      await responder();
+      return editar(painel(r), botoesTipo());
+    }
+    if (acao === 'tipo') {
+      r.tipo = TIPOS[Number(arg)] || TIPOS[0];
+      await db.gravar(`rascunho:${uid}`, r);
+      await responder(r.tipo);
+      return editar(painel(r), botoesAutor());
+    }
+    // autor: envia a pauta
+    if (!r.tipo) return responder('Escolha o tipo primeiro.');
+    const autor = AUTORES[Number(arg)] || 'Showtime Brasil';
+    await responder('Enviando...');
+    const numero = await criarIssue(
+      env,
+      tituloDaPauta(r.tipo, usuario.nome, r.link),
+      corpoDaPauta({ link: r.link, tipo: r.tipo, autor, observacao: r.obs.join('\n\n'), remetente: usuario.nome, origem: 'pelo robô do Telegram', fotos: r.fotos, chat }),
+    );
+    if (!numero) return enviar(env, chat, '⚠️ O GitHub não aceitou a pauta agora. Tente tocar no nome de novo em um minuto.');
+    await db.apagar(`rascunho:${uid}`);
+    await db.gravar(`pauta:${numero}`, { chat, nome: usuario.nome, link: r.link });
+    await editar(`✅ <b>Pauta nº ${numero} enviada!</b>\n${esc(r.tipo)} · assina ${esc(autor)}\n${esc(r.link)}\n\nEm uns 5 a 10 minutos a matéria fica pronta e vai para o Pedro aprovar. Te aviso quando sair.`);
+    const editor = await db.ler('editor');
+    if (editor && editor.uid !== uid) await enviar(env, editor.chat, `📥 Nova pauta nº ${numero} de <b>${esc(usuario.nome)}</b>: ${esc(r.tipo)}\n${esc(r.link)}\n\nO redator já está escrevendo.`);
+    return;
+  }
+
+  // Daqui para baixo, só o editor.
+  const editor = await db.ler('editor');
+  if (!editor || editor.uid !== uid) return responder('Só o Pedro aprova as matérias.');
+  const pr = Number(arg);
+  const pedido = (await db.ler(`pedido:${pr}`)) || {};
+  const nomeMateria = pedido.titulo ? `«${esc(pedido.titulo)}»` : `do pedido nº ${pr}`;
+
+  if (acao === 'pub') {
+    await responder();
+    return tg(env, 'editMessageReplyMarkup', {
+      chat_id: chat, message_id: msgId,
+      reply_markup: teclado([[{ text: '✅ Sim, publicar agora', callback_data: `pubsim:${pr}` }], [{ text: '↩️ Voltar', callback_data: `volta:${pr}` }]]),
+    });
+  }
+  if (acao === 'desc') {
+    await responder();
+    return tg(env, 'editMessageReplyMarkup', {
+      chat_id: chat, message_id: msgId,
+      reply_markup: teclado([[{ text: '🗑️ Sim, descartar', callback_data: `descsim:${pr}` }], [{ text: '↩️ Voltar', callback_data: `volta:${pr}` }]]),
+    });
+  }
+  if (acao === 'volta') {
+    await responder();
+    return tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msgId, reply_markup: botoesAprovacao(pr) });
+  }
+  if (acao === 'pubsim') {
+    await responder('Publicando...');
+    const r = await gh(env, `/repos/${REPO}/pulls/${pr}/merge`, { method: 'PUT', body: { merge_method: 'squash' } });
+    if (!r.ok) {
+      const ja = r.status === 405 && /already merged|not mergeable/i.test(JSON.stringify(r.dados));
+      return enviar(env, chat, ja ? 'Esse pedido já foi publicado ou fechado.' : `⚠️ Não consegui publicar agora (${r.status}). Tente de novo em um minuto.`);
+    }
+    await tirarBotoes();
+    const link = pedido.linkCurto ? `${SITE}/n/${pedido.linkCurto}/` : SITE;
+    await enviar(env, chat, `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}${pedido.postX ? `\n\n<b>Post para o X</b> (toque para copiar):\n<code>${esc(pedido.postX)} ${link}</code>` : ''}`);
+    if (pedido.remetente && pedido.remetente.chat !== chat) await enviar(env, pedido.remetente.chat, `🎉 Sua pauta virou matéria publicada: ${nomeMateria}\n${link}`);
+    await db.apagar(`pedido:${pr}`);
+    return;
+  }
+  if (acao === 'descsim') {
+    await responder('Descartada');
+    await gh(env, `/repos/${REPO}/pulls/${pr}`, { method: 'PATCH', body: { state: 'closed' } });
+    if (pedido.issue) await gh(env, `/repos/${REPO}/issues/${pedido.issue}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'not_planned' } });
+    await tirarBotoes();
+    await enviar(env, chat, `🗑️ Matéria ${nomeMateria} descartada.`);
+    if (pedido.remetente && pedido.remetente.chat !== chat) await enviar(env, pedido.remetente.chat, `A matéria da sua pauta (${nomeMateria}) não vai ao ar desta vez. Valeu pela pauta!`);
+    await db.apagar(`pedido:${pr}`);
+    return;
+  }
+  if (acao === 'aj') {
+    await responder();
+    await db.gravar(`ajuste:${uid}`, { pr });
+    return enviar(env, chat, `✏️ O que mudar na matéria ${nomeMateria}?\nEscreva, mande um 🎙️ áudio ou uma 📸 foto nova para a manchete.`, {
+      reply_markup: { force_reply: true, input_field_placeholder: 'O que mudar?' },
+    });
+  }
+  return responder();
+}
+
+// ---------- Avisos que vêm da automação do GitHub ----------
+
+/** POST /api/avisar (scripts/avisar-pauta.mjs): matéria pronta, ajustada ou falha. Autenticado com x-chave = TELEGRAM_BOT_TOKEN. */
+export async function avisar(request, env) {
+  if (request.method !== 'POST') return json(405, { erro: 'POST' });
+  if (!env.TELEGRAM_BOT_TOKEN || request.headers.get('x-chave') !== env.TELEGRAM_BOT_TOKEN) return json(401, { erro: 'chave' });
+  const d = await request.json().catch(() => null);
+  if (!d) return json(400, { erro: 'json' });
+  const db = estado(env);
+  const editor = await db.ler('editor');
+  if (!editor) return json(409, { erro: 'O Pedro ainda não entrou no robô.' });
+  const pauta = d.issue ? await db.ler(`pauta:${d.issue}`) : null;
+
+  if (d.evento === 'falhou') {
+    const texto = `⚠️ <b>${d.pr ? `Não consegui ajustar a matéria do pedido nº ${d.pr}` : `Não saiu matéria da pauta nº ${d.issue}`}</b>\n\n${esc(d.motivo || 'Sem detalhes.')}`;
+    await enviar(env, editor.chat, texto);
+    if (!d.pr && pauta && pauta.chat !== editor.chat) await enviar(env, pauta.chat, `A pauta nº ${d.issue} não virou matéria:\n${esc(d.motivo || 'sem detalhes')}`);
+    return json(200, { ok: true });
+  }
+
+  // pronta ou ajustada
+  const cabeca = d.evento === 'ajustada' ? '✏️ <b>Versão ajustada</b>' : '📰 <b>Matéria pronta para aprovar</b>';
+  if (d.resposta) await enviar(env, editor.chat, `${cabeca}\n<i>${esc(d.resposta)}</i>`);
+  for (const [i, m] of (d.materias || []).entries()) {
+    if (m.foto) {
+      const f = await tg(env, 'sendPhoto', { chat_id: editor.chat, photo: m.foto, caption: m.legenda, parse_mode: 'HTML' });
+      if (!f.ok) await enviar(env, editor.chat, m.legenda);
+    } else {
+      await enviar(env, editor.chat, m.legenda);
+    }
+    const ultima = i === d.materias.length - 1;
+    for (const [j, parte] of m.partes.entries()) {
+      const fim = ultima && j === m.partes.length - 1;
+      await enviar(env, editor.chat, parte, fim ? { reply_markup: botoesAprovacao(d.pr) } : {});
+    }
+  }
+  await db.gravar(`pedido:${d.pr}`, {
+    issue: d.issue,
+    titulo: d.titulo,
+    linkCurto: d.linkCurto,
+    postX: d.postX,
+    remetente: pauta ? { chat: pauta.chat, nome: pauta.nome } : null,
+  });
+  if (d.evento === 'pronta' && pauta && pauta.chat !== editor.chat) {
+    await enviar(env, pauta.chat, `📰 Sua pauta nº ${d.issue} virou matéria: «${esc(d.titulo)}». Está com o Pedro para aprovar.`);
+  }
+  return json(200, { ok: true });
+}
+
+/** GET /api/anexo?file_id=...: a automação baixa a foto enviada pelo Telegram. Autenticado com x-chave. */
+export async function anexo(request, env) {
+  if (!env.TELEGRAM_BOT_TOKEN || request.headers.get('x-chave') !== env.TELEGRAM_BOT_TOKEN) return json(401, { erro: 'chave' });
+  const fileId = new URL(request.url).searchParams.get('file_id') || '';
+  const r = fileId ? await baixarArquivo(env, fileId) : null;
+  if (!r) return json(404, { erro: 'arquivo não encontrado' });
+  return new Response(r.body, { headers: { 'content-type': r.headers.get('content-type') || 'application/octet-stream' } });
+}
+
+/** Aviso de pauta que veio pela página /pauta/ do site. */
+export async function avisarPautaDoSite(env, numero, remetente, tipo, link) {
+  if (!env.TELEGRAM_BOT_TOKEN || !env.ESTADO) return;
+  const editor = await estado(env).ler('editor');
+  if (editor) await enviar(env, editor.chat, `📥 Nova pauta nº ${numero} de <b>${esc(remetente)}</b> (pelo site): ${esc(tipo)}\n${esc(link)}\n\nO redator já está escrevendo.`);
+}

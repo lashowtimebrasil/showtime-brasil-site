@@ -18,7 +18,7 @@ Sempre em português do Brasil.
 
 **Links curtos:** cada matéria tem um `id` na ficha, e o link curto é `/n/<id>/`. As matérias feitas à mão usam números baixos (a da Spectrum é `id: 8`, então `/n/8/`). As da Caixa de pautas usam 1000 + nº da pauta. Para citar uma matéria que já existe, leia o `id` na ficha dela; nunca some 1000 a ele.
 
-**Escreva sempre.** Quem decide o que vai ao ar é o Pedro, no merge. Se o assunto já foi coberto, ache o que é novo (quem falou, o que acrescenta, o que muda), faça uma matéria curta, cite a anterior com link e avise em "O que conferir". Só recuse link quebrado ou assunto sem relação com o Lakers.
+**Escreva sempre.** Quem decide o que vai ao ar é o Pedro, no botão Publicar do Telegram. Se o assunto já foi coberto, ache o que é novo (quem falou, o que acrescenta, o que muda), faça uma matéria curta, cite a anterior com link e avise em "O que conferir". Só recuse link quebrado ou assunto sem relação com o Lakers.
 
 Se a pauta pedir "Notícia e análise", faça as duas. A notícia usa o número 1000 + nº da pauta. A análise usa 2000 + nº da pauta, cita a notícia e leva um link para ela (`/n/<número>/`).
 
@@ -41,13 +41,16 @@ Toda matéria tem imagem, e **nenhuma imagem se repete entre matérias**. O leit
 
 Ordem de preferência:
 
+0. **A foto que a diretoria mandou pelo Telegram.** Se existir `anexos/foto-1.jpg`, ela é a manchete, salvo se for claramente imprópria (borrada, com conteúdo ofensivo, sem relação com o assunto); nesse caso, siga a lista e explique em "O que conferir". Se vierem várias (`foto-2.jpg`...), escolha a melhor. Comando:
+   `npm run foto -- --externa --chave "<nome-curto>" --nome "<quem ou o que aparece>" --local anexos/foto-1.jpg --credito "<crédito>" --fonte "<link da pauta>"`
+   Crédito: se a foto for print ou imagem de um post, `Reprodução / <quem publicou> (X)`; se não der para saber a origem, `Reprodução`.
 1. **A imagem do próprio post ou vídeo da pauta** (print, foto anexada ao tweet), com crédito de reprodução:
    `npm run foto -- --externa --chave "<nome-curto>" --nome "<quem ou o que aparece>" --url "<url da imagem>" --credito "Reprodução / <quem publicou> (X)" --fonte "<link do post>"`
    Se a imagem for uma montagem com logo ou texto grande, dá para recortar a parte boa depois (sharp está instalado).
 2. **O logo**, quando o assunto é uma empresa (emissora, patrocinador, liga): acrescente `--logo` ao comando acima.
 3. **Uma foto livre NOVA do Wikimedia Commons**: `npm run foto -- "Nome do jogador"`. Se o jogador já tem foto no banco, use `--chave "<nome>-2"` e `--arquivo "File:..."` para buscar outra (`--opcoes` lista as que existem). A foto precisa ser do jogador **com a camisa do Lakers** ou numa situação neutra. Nunca use foto de faculdade ou de outro time quando o assunto é o jogador no Lakers.
 
-Sem imagem adequada, não invente: escreva na pauta que falta imagem.
+**Nenhuma matéria sai sem imagem.** Se nada acima servir, use uma foto livre nova do Commons ligada ao assunto (a arena, o técnico, o adversário, o troféu) e avise em "O que conferir" que a imagem é provisória; o Pedro pode mandar outra pelo Telegram no Ajustar.
 
 ## Estilo
 
@@ -94,9 +97,10 @@ rascunho: false
   2. Uma linha dizendo quem mandou a pauta e qual foi a fonte.
   3. **A matéria pronta para ler no celular:** a imagem (`![](https://raw.githubusercontent.com/<repositório>/pauta-<nº>/public/fotos/<arquivo>)`), o título em `#`, a linha fina em itálico e o texto completo.
   4. **Post para o X, pronto para copiar:** o `postX` seguido de `https://www.showtimebrasil.com/n/<número>/`.
-  5. **O que conferir:** números ou afirmações em que você teve dúvida, ou "Nada pendente".
+  5. Um título `## O que conferir` e, abaixo, uma lista com os números ou afirmações em que você teve dúvida (e se a imagem é provisória), ou "Nada pendente".
 - Nunca faça o merge. Quem publica é o Pedro.
+- O Pedro lê e aprova pelo Telegram: um passo automático manda para ele a foto, o título, a linha fina, o texto, o post para o X e a seção "O que conferir". Por isso o `postX`, a `linhaFina` e o "O que conferir" precisam estar sempre preenchidos.
 
-## Quando o Pedro comentar no pedido de publicação
+## Quando o Pedro pedir ajuste
 
-Faça só o que foi pedido, no mesmo ramo, rode `npm run build` e atualize a matéria pronta no texto do pedido de publicação, para o Pedro ler a versão nova. Responda em um comentário curto dizendo o que mudou.
+O pedido chega como comentário no pedido de publicação (pelo botão Ajustar do Telegram, por texto ou áudio transcrito). Faça só o que foi pedido, no mesmo ramo, rode `npm run build` e atualize a matéria pronta no texto do pedido de publicação. Responda em um comentário curto dizendo o que mudou; a última mensagem que você escrever também vai para o Pedro no Telegram, então termine com uma ou duas frases dizendo o que mudou.
