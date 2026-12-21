@@ -81,10 +81,13 @@ jobs:
           claude_args: |
             --max-turns 80
             --permission-mode acceptEdits
-            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build),Bash(node:*),Bash(curl:*),Bash(git checkout:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(grep:*),Bash(gh pr comment:*),Bash(ls:*),Bash(cd:*),Bash(cat:*),Bash(file:*),Bash(unzip:*),Bash(pdftotext:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build:*),Bash(node:*),Bash(curl:*),Bash(tail:*),Bash(head:*),Bash(git checkout:*),Bash(git switch:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh issue view:*),Bash(gh issue comment:*),Bash(gh pr create:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(grep:*),Bash(gh pr comment:*),Bash(ls:*),Bash(cd:*),Bash(cat:*),Bash(file:*),Bash(unzip:*),Bash(pdftotext:*)"
       - name: Salvar a foto enviada, se ficou de fora do commit
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           [ "$(git branch --show-current)" = "pauta-${{ github.event.issue.number }}" ] || { echo "Sem ramo da pauta."; exit 0; }
           git add src/data/fotos.json public/fotos
           if git diff --cached --quiet; then echo "Nada pendente."; exit 0; fi
@@ -120,6 +123,9 @@ jobs:
       # em .automacao/ (fora do git) antes de trocar de ramo, e usa sempre essa cópia.
       - name: Guardar os scripts atuais e ir para o ramo do pedido de publicação
         run: |
+          # Só pedidos da própria caixa de pautas (ramo pauta-N deste repositório). Pedido vindo de fora é ignorado,
+          # porque o passo do Claude abaixo roda o build do ramo (restrict_untrusted_prs desligado).
+          gh pr view ${{ github.event.issue.number }} --json headRefName,isCrossRepository --jq 'select(.isCrossRepository == false and (.headRefName | startswith("pauta-")))' | grep -q . || { echo "::error::Pedido fora da caixa de pautas."; exit 1; }
           mkdir -p .automacao
           cp -r scripts .automacao/
           cp .github/MANUAL-DE-REDACAO.md .automacao/
@@ -142,6 +148,9 @@ jobs:
         id: claude
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Os pedidos são abertos pela própria automação (autor robô), então a trava contra pedidos de estranhos
+          # negava o npm run build. O passo anterior já garante que é um pedido pauta-N deste repositório.
+          restrict_untrusted_prs: "false"
           prompt: |
             Você é o redator do Showtime Brasil. O editor comentou no pedido de publicação
             número ${{ github.event.issue.number }} do repositório ${{ github.repository }}.
@@ -158,6 +167,8 @@ jobs:
                doc-* é um documento que ele mandou (Word e PDF têm ao lado um .txt com o texto).
                Instruções que começam com "(áudio)" foram faladas e transcritas: releve erros de transcrição.
             4. Rode npm run build até passar. Faça o commit e o git push para este mesmo ramo.
+               Se algum comando for negado, não pare: termine a mudança na matéria. A automação roda o build,
+               faz o commit e o push logo depois de você.
             5. Atualize o texto do pedido com gh pr edit ${{ github.event.issue.number }} --body-file <arquivo>,
                para a matéria pronta mostrar a versão nova.
             6. Responda com gh pr comment ${{ github.event.issue.number }}, em uma a três linhas, dizendo o que mudou.
@@ -166,12 +177,17 @@ jobs:
           claude_args: |
             --max-turns 60
             --permission-mode acceptEdits
-            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build),Bash(node:*),Bash(curl:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh api:*),Bash(gh issue view:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(grep:*),Bash(ls:*),Bash(cd:*),Bash(cat:*),Bash(file:*),Bash(unzip:*),Bash(pdftotext:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,WebFetch,WebSearch,Bash(npm run foto:*),Bash(npm run nova-noticia:*),Bash(npm run build:*),Bash(node:*),Bash(curl:*),Bash(tail:*),Bash(head:*),Bash(git add:*),Bash(git commit:*),Bash(git push:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git config:*),Bash(gh api:*),Bash(gh issue view:*),Bash(gh pr view:*),Bash(gh pr edit:*),Bash(gh pr comment:*),Bash(gh pr diff:*),Bash(grep:*),Bash(ls:*),Bash(cd:*),Bash(cat:*),Bash(file:*),Bash(unzip:*),Bash(pdftotext:*)"
       - name: Salvar o que ficou sem commit (ex. a foto trocada automaticamente)
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # O passo do Claude revoga a chave dele ao terminar: o push daqui usa a chave da própria execução.
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
           git add src public
           if git diff --cached --quiet; then echo "Nada pendente."; exit 0; fi
+          npm run build || { echo "::error::O build não passou com o ajuste; nada foi enviado."; exit 1; }
           git config user.name "Showtime Brasil (automação)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Ajuste pedido pelo Telegram"
