@@ -8,7 +8,7 @@
 // Áudio vira texto pelo Workers AI (Whisper), grátis até ~200 minutos por dia.
 
 import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaLink, corpoDaPauta, espera, json, marcaDocs, sha256hex, tituloDaPauta } from './comum.js';
-import { criarIssue, gh, publicarPedido } from './github.js';
+import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
@@ -71,7 +71,7 @@ const botoesAutor = () => {
 
 export const botoesAprovacao = (pr) =>
   teclado([
-    [{ text: '✅ Publicar', callback_data: `pub:${pr}` }],
+    [{ text: '✅ Publicar', callback_data: `pub:${pr}` }, { text: '⭐ Publicar como manchete', callback_data: `pubm:${pr}` }],
     [{ text: '✏️ Ajustar', callback_data: `aj:${pr}` }, { text: '🗑️ Descartar', callback_data: `desc:${pr}` }],
   ]);
 
@@ -151,6 +151,7 @@ export async function ligar(request, env) {
     commands: [
       { command: 'ajuda', description: 'Como mandar pauta' },
       { command: 'cancelar', description: 'Desistir da pauta em montagem' },
+      { command: 'manchete', description: 'Pedro: pôr ou tirar matéria das Manchetes' },
       { command: 'entrar', description: 'Entrar com o código da diretoria' },
     ],
   });
@@ -180,6 +181,7 @@ async function tratar(update, env) {
   const usuario = await db.ler(`usuario:${uid}`);
   if (!usuario) return enviar(env, chat, 'Para usar o robô, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
   if (/^\/ajuda\b/.test(texto)) return enviar(env, chat, AJUDA);
+  if (/^\/manchete\b/.test(texto)) return comandoManchete(env, db, uid, chat, texto);
   if (/^\/cancelar\b/.test(texto)) {
     await db.apagar(`rascunho:${uid}`);
     await db.apagar(`ajuste:${uid}`);
@@ -295,6 +297,60 @@ async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, 
   return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.${aviso}`);
 }
 
+// ---------- Manchetes ----------
+
+const AJUDA_MANCHETE = [
+  '<b>Manchetes da home</b> (só o Pedro)',
+  'Na hora de aprovar, toque em ⭐ <b>Publicar como manchete</b>.',
+  'Para uma matéria que já está no ar, mande o link:',
+  '<code>/manchete https://www.showtimebrasil.com/n/1006/</code>',
+  'Para tirar antes das 48 horas:',
+  '<code>/manchete tirar https://www.showtimebrasil.com/n/1006/</code>',
+].join('\n');
+
+/** Acha o arquivo da matéria pelo link: /n/1006/ (link curto) ou /noticias/nome-da-materia/. */
+async function arquivoDoLink(env, link) {
+  let url;
+  try {
+    url = new URL(link);
+  } catch {
+    return null;
+  }
+  let caminho = url.pathname;
+  const curto = caminho.match(/^\/n\/(\d+)\/?$/);
+  if (curto) {
+    // O link curto é um redirecionamento do próprio site (arquivo _redirects em dist/).
+    const pedido = new Request(`https://www.showtimebrasil.com/n/${curto[1]}/`, { redirect: 'manual' });
+    const r = env.ASSETS ? await env.ASSETS.fetch(pedido) : await fetch(pedido);
+    // Com o _redirects vem um 301 com "location"; sem ele, a página reserva /n/<id>/ traz o destino no link canônico.
+    const destino = r.headers.get('location') || (await r.text().catch(() => '')).match(/rel="canonical" href="([^"]+)"/)?.[1] || '/';
+    caminho = new URL(destino, 'https://www.showtimebrasil.com').pathname;
+  }
+  const m = caminho.match(/^\/(noticias|analises|artigos)\/([^/]+)\/?$/);
+  return m ? `src/content/${m[1]}/${decodeURIComponent(m[2])}.md` : null;
+}
+
+async function comandoManchete(env, db, uid, chat, texto) {
+  const editor = await db.ler('editor');
+  if (!editor || editor.uid !== uid) return enviar(env, chat, 'Só o Pedro escolhe as manchetes.');
+  const tirar = /^\/manchete\s+(tirar|remover|sair)\b/i.test(texto);
+  const link = achaLink(texto);
+  if (!link) return enviar(env, chat, AJUDA_MANCHETE);
+  const caminho = await arquivoDoLink(env, link);
+  if (!caminho) return enviar(env, chat, 'Não achei matéria nesse link. Mande o link do site (pode ser o curto, /n/…).');
+  const r = await mudarManchete(env, caminho, !tirar);
+  if (!r.ok) return enviar(env, chat, `⚠️ Não consegui: ${esc(r.erro)}. Tente de novo em um minuto.`);
+  const nome = r.titulo ? `«${esc(r.titulo)}»` : 'A matéria';
+  if (r.semMudanca) return enviar(env, chat, `${nome} já não estava nas Manchetes.`);
+  return enviar(
+    env,
+    chat,
+    tirar
+      ? `✅ ${nome} saiu das Manchetes. Em uns 2 minutos a home atualiza.`
+      : `⭐ ${nome} entrou nas <b>Manchetes</b> da home por 48 horas. Em uns 2 minutos está no ar.`,
+  );
+}
+
 // ---------- Botões ----------
 
 async function botao(q, env, db) {
@@ -382,6 +438,13 @@ async function botao(q, env, db) {
       reply_markup: teclado([[{ text: '✅ Sim, publicar agora', callback_data: `pubsim:${pr}` }], [{ text: '↩️ Voltar', callback_data: `volta:${pr}` }]]),
     });
   }
+  if (acao === 'pubm') {
+    await responder();
+    return tg(env, 'editMessageReplyMarkup', {
+      chat_id: chat, message_id: msgId,
+      reply_markup: teclado([[{ text: '⭐ Sim, publicar como manchete', callback_data: `pubmsim:${pr}` }], [{ text: '↩️ Voltar', callback_data: `volta:${pr}` }]]),
+    });
+  }
   if (acao === 'desc') {
     await responder();
     return tg(env, 'editMessageReplyMarkup', {
@@ -393,11 +456,12 @@ async function botao(q, env, db) {
     await responder();
     return tg(env, 'editMessageReplyMarkup', { chat_id: chat, message_id: msgId, reply_markup: botoesAprovacao(pr) });
   }
-  if (acao === 'pubsim') {
+  if (acao === 'pubsim' || acao === 'pubmsim') {
+    const comoManchete = acao === 'pubmsim';
     await responder('Publicando...');
     let r;
     try {
-      r = await publicarPedido(env, pr);
+      r = await publicarPedido(env, pr, { manchete: comoManchete });
     } catch (e) {
       r = { ok: false, erro: String(e).slice(0, 150) };
     }
@@ -410,7 +474,11 @@ async function botao(q, env, db) {
     }
     await tirarBotoes();
     const link = pedido.linkCurto ? `${SITE}/n/${pedido.linkCurto}/` : SITE;
-    await enviar(env, chat, `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}`);
+    await enviar(
+      env,
+      chat,
+      `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}${comoManchete ? `\n\n⭐ Entrou nas <b>Manchetes</b> da home e fica lá por 48 horas. Para tirar antes: <code>/manchete tirar ${link}</code>` : ''}`,
+    );
     // Post do X sempre com a foto da manchete (pedido do Pedro, 21/12): a foto vem pronta para salvar ou
     // compartilhar direto no app do X, e o texto (com o link) é copiado com um toque.
     const textoX = `${pedido.postX || pedido.titulo || ''} ${link}`.trim();

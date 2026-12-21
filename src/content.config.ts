@@ -40,6 +40,9 @@ const materia = z.object({
     postX: z.string().max(230).optional(), // texto do post no X (o link curto entra depois)
     fontes: z.array(z.object({ nome: z.string(), url: z.string().url() })).default([]),
     rascunho: z.boolean().default(true),
+    // Quando o Pedro marcou como manchete (botão "⭐ Publicar como manchete" ou /manchete no Telegram).
+    // Fica no bloco de Manchetes da home por 48 horas.
+    manchete: z.coerce.date().optional(),
 });
 
 const noticias = defineCollection({

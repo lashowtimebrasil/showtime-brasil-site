@@ -79,7 +79,7 @@ const ld = {
     </div>
     {
       minhas.length ? (
-        <div class="grade tres">{minhas.map((m) => <CardNoticia noticia={m} />)}</div>
+        <div class="grade tres">{minhas.map((m) => <CardNoticia noticia={m} semAutor />)}</div>
       ) : (
         <p class="vazio">As primeiras matérias de {primeiroNome(pessoa)} chegam em breve.</p>
       )

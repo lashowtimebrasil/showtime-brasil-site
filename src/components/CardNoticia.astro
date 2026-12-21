@@ -1,14 +1,21 @@
 ---
+import Avatar from './Avatar.astro';
 import { urlNoticia, dataExtenso, fotoDe, tipoDe, type Materia } from '../lib/dados';
+import { pessoaDe } from '../lib/equipe';
 
 interface Props {
   noticia: Materia; // notícia ou artigo
   destaque?: boolean;
+  /** Esconde a assinatura (na página do próprio autor ela é repetida). */
+  semAutor?: boolean;
 }
-const { noticia, destaque = false } = Astro.props;
+const { noticia, destaque = false, semAutor = false } = Astro.props;
 const d = noticia.data;
 const foto = fotoDe(d.foto);
 const tipo = tipoDe(noticia);
+// Pedido do Pedro (21/12): em análises e artigos, quem escreveu aparece no cartão (bolinha com a foto e o nome),
+// para o leitor já saber de quem é (só mostra, sem link). Notícia e matéria da marca "Showtime Brasil" ficam só com a data.
+const autor = !semAutor && noticia.collection !== 'noticias' ? pessoaDe(d.autor) : null;
 ---
 
 <article class:list={['card', { destaque }]}>
@@ -22,7 +29,19 @@ const tipo = tipoDe(noticia);
     </span>
     <h3><a href={urlNoticia(noticia)}>{d.titulo}</a></h3>
     <p class="suave">{d.linhaFina}</p>
-    <time class="pequeno suave" datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+    {
+      autor ? (
+        <div class="autor-card pequeno suave">
+          <span class="autor-card-avatar"><Avatar pessoa={autor} tamanho={30} /></span>
+          <span>
+            Por <strong class="autor-card-nome">{autor.nome}</strong> ·{' '}
+            <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+          </span>
+        </div>
+      ) : (
+        <time class="pequeno suave" datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+      )
+    }
   </div>
 </article>
 
@@ -81,5 +100,20 @@ const tipo = tipoDe(noticia);
   }
   p {
     margin: 0 0 0.5rem;
+  }
+  .autor-card {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 0.75rem;
+  }
+  .autor-card-avatar {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .autor-card-nome {
+    color: var(--dourado);
+    font-weight: 500;
   }
 </style>

@@ -123,6 +123,21 @@ export async function temEpisodioPublicado() {
   return (await getCollection('episodios', (e) => !e.data.rascunho)).length > 0;
 }
 
+/** Por quanto tempo uma manchete fica no topo da home. */
+export const HORAS_DE_MANCHETE = 48;
+
+/**
+ * Manchetes escolhidas pelo Pedro (campo "manchete" da matéria), da marcada por último para a mais antiga.
+ * Vale notícia, análise ou artigo. Saem sozinhas depois de HORAS_DE_MANCHETE (o site é refeito toda hora).
+ */
+export async function manchetesAtuais(max = 4): Promise<Materia[]> {
+  const agora = Date.now();
+  return (await materiasPublicadas())
+    .filter((m) => m.data.manchete && agora - m.data.manchete.getTime() < HORAS_DE_MANCHETE * 3600e3)
+    .sort((a, b) => b.data.manchete!.getTime() - a.data.manchete!.getTime())
+    .slice(0, max);
+}
+
 export const urlNoticia = (n: Materia) => `/${n.collection}/${n.id}/`;
 export const urlCurta = (n: Materia) => `${SITE.url}/n/${n.data.id}/`;
 export const urlEpisodio = (e: CollectionEntry<'episodios'>) => `/episodios/${e.id}/`;

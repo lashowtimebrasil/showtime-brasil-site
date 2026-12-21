@@ -45,7 +45,38 @@ const BANCO_DE_FOTOS = 'src/data/fotos.json';
  * o banco do main ganha só as fotos novas do pedido. E a matéria ganha a hora da publicação no campo "data",
  * para aparecer na frente no site. Devolve { ok, erro }.
  */
-export async function publicarPedido(env, pr) {
+/** Põe (quando = data) ou tira (quando = null) o campo "manchete" do cabeçalho de uma matéria. */
+export function marcarManchete(texto, quando) {
+  const sem = texto.replace(/^manchete:.*\r?\n/m, '');
+  if (!quando) return sem;
+  return sem.replace(/^(data:.*)$/m, `$1\nmanchete: ${quando}`);
+}
+
+/**
+ * Põe ou tira uma matéria que já está no ar das Manchetes da home. caminho: src/content/<pasta>/<nome>.md
+ * Devolve { ok, titulo, erro }.
+ */
+export async function mudarManchete(env, caminho, por) {
+  if (!ehMateria(caminho)) return { ok: false, erro: 'esse link não é de uma matéria' };
+  const atual = await gh(env, `/repos/${REPO}/contents/${caminho}?ref=main`);
+  if (!atual.ok) return { ok: false, erro: atual.status === 404 ? 'não achei essa matéria no site' : `o GitHub não respondeu (${atual.status})` };
+  const texto = b64ParaTexto(atual.dados.content);
+  const titulo = (texto.match(/^titulo:\s*(.*)$/m)?.[1] || '').replace(/^["']|["']$/g, '');
+  const novo = marcarManchete(texto, por ? agoraBrasilia() : null);
+  if (novo === texto) return { ok: true, titulo, semMudanca: true };
+  const r = await gh(env, `/repos/${REPO}/contents/${caminho}`, {
+    method: 'PUT',
+    body: {
+      message: `${por ? 'Manchete' : 'Sai das manchetes'}: ${titulo || caminho}\n\nPedido pelo robô do Telegram.`,
+      content: textoParaB64(novo),
+      sha: atual.dados.sha,
+      branch: 'main',
+    },
+  });
+  return r.ok ? { ok: true, titulo } : { ok: false, erro: `o GitHub não aceitou (${r.status})` };
+}
+
+export async function publicarPedido(env, pr, { manchete = false } = {}) {
   const p = await gh(env, `/repos/${REPO}/pulls/${pr}`);
   if (!p.ok) return { ok: false, erro: `não achei o pedido (${p.status})` };
   if (p.dados.merged || p.dados.state !== 'open') return { ok: false, jaFechado: true };
@@ -74,7 +105,8 @@ export async function publicarPedido(env, pr) {
       } else if (ehMateria(f.filename)) {
         const b = await gh(env, `/repos/${REPO}/git/blobs/${f.sha}`);
         if (!b.ok) return { ok: false, erro: `não consegui ler ${f.filename}` };
-        const texto = b64ParaTexto(b.dados.content).replace(/^data:.*$/m, `data: ${agoraBrasilia()}`);
+        let texto = b64ParaTexto(b.dados.content).replace(/^data:.*$/m, `data: ${agoraBrasilia()}`);
+        if (manchete) texto = marcarManchete(texto, agoraBrasilia());
         arvore.push({ path: f.filename, mode: '100644', type: 'blob', content: texto });
       } else {
         // Fotos e outros arquivos: o mesmo conteúdo do pedido.

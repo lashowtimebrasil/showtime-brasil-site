@@ -7,11 +7,16 @@ import PodcastLateral from '../components/PodcastLateral.astro';
 import CardNoticia from '../components/CardNoticia.astro';
 import Anuncio from '../components/Anuncio.astro';
 import Vitrine from '../components/Vitrine.astro';
-import { lakers, noticiasPublicadas, analisesPublicadas, artigosPublicados, episodiosPublicados, ultimosResultados, resultadoLakers, posicaoNoOeste, posJogoDe, urlEpisodio, NOMES_PROGRAMA } from '../lib/dados';
+import { lakers, manchetesAtuais, noticiasPublicadas, analisesPublicadas, artigosPublicados, episodiosPublicados, ultimosResultados, resultadoLakers, posicaoNoOeste, posJogoDe, urlEpisodio, NOMES_PROGRAMA } from '../lib/dados';
 import { diaBR } from '../lib/espn.js';
 
-const noticias = (await noticiasPublicadas()).slice(0, 7);
-const [principal, ...demais] = noticias;
+// Manchetes: o Pedro escolhe (notícia, análise ou artigo). Sem manchete escolhida, a home fica como sempre foi:
+// a notícia mais nova em destaque. Com manchete, ela vai para o topo e as últimas notícias vêm logo depois.
+const manchetes = await manchetesAtuais(4);
+const [manchete, ...outrasManchetes] = manchetes;
+const jaNoTopo = new Set(manchetes.map((m) => m.collection + '/' + m.id));
+const noticias = (await noticiasPublicadas()).filter((n) => !jaNoTopo.has('noticias/' + n.id)).slice(0, 7);
+const [principal, ...demais] = manchete ? [undefined, ...noticias] : noticias;
 const analises = (await analisesPublicadas()).slice(0, 2);
 const artigos = (await artigosPublicados()).slice(0, 2);
 const resultados = ultimosResultados(5);
@@ -42,14 +47,29 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
 
     <div class="grade com-lateral secao">
       <div>
+        {
+          manchete && (
+            <section class="manchetes" aria-labelledby="titulo-manchetes">
+              <div class="secao-cabecalho">
+                <h2 id="titulo-manchetes"><span class="estrela" aria-hidden="true">★</span> Manchetes</h2>
+              </div>
+              <CardNoticia noticia={manchete} destaque />
+              {outrasManchetes.length > 0 && (
+                <div class:list={["grade", outrasManchetes.length === 1 ? "uma" : outrasManchetes.length === 2 ? "duas" : "tres"]}>
+                  {outrasManchetes.map((m) => <CardNoticia noticia={m} />)}
+                </div>
+              )}
+            </section>
+          )
+        }
         <div class="secao-cabecalho">
-          <h2>Notícias</h2>
+          <h2>{manchete ? "Últimas notícias" : "Notícias"}</h2>
           <a href="/noticias/">Todas as notícias →</a>
         </div>
         {
-          principal ? (
+          principal || demais.length ? (
             <div class="noticias">
-              <CardNoticia noticia={principal} destaque />
+              {principal && <CardNoticia noticia={principal} destaque />}
               <div class="grade duas">
                 {demais.slice(0, 4).map((n) => <CardNoticia noticia={n} />)}
               </div>
@@ -166,9 +186,54 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
     color: var(--dourado);
     line-height: 1;
   }
+  /* No celular a abertura ocupava a primeira tela inteira e empurrava as Manchetes para baixo:
+     lá ela fica mais enxuta (a frase de apresentação some, o título e os números diminuem). */
+  @media (max-width: 700px) {
+    .abertura {
+      padding: 1.25rem 0 0.25rem;
+    }
+    .abertura-grade {
+      gap: 1.1rem;
+    }
+    .abertura h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.25rem;
+    }
+    .abertura .suave {
+      display: none;
+    }
+    .numeros {
+      margin: 0.25rem 0 0;
+    }
+    .numeros b {
+      font-size: 2.1rem;
+    }
+  }
   .noticias {
     display: grid;
     gap: 1.5rem;
+  }
+  /* Manchetes escolhidas pelo editor: a primeira grande, as outras em linha logo abaixo. */
+  .manchetes {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .manchetes .secao-cabecalho {
+    margin-bottom: 0;
+    border-bottom-color: var(--dourado);
+  }
+  .estrela {
+    color: var(--dourado);
+    font-size: 0.8em;
+    vertical-align: 0.08em;
+  }
+  @media (min-width: 900px) {
+    .manchetes .grade.tres {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .manchetes .grade.duas {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .lateral {
     display: grid;
