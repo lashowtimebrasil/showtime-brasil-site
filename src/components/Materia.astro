@@ -79,7 +79,7 @@ const ld = [
 ];
 ---
 
-<Base titulo={d.titulo} descricao={d.linhaFina} imagem={foto.arquivo} tipo="article" jsonLd={ld} publicado={d.data} modificado={d.atualizado}>
+<Base titulo={d.titulo} descricao={d.linhaFina} imagem={foto.arquivo} imagemLargura={foto.largura} imagemAltura={foto.altura} imagemAlt={d.legendaFoto || foto.nome} tipo="article" jsonLd={ld} publicado={d.data} modificado={d.atualizado}>
   <div class="container grade com-lateral secao">
     <article>
       <nav class="trilha pequeno" aria-label="Você está em"><a href="/">Início</a> / <a href={secao.url}>{secao.nome}</a></nav>

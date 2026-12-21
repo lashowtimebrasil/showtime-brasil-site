@@ -190,13 +190,20 @@ async function tratar(update, env) {
   const ehImagem = /^image\//.test(m.document?.mime_type || '');
   const fotoId = m.photo?.length ? m.photo[m.photo.length - 1].file_id : ehImagem ? m.document.file_id : null;
   const doc = m.document && !ehImagem ? { id: m.document.file_id, nome: m.document.file_name || 'documento' } : null;
+  // Foto pequena fica borrada na manchete (o site usa 1200 px de largura). O Telegram informa o tamanho da foto
+  // (o maior que ele guardou); arquivo de imagem não vem com tamanho, então não dá para avisar nesse caso.
+  const maior = m.photo?.length ? m.photo[m.photo.length - 1] : null;
+  const avisoFotoPequena =
+    maior && Math.max(maior.width || 0, maior.height || 0) < 1000
+      ? `\n⚠️ Essa foto é pequena (${maior.width} x ${maior.height} px) e vai ficar borrada na manchete. Se tiver uma maior, mande também: dica, no Google abra a imagem e salve a original, ou mande pelo clipe como <b>Arquivo</b>, que não perde qualidade.`
+      : '';
   if (doc && (m.document.file_size || 0) > 20e6) {
     return enviar(env, chat, 'Esse arquivo passa de 20 MB, o limite do Telegram para robôs. Mande um PDF menor ou cole o texto aqui.');
   }
 
   // Pedro pediu ajuste: a próxima mensagem dele (texto, áudio, foto ou documento) é a instrução. Vale por 30 minutos.
   const ajuste = await db.ler(`ajuste:${uid}`);
-  if (ajuste && Date.now() - (ajuste.em || 0) < 30 * 60e3) return enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, doc });
+  if (ajuste && Date.now() - (ajuste.em || 0) < 30 * 60e3) return enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, doc, aviso: avisoFotoPequena });
   if (ajuste) await db.apagar(`ajuste:${uid}`);
 
   let transcricao = null;
@@ -236,7 +243,7 @@ async function tratar(update, env) {
   }
   if (fotoId) {
     r.fotos.push(fotoId);
-    avisos.push('📸 Foto da manchete guardada.');
+    avisos.push('📸 Foto da manchete guardada.' + avisoFotoPequena);
   }
   if (doc) {
     r.docs.push(doc);
@@ -265,7 +272,7 @@ async function entrar(env, db, uid, chat, codigo) {
   });
 }
 
-async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, doc }) {
+async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, doc, aviso = '' }) {
   let instrucao = texto;
   if (audio) {
     await tg(env, 'sendChatAction', { chat_id: chat, action: 'typing' });
@@ -285,7 +292,7 @@ async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, 
   const c = await gh(env, `/repos/${REPO}/issues/${ajuste.pr}/comments`, { method: 'POST', body: { body: corpo } });
   if (!c.ok) return enviar(env, chat, '⚠️ O GitHub não aceitou o pedido de ajuste agora. Tente de novo em um minuto.');
   await db.apagar(`ajuste:${uid}`);
-  return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.`);
+  return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.${aviso}`);
 }
 
 // ---------- Botões ----------
@@ -403,7 +410,13 @@ async function botao(q, env, db) {
     }
     await tirarBotoes();
     const link = pedido.linkCurto ? `${SITE}/n/${pedido.linkCurto}/` : SITE;
-    await enviar(env, chat, `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}${pedido.postX ? `\n\n<b>Post para o X</b> (toque para copiar):\n<code>${esc(pedido.postX)} ${link}</code>` : ''}`);
+    await enviar(env, chat, `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}`);
+    // Post do X sempre com a foto da manchete (pedido do Pedro, 21/12): a foto vem pronta para salvar ou
+    // compartilhar direto no app do X, e o texto (com o link) é copiado com um toque.
+    const textoX = `${pedido.postX || pedido.titulo || ''} ${link}`.trim();
+    const legendaX = `🐦 <b>Post para o X</b>\n1. Toque no texto para copiar:\n<code>${esc(textoX)}</code>\n2. Compartilhe esta foto no X (ou salve e anexe) e cole o texto.`;
+    const fotoX = pedido.foto ? await tg(env, 'sendPhoto', { chat_id: chat, photo: pedido.foto, caption: legendaX, parse_mode: 'HTML' }) : { ok: false };
+    if (!fotoX.ok) await enviar(env, chat, legendaX.replace('Compartilhe esta foto no X (ou salve e anexe)', 'Abra o X'));
     if (pedido.remetente && pedido.remetente.chat !== chat) await enviar(env, pedido.remetente.chat, `🎉 Sua pauta virou matéria publicada: ${nomeMateria}\n${link}`);
     await db.apagar(`pedido:${pr}`);
     return;
@@ -451,10 +464,13 @@ export async function avisar(request, env) {
   // pronta ou ajustada
   const cabeca = d.evento === 'ajustada' ? '✏️ <b>Versão ajustada</b>' : '📰 <b>Matéria pronta para aprovar</b>';
   if (d.resposta) await enviar(env, editor.chat, `${cabeca}\n<i>${esc(d.resposta)}</i>`);
+  // A foto da manchete fica guardada (pelo código do Telegram) para voltar junto com o post do X na hora de publicar.
+  let fotoManchete = null;
   for (const [i, m] of (d.materias || []).entries()) {
     if (m.foto) {
       const f = await tg(env, 'sendPhoto', { chat_id: editor.chat, photo: m.foto, caption: m.legenda, parse_mode: 'HTML' });
       if (!f.ok) await enviar(env, editor.chat, m.legenda);
+      else fotoManchete ||= f.result?.photo?.at(-1)?.file_id || null;
     } else {
       await enviar(env, editor.chat, m.legenda);
     }
@@ -469,6 +485,7 @@ export async function avisar(request, env) {
     titulo: d.titulo,
     linkCurto: d.linkCurto,
     postX: d.postX,
+    foto: fotoManchete || d.materias?.find((m) => m.foto)?.foto || null,
     remetente: pauta ? { chat: pauta.chat, nome: pauta.nome } : null,
   });
   if (d.evento === 'pronta' && pauta && pauta.chat !== editor.chat) {

@@ -11,6 +11,9 @@ interface Props {
   titulo?: string;
   descricao?: string;
   imagem?: string;
+  imagemLargura?: number;
+  imagemAltura?: number;
+  imagemAlt?: string;
   tipo?: 'website' | 'article';
   jsonLd?: object | object[];
   semIndex?: boolean;
@@ -22,7 +25,10 @@ interface Props {
 const {
   titulo,
   descricao = SITE.descricao,
-  imagem = '/og-padrao.png',
+  imagem = '/og-padrao.jpg',
+  imagemLargura,
+  imagemAltura,
+  imagemAlt,
   tipo = 'website',
   jsonLd,
   semIndex = false,
@@ -101,6 +107,11 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
     <meta property="og:description" content={descricao} />
     <meta property="og:url" content={canonica} />
     <meta property="og:image" content={imagemAbs} />
+    {/* WhatsApp só mostra a prévia grande com imagem leve (menos de ~300 KB) e com o tamanho declarado. */}
+    {/\.jpe?g$/i.test(imagem) && <meta property="og:image:type" content="image/jpeg" />}
+    {(imagemLargura || imagem === '/og-padrao.jpg') && <meta property="og:image:width" content={String(imagemLargura ?? 1200)} />}
+    {(imagemAltura || imagem === '/og-padrao.jpg') && <meta property="og:image:height" content={String(imagemAltura ?? 630)} />}
+    <meta property="og:image:alt" content={imagemAlt || titulo || tituloCompleto} />
     {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
     {modificado && <meta property="article:modified_time" content={modificado.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />
