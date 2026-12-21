@@ -186,17 +186,19 @@ Só a pasta `site` vai para o GitHub. Áudios, vídeos e o resto da pasta do Sho
 
 É grátis, faz os links curtos com redirecionamento de verdade e mostra estatísticas de visita sem aviso de cookie. O site já vem com as regras do Cloudflare prontas (`public/_headers` para cache e `_redirects` para os links curtos).
 
-1. Crie uma conta em https://dash.cloudflare.com (plano grátis; não precisa de cartão).
-2. **Workers & Pages → Create → Pages → Connect to Git →** autorize o GitHub e escolha `showtime-brasil-site`.
-3. Configure:
-   - Framework preset: **Astro**
-   - Build command: `npm run build`
-   - Build output directory: `dist`
-   - Environment variables: `SITE_URL` = `https://www.showtimebrasil.com` (a versão do Node já vem no arquivo `.node-version`)
-4. **Save and Deploy.** Em uns 2 minutos o site abre num endereço `*.pages.dev`. Confira a home, uma matéria e o `/ao-vivo/`.
-5. No projeto do Pages: **Metrics → Web Analytics → Enable**. Pronto: visitas por dia, páginas mais lidas e de onde vêm os leitores, sem cookie e sem banner de consentimento. Esses números alimentam o mídia kit.
+Em dezembro de 2026 o painel do Cloudflare (em português) leva para o **Workers**, que substitui o antigo Pages. O site já vem preparado para isso no arquivo `wrangler.jsonc`.
 
-O plano grátis do Cloudflare Pages permite 500 publicações por mês. A Action só grava (e publica) quando muda algo importante, o que dá por volta de 150 a 250 por mês. Você não precisa fazer nada para publicar: cada envio pelo GitHub Desktop e cada atualização de dados da Action vão ao ar sozinhos.
+1. Crie uma conta em https://dash.cloudflare.com (plano grátis; não precisa de cartão).
+2. **Computação → Workers e Pages → Criar aplicativo → Importar um repositório →** conecte o GitHub e escolha `showtime-brasil-site`.
+3. Configure:
+   - Nome do projeto: `showtime-brasil-site` (tem que ser igual ao `name` do `wrangler.jsonc`)
+   - Comando da build: `npm run build`
+   - Comando de implantação: `npx wrangler deploy`
+   - O endereço `https://www.showtimebrasil.com` e a versão do Node já vêm no projeto; não precisa de variável.
+4. **Implantar.** Em uns 2 minutos o site abre num endereço `showtime-brasil-site.<sua-conta>.workers.dev`. Confira a home, uma matéria e o `/ao-vivo/`.
+5. Estatística de visitas sem cookie: **Web Analytics** (no menu, em Observability ou pela busca) → adicione o site `www.showtimebrasil.com` depois que o domínio estiver ligado. Esses números alimentam o mídia kit.
+
+O plano grátis do Cloudflare permite 3.000 minutos de build por mês (cada publicação leva 1 a 2 minutos). A Action só grava (e publica) quando muda algo importante, o que dá por volta de 150 a 250 por mês. Você não precisa fazer nada para publicar: cada envio pelo GitHub Desktop e cada atualização de dados da Action vão ao ar sozinhos.
 
 ### 3. Domínio
 

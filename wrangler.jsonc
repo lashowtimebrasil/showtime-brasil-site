@@ -1,0 +1,12 @@
+// Configuração do Cloudflare Workers: publica a pasta dist/ (o site pronto) como site estático.
+// O nome precisa ser igual ao "Nome do projeto" no painel do Cloudflare.
+// Os arquivos _headers (cache) e _redirects (links curtos /n/12/) continuam valendo.
+{
+  "name": "showtime-brasil-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
