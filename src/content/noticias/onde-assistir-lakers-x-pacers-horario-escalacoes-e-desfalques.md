@@ -4,6 +4,7 @@ titulo: "Onde assistir Lakers x Pacers: horário, escalações e desfalques"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é à 0h de terça (22), em Brasília, na Crypto.com Arena. Luka Doncic deve voltar, e o Indiana não tem Haliburton."
 data: 2026-12-21T14:29:44-03:00
+manchete: 2026-12-21T17:27:46-03:00
 foto: "ajuste-7920366779-foto-1"
 legendaFoto: "Luka Doncic arremessa sobre Pascal Siakam em Lakers x Pacers, na quadra do Indiana. Foto: reprodução"
 tags: ["Lakers", "Pacers", "Onde assistir"]
