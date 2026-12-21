@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-21T04:29:50.585Z",
+  "atualizado": "2026-12-21T07:20:04.239Z",
   "dia": "2026-12-20",
   "jogos": [
     {
@@ -727,7 +727,7 @@
       "status": "STATUS_FINAL",
       "concluido": true,
       "periodo": 4,
-      "relogio": "0.0",
+      "relogio": "12:00",
       "detalheEn": "Final",
       "casa": {
         "id": "2",
@@ -928,12 +928,12 @@
     {
       "id": "401910158",
       "data": "2026-12-21T03:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "9:09",
-      "detalheEn": "9:09 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "12",
         "sigla": "LAC",
@@ -941,38 +941,39 @@
         "nomeCompleto": "LA Clippers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "lado": "home",
-        "placar": 69,
-        "venceu": null,
+        "placar": 124,
+        "venceu": false,
         "parciais": [
           35,
           32,
-          2
+          31,
+          26
         ],
-        "recorde": "5-21",
+        "recorde": "5-22",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "19",
-            "jogador": "B. Ingram",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+            "valor": "25",
+            "jogador": "M. Strus",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
+            "valor": "9",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5075626.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "13",
             "jogador": "D. Garland",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
           },
           {
             "categoria": "rating",
-            "valor": "19 PTS",
-            "jogador": "B. Ingram",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
+            "valor": "25 PTS",
+            "jogador": "M. Strus",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
           }
         ]
       },
@@ -983,36 +984,37 @@
         "nomeCompleto": "Indiana Pacers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
         "lado": "away",
-        "placar": 77,
-        "venceu": null,
+        "placar": 132,
+        "venceu": true,
         "parciais": [
           38,
           29,
-          10
+          38,
+          27
         ],
-        "recorde": "11-16",
+        "recorde": "12-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "14",
-            "jogador": "A. Nembhard",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
+            "valor": "24",
+            "jogador": "P. Siakam",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
-            "jogador": "O. Toppin",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278355.png"
+            "valor": "13",
+            "jogador": "I. Zubac",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
           },
           {
             "categoria": "assists",
-            "valor": "9",
+            "valor": "10",
             "jogador": "A. Nembhard",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS, 9 AST",
+            "valor": "21 PTS, 10 AST",
             "jogador": "A. Nembhard",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
           }
