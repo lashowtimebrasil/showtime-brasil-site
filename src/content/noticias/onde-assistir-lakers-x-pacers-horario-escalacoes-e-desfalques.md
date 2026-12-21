@@ -4,8 +4,8 @@ titulo: "Onde assistir Lakers x Pacers: horário, escalações e desfalques"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é à 0h de terça (22), em Brasília, na Crypto.com Arena. Luka Doncic deve voltar, e o Indiana não tem Haliburton."
 data: 2026-12-21T12:51:00-03:00
-foto: "ivica-zubac"
-legendaFoto: "Ivica Zubac com a camisa do Lakers, no Summer League de 2016 (foto de arquivo). Hoje ele é o pivô do Pacers"
+foto: "ajuste-7920366779-foto-1"
+legendaFoto: "Luka Doncic arremessa sobre Pascal Siakam em Lakers x Pacers, na quadra do Indiana. Foto: reprodução"
 tags: ["Lakers", "Pacers", "Onde assistir"]
 postX: "Lakers x Pacers, terça (22), 0h de Brasília, na Crypto.com Arena. Luka deve voltar; o Indiana não tem Haliburton. Horário, canal, escalações prováveis e desfalques:"
 fontes:
@@ -51,6 +51,6 @@ No Pacers, a ausência de peso é a de **Tyrese Haliburton**, fora com uma diste
 
 Sem Haliburton, o último quinteto do Pacers, na vitória por **132 a 124** sobre o Clippers, foi Andrew Nembhard, Aaron Nesmith, Pascal Siakam, Jalen Slawson e Ivica Zubac. Siakam lidera o time com **22,0 pontos por jogo**, Nembhard com 7,5 assistências e Zubac com **10,3 rebotes**.
 
-Zubac, aliás, é a foto da matéria: foi escolhido pelo Lakers no Draft de 2016 e jogou no time. A imagem é do Summer League daquele ano.
+Zubac foi escolhido pelo Lakers no Draft de 2016 e jogou no time.
 
 As casas de apostas colocam o Lakers como favorito por **9,5 pontos**, segundo a DraftKings. O Lakers vem de quatro vitórias seguidas. O próximo compromisso é contra o Denver Nuggets, na madrugada de quinta (24), à 0h de Brasília.
