@@ -44,6 +44,17 @@
     "fonte": "https://commons.wikimedia.org/wiki/File:Ball_Arena_Denver_GSW@DEN.jpg",
     "baixadaEm": "2026-12-21"
   },
+  "charter-sede-stamford": {
+    "nome": "Sede da Charter Communications, em Stamford (Connecticut)",
+    "arquivo": "/fotos/charter-sede-stamford.jpg",
+    "largura": 1200,
+    "altura": 900,
+    "credito": "AirportExpert / Wikimedia Commons",
+    "licenca": "CC0",
+    "licencaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Charter_Communications_HQ_Stamford.jpg",
+    "baixadaEm": "2026-12-21"
+  },
   "crypto-com-arena": {
     "nome": "Crypto.com Arena",
     "arquivo": "/fotos/crypto-com-arena.jpg",
@@ -131,6 +142,28 @@
     "licenca": "CC BY 4.0",
     "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Deandre_Hunter_Donovan_Mitchell_Cavaliers_Jan_2026.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "pauta-8-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/pauta-8-foto-1.jpg",
+    "largura": 736,
+    "altura": 416,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-21"
+  },
+  "pauta-8-foto-2": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/pauta-8-foto-2.jpg",
+    "largura": 736,
+    "altura": 416,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
     "baixadaEm": "2026-12-21"
   },
   "spectrum-sportsnet-logo": {
