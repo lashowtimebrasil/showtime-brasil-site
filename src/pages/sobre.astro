@@ -62,12 +62,19 @@ const ld = {
     <h2 class="mt" id="equipe">Quem faz</h2>
     <ul class="equipe">
       {pessoas.map((p) => (
-        <li class="cartao pessoa">
+        <li class="cartao pessoa" style={`--qtd-times: ${p.times?.length ?? 0}`}>
           <Avatar pessoa={p} tamanho={112} />
           <div>
             <h3>{p.nome}</h3>
             <p class="suave">{p.bio ?? BIO_PADRAO}</p>
           </div>
+          {p.times?.length ? (
+            <ul class="times" aria-label={`Times de ${p.nome}`}>
+              {p.times.map((t) => (
+                <li><img src={t.escudo} alt={t.nome} title={t.nome} width="30" height="30" loading="lazy" /></li>
+              ))}
+            </ul>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -132,9 +139,33 @@ const ld = {
     gap: 1rem;
   }
   .pessoa {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 1.25rem;
+  }
+  /* Escudos dos times de cada um, no canto de cima à direita do cartão. */
+  .times {
+    position: absolute;
+    top: 0.7rem;
+    right: 0.8rem;
+    display: flex;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .times img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    /* Contorno claro bem leve: escudos azul-escuro (Rams, Dodgers) somem no fundo roxo sem ele. */
+    filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.55));
+  }
+  /* Espaço para os escudos não encostarem no nome. */
+  .pessoa:has(.times) h3 {
+    padding-right: calc(var(--qtd-times, 1) * 2.3rem);
   }
   .pessoa h3 {
     margin: 0 0 0.3rem;
@@ -147,6 +178,14 @@ const ld = {
     .pessoa {
       flex-direction: column;
       text-align: center;
+    }
+    /* No celular o cartão fica em coluna: os escudos vão para baixo do texto, centralizados. */
+    .times {
+      position: static;
+      justify-content: center;
+    }
+    .pessoa:has(.times) h3 {
+      padding-right: 0;
     }
   }
   .midia-kit {

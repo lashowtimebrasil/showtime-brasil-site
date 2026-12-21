@@ -5,6 +5,8 @@ export interface Pessoa {
   nome: string;
   foto: string | null;
   bio: string | null;
+  /** Times de cada um (o Lakers primeiro): escudo sem fundo em public/escudos/. */
+  times?: { nome: string; escudo: string }[];
 }
 
 export const BIO_PADRAO = 'Integrante da diretoria do Showtime Brasil.';

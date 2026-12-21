@@ -4,27 +4,70 @@
     {
       "nome": "Pedro Xerebeu",
       "foto": "/equipe/pedro-xerebeu.jpg",
-      "bio": "Carioca, direto de Salvador/BA, é o editor-chefe do Showtime Brasil: às vezes jurídico, às vezes marketing e, principalmente, a cara e a beleza da casa. Acompanha o Lakers desde o three-peat da era Kobe e Shaq, com muito sofrimento e muitas alegrias pelo caminho. Cuida da estrutura, dos relacionamentos e do caos do Showtime Brasil, e é, acima de tudo, um torcedor apaixonado do Los Angeles Lakers."
+      "bio": "Carioca, direto de Salvador/BA, é o editor-chefe do Showtime Brasil: às vezes jurídico, às vezes marketing e, principalmente, a cara e a beleza da casa. Acompanha o Lakers desde o three-peat da era Kobe e Shaq, com muito sofrimento e muitas alegrias pelo caminho. Cuida da estrutura, dos relacionamentos e do caos do Showtime Brasil, e é, acima de tudo, um torcedor apaixonado do Los Angeles Lakers.",
+      "times": [
+        {
+          "nome": "Los Angeles Lakers",
+          "escudo": "/escudos/lakers.png"
+        },
+        {
+          "nome": "Fluminense",
+          "escudo": "/escudos/fluminense.png"
+        },
+        {
+          "nome": "Los Angeles Rams",
+          "escudo": "/escudos/rams.png"
+        },
+        {
+          "nome": "Los Angeles Dodgers",
+          "escudo": "/escudos/dodgers.png"
+        }
+      ]
     },
     {
       "nome": "Americo Gomes",
       "foto": "/equipe/americo-gomes.jpg",
-      "bio": null
+      "bio": "Direto do Grajaú, na Zona Sul de São Paulo/SP, acompanha o Lakers desde antes do three-peat, com muita paixão e muita insônia, há quase três décadas. Viciado em esportes, tem no Lakers uma das suas maiores paixões. No tempo livre, vê mais esportes e joga videogame.",
+      "times": [
+        {
+          "nome": "Los Angeles Lakers",
+          "escudo": "/escudos/lakers.png"
+        }
+      ]
     },
     {
       "nome": "Raphael Silva",
       "foto": "/equipe/raphael-silva.jpg",
-      "bio": "Direto de São Vicente/SP, acompanha o Los Angeles Lakers de perto há mais de duas décadas e respira NBA o ano inteiro. No Showtime Brasil, toca a comunidade e organiza as watch parties com a torcida no Discord e no Go Live. Fora das quadras, divide o tempo livre entre partidas de CS2 e curtir um bom filme."
+      "bio": "Direto de São Vicente/SP, acompanha o Los Angeles Lakers de perto há mais de duas décadas e respira NBA o ano inteiro. No Showtime Brasil, toca a comunidade e organiza as watch parties com a torcida no Discord e no Go Live. Fora das quadras, divide o tempo livre entre partidas de CS2 e curtir um bom filme.",
+      "times": [
+        {
+          "nome": "Los Angeles Lakers",
+          "escudo": "/escudos/lakers.png"
+        }
+      ]
     },
     {
       "nome": "Ever Santos",
       "foto": "/equipe/ever-santos.jpg",
-      "bio": null
+      "bio": null,
+      "times": [
+        {
+          "nome": "Los Angeles Lakers",
+          "escudo": "/escudos/lakers.png"
+        }
+      ]
     },
     {
       "nome": "Nick Fox",
       "foto": "/equipe/nick-fox.jpg",
-      "bio": null
+      "bio": null,
+      "times": [
+        {
+          "nome": "Los Angeles Lakers",
+          "escudo": "/escudos/lakers.png"
+        }
+      ]
     }
-  ]
+  ],
+  "_como_usar_times": "times: escudos dos times de cada um, no canto do cartão do Sobre (PNG sem fundo em public/escudos/, 96x96). O Lakers vem primeiro."
 }
