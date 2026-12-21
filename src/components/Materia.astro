@@ -84,7 +84,7 @@ const ld = [
       <h1>{d.titulo}</h1>
       <p class="linha-fina">{d.linhaFina}</p>
       <p class="assinatura-materia suave pequeno">
-        Por {d.autor} · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+        Por <strong class="autor">{d.autor}</strong> · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
         {d.atualizado && <> · atualizado em <time datetime={d.atualizado.toISOString()}>{dataExtenso(d.atualizado)}</time></>}
       </p>
       <figure class="foto">
@@ -152,6 +152,10 @@ const ld = [
 </Base>
 
 <style>
+  .autor {
+    color: var(--dourado);
+    font-weight: 500;
+  }
   .trilha {
     margin-bottom: 1rem;
     color: var(--texto-suave);

@@ -208,7 +208,7 @@ Não precisa contratar hospedagem na HostGator: o domínio só vai "apontar" par
 
 1. No Cloudflare: **Add a domain →** `showtimebrasil.com` → plano **Free**. Ele mostra dois servidores (nameservers), algo como `xxx.ns.cloudflare.com`.
 2. Na HostGator: entre no Portal do Cliente, abra o domínio `showtimebrasil.com`, procure **Alterar servidores DNS (nameservers)** e troque os da HostGator pelos dois do Cloudflare. A troca leva de minutos a algumas horas; o Cloudflare manda um e-mail quando o domínio estiver ativo.
-3. No projeto do Pages: **Custom domains → Set up a custom domain →** `www.showtimebrasil.com` e depois `showtimebrasil.com`. O cadeado (HTTPS) vem de graça.
+3. Com o domínio ativo: **Workers e Pages → showtime-brasil-site → Domínios → Adicionar domínio →** `www.showtimebrasil.com` e depois `showtimebrasil.com`. Se ele reclamar que já existe um registro, apague em **DNS → Registros** os registros `A`/`CNAME` de `www` e `showtimebrasil.com` que vieram da HostGator. O cadeado (HTTPS) vem de graça.
 4. Para quem digitar sem `www` ir para o endereço oficial: no Cloudflare, abra o domínio, **Rules → Redirect Rules → Create rule →** modelo **Redirect from root to WWW** e salve.
 
 **E-mail de contato grátis (`contato@showtimebrasil.com`):** com o domínio ativo no Cloudflare, abra **Email → Email Routing → Get started**, crie o endereço `contato` e aponte para o seu Gmail. O Cloudflare manda um e-mail de confirmação para o Gmail; clique no link. Pronto: o que chegar em `contato@showtimebrasil.com` cai no seu Gmail. Esse endereço já aparece na página de privacidade e no mídia kit, e o AdSense gosta de ver um contato.
@@ -261,13 +261,46 @@ Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a 
 - No Spotify for Creators (ou no app), abra o programa → **Compartilhar → Copiar link** (ou **Incorporar** e copie o código). Cole em `redes.spotify`.
 - A home passa a mostrar o player com os últimos episódios, e o rodapé e a página `/links` ganham o botão do Spotify.
 
+## Caixa de pautas (link do celular vira matéria)
+
+Viu uma notícia de insider no celular? Mande o link para a Caixa de pautas. O Claude escreve a matéria sozinho e você só aprova. Funciona com o computador desligado e serve para os brothers também. Custo: zero, porque usa a sua assinatura do Claude.
+
+**No dia a dia (uns 20 segundos):**
+
+1. No X, toque em **Compartilhar → Copiar link**.
+2. Abra o atalho **Pauta Showtime** no celular, cole o link, escolha o tipo (Notícia, Análise, Artigo) e, se quiser, escreva uma observação. Toque em **Submit new issue**.
+3. Em uns 5 minutos chega a notificação do GitHub: **"Notícia: ..."**. Abra e leia a matéria pronta, com foto, título, texto e o post do X para copiar.
+4. Gostou: toque em **Merge pull request → Confirm merge**. Em 2 minutos está no ar.
+   Quer mudar: escreva um comentário começando com `@claude`, por exemplo "@claude encurta o título e tira o último parágrafo". Ele refaz e avisa.
+   Não quer publicar: **Close pull request**.
+
+Quem manda pauta é avisado quando a matéria fica pronta. **Nada vai ao ar sem o seu merge.**
+
+**Preparação (uma vez só, uns 10 minutos):**
+
+1. **Instale o app do Claude no repositório:** abra https://github.com/apps/claude → **Install** → escolha **Only select repositories** → `showtime-brasil-site`.
+2. **Gere a chave da sua assinatura:** no PowerShell do computador, rode `claude setup-token`. Ele abre o navegador para você autorizar e mostra uma chave que começa com `sk-ant-oat`. **Não mande essa chave para ninguém, nem para o Claude no chat.**
+3. **Guarde a chave no GitHub:** no repositório, **Settings → Secrets and variables → Actions → New repository secret**. Nome: `CLAUDE_CODE_OAUTH_TOKEN`. Valor: a chave. **Add secret**.
+4. **Atalho no celular** (cada pessoa faz no próprio celular): abra o link `https://github.com/lashowtimebrasil/showtime-brasil-site/issues/new?template=pauta.yml` e entre na conta do GitHub.
+   - **iPhone:** abra o link no **Safari** → botão **Compartilhar** (quadrado com seta para cima) → **Adicionar à Tela de Início** → nome "Pauta Showtime" → **Adicionar**.
+   - **Android:** abra o link no **Chrome** → menu **⋮** (três pontinhos) → **Adicionar à tela inicial** → nome "Pauta Showtime" → **Adicionar**.
+   Para você, que aprova: instale o app **GitHub** (App Store ou Play Store) e ative as notificações. É por ele que chega o aviso "matéria pronta" e que você toca em Merge. Os brothers não precisam do app.
+5. **Brothers:** cada um cria uma conta grátis no GitHub e te passa o nome de usuário. Você adiciona em **Settings → Collaborators → Add people**. Eles fazem o mesmo atalho do passo 4. Pauta de quem não é colaborador é ignorada.
+   Recomendado: em **Settings → Branches → Add branch ruleset**, proteja o ramo `main` exigindo pull request. Assim nem um colaborador consegue publicar sem você aprovar.
+
+**Detalhes técnicos:** o formulário fica em `.github/ISSUE_TEMPLATE/pauta.yml`; a automação, em `.github/workflows/pauta.yml`; as regras de escrita que o Claude segue, em `.github/MANUAL-DE-REDACAO.md`. Edite o manual para mudar o estilo. A matéria da pauta nº N ganha o link curto `/n/(1000 + N)/`, para nunca bater com os números das matérias feitas à mão. Cada pauta gasta um pouco do limite de uso da sua assinatura do Claude.
+
 ## Pendências do Pedro
 
-- [ ] Conta do GitHub e repositório (passo 1).
+- [x] Conta do GitHub e repositório `lashowtimebrasil/showtime-brasil-site` (21/12/2026).
 - [x] Domínio: `showtimebrasil.com`, comprado na HostGator em 21/12/2026.
-- [ ] Apontar o domínio para o Cloudflare (passo 3).
-- [x] Hospedagem: Cloudflare Pages (decidido em 20/12/2026).
-- [ ] Conta no Cloudflare (passo 2).
+- [x] Domínio apontado para o Cloudflare e site no ar em www.showtimebrasil.com (21/12/2026). Sem www leva para o www.
+- [x] Hospedagem: Cloudflare Workers (projeto `showtime-brasil-site`), cada push no main publica.
+- [ ] **Sempre usar HTTPS:** Cloudflare → domínio → SSL/TLS → Certificados de borda → ligar "Sempre usar HTTPS".
+- [ ] Rodar o Action uma vez à mão (Actions → Dados e publicação → Run workflow) e conferir em Settings → Actions → General se está "Read and write permissions".
+- [ ] Google Search Console, verificação por DNS (passo 5).
+- [ ] Caixa de pautas: app do Claude, chave da assinatura, atalho no celular e brothers (seção "Caixa de pautas").
+- [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
 - [ ] Confirmar os @ depois da troca de nomes de 21/12 (o `youtube.com/@showtime_brasil` ainda não abre) e passar o link do programa no Spotify.
 - [ ] Logo em alta resolução (hoje o site usa o `LOGO 2026.png`, de 640 px).

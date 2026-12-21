@@ -1,0 +1,98 @@
+# Manual de redação do Showtime Brasil
+
+Este manual é para o Claude, quando ele transforma uma pauta da Caixa de pautas em matéria. Vale também para quem escrever à mão.
+
+## Quem somos
+
+O Showtime Brasil é uma fanpage brasileira do Los Angeles Lakers, "a casa da Lakernation no Brasil". O editor-chefe é o Pedro. Escrevemos para o torcedor brasileiro: alguém que ama o Lakers, acompanha de longe e quer a informação certa, explicada sem enrolação.
+
+Sempre em português do Brasil.
+
+## Os três tipos de matéria
+
+| Tipo | Pasta | O que é |
+| --- | --- | --- |
+| Notícia | `src/content/noticias/` | O fato: resultado, lesão, troca, declaração, agenda. Curta, de 250 a 500 palavras. |
+| Análise | `src/content/analises/` | Leitura dos números e da tabela: o que o fato muda, com dados. De 500 a 900 palavras. |
+| Artigo | `src/content/artigos/` | Texto de fundo, com argumento ou história, sem dia fixo. |
+
+Se a pauta pedir "Notícia e análise", faça as duas. A notícia usa o número 1000 + nº da pauta. A análise usa 2000 + nº da pauta, cita a notícia e leva um link para ela (`/n/<número>/`).
+
+## Passo a passo
+
+1. **Ler a fonte.**
+   - Post do X: troque `x.com` ou `twitter.com` por `api.fxtwitter.com` e leia o JSON (`curl -s https://api.fxtwitter.com/status/<id>`). Ali estão o texto, o autor, as fotos e o vídeo.
+   - Notícia da ESPN: o texto completo sai em `https://content.core.api.espn.com/v1/sports/news/<id>`.
+   - Outros sites: WebFetch.
+2. **Conferir os fatos.** Todo número (pontos, recorde, campanha, posição na tabela, data, salário) precisa ser conferido numa fonte confiável antes de entrar. Use a ESPN, a NBA ou o próprio Lakers. Os dados da ESPN que o site já baixa ficam em `src/data/lakers.json` e `src/data/classificacao.json`. Se não conseguir confirmar, não use o número, ou diga de onde veio ("segundo o insider X").
+3. **Rumor tem cara de rumor.** Se a fonte é um insider falando de troca, interesse ou bastidor, o título e o texto deixam claro que é informação de bastidor, e de quem ("segundo Shams Charania, da ESPN..."). Nunca transforme rumor em fato.
+4. **Escolher a imagem** (veja a seção abaixo).
+5. **Criar o arquivo** com `npm run nova-noticia -- "Título" --foto "chave-da-foto" --id <número> --autor "<nome do campo Autor da pauta>"`. Para análise, acrescente `--analise`; para artigo, `--artigo`.
+6. **Escrever** no arquivo criado, seguindo o estilo abaixo, e trocar `rascunho: true` por `rascunho: false`.
+7. **Testar** com `npm run build`. Precisa passar sem erro.
+
+## Imagem: nunca repetir
+
+Toda matéria tem imagem, e **nenhuma imagem se repete entre matérias**. O leitor que vê a mesma foto pensa que é a mesma notícia. Antes de escolher, confira em `src/data/fotos.json` e nas matérias (`grep -r "foto:" src/content`) quais já foram usadas.
+
+Ordem de preferência:
+
+1. **A imagem do próprio post ou vídeo da pauta** (print, foto anexada ao tweet), com crédito de reprodução:
+   `npm run foto -- --externa --chave "<nome-curto>" --nome "<quem ou o que aparece>" --url "<url da imagem>" --credito "Reprodução / <quem publicou> (X)" --fonte "<link do post>"`
+   Se a imagem for uma montagem com logo ou texto grande, dá para recortar a parte boa depois (sharp está instalado).
+2. **O logo**, quando o assunto é uma empresa (emissora, patrocinador, liga): acrescente `--logo` ao comando acima.
+3. **Uma foto livre NOVA do Wikimedia Commons**: `npm run foto -- "Nome do jogador"`. Se o jogador já tem foto no banco, use `--chave "<nome>-2"` e `--arquivo "File:..."` para buscar outra (`--opcoes` lista as que existem). A foto precisa ser do jogador **com a camisa do Lakers** ou numa situação neutra. Nunca use foto de faculdade ou de outro time quando o assunto é o jogador no Lakers.
+
+Sem imagem adequada, não invente: escreva na pauta que falta imagem.
+
+## Estilo
+
+- **Primeiro parágrafo:** o fato principal, em uma ou duas frases. Quem, o quê, quando.
+- **Intertítulos** (`## ...`) a cada três ou quatro parágrafos, com frases que informam ("Por que a pergunta faz sentido"), não rótulos ("Contexto").
+- **Frases curtas e diretas.** Nada de "vale ressaltar", "é importante destacar", "em suma", "nesse sentido", nem perguntas retóricas.
+- **Números em destaque** com negrito: `**25,9 pontos por jogo**`. Vírgula decimal, como no Brasil.
+- **Datas e horários no fuso de Brasília**: "quinta, 25 de dezembro, às 19h".
+- **Nomes:** Luka Doncic (sem acento), Austin Reaves, LeBron James. Time: "o Lakers" (masculino, como a torcida fala).
+- **Citação principal** em bloco de destaque, traduzida, com o nome embaixo:
+  ```
+  > Seria legal, mas no fim das contas não é por isso que eu jogo basquete.
+  >
+  > — Austin Reaves
+  ```
+  Citações curtas no meio do texto vão entre aspas curvas: “assim”. O site pinta as duas formas de dourado sozinho.
+- **Crédito à fonte** no texto ("A informação é de Dave McMenamin, da ESPN") e na lista `fontes`.
+- Tabela em Markdown só quando ajuda de verdade (comparar opções, números de vários jogadores).
+- A tipografia (texto justificado, recuo de parágrafo) é feita pelo site. Não use HTML nem espaços extras.
+
+## A ficha (frontmatter)
+
+```yaml
+id: 1012                 # 1000 + nº da pauta (o script já põe com --id)
+autor: "Showtime Brasil" # o nome escolhido no campo Autor da pauta (lista em src/data/autores.json; o script põe com --autor)
+titulo: "..."            # até 110 caracteres, informativo. Aspas internas sempre curvas: “ ”
+linhaFina: "..."         # até 220 caracteres: o que o título não disse
+data: ...                # o script põe a hora de Brasília
+foto: "chave-da-foto"
+legendaFoto: "..."       # até 160 caracteres, descreve a imagem
+tags: ["Lakers", "Nome do jogador"]
+postX: "..."             # até 230 caracteres: o post do X, sem o link (ele entra depois)
+fontes:
+  - nome: "Veículo ou perfil: o que é"
+    url: "https://..."
+rascunho: false
+```
+
+## O pedido de publicação (pull request)
+
+- **Título:** `Notícia: <título da matéria>` (ou Análise/Artigo).
+- **Texto:**
+  1. `Closes #<nº da pauta>`.
+  2. Uma linha dizendo quem mandou a pauta e qual foi a fonte.
+  3. **A matéria pronta para ler no celular:** a imagem (`![](https://raw.githubusercontent.com/<repositório>/pauta-<nº>/public/fotos/<arquivo>)`), o título em `#`, a linha fina em itálico e o texto completo.
+  4. **Post para o X, pronto para copiar:** o `postX` seguido de `https://www.showtimebrasil.com/n/<número>/`.
+  5. **O que conferir:** números ou afirmações em que você teve dúvida, ou "Nada pendente".
+- Nunca faça o merge. Quem publica é o Pedro.
+
+## Quando pedirem ajuste ("@claude ...")
+
+Faça só o que foi pedido, no mesmo ramo, rode `npm run build` e atualize a matéria pronta no texto do pedido de publicação, para o Pedro ler a versão nova. Responda em um comentário curto dizendo o que mudou.

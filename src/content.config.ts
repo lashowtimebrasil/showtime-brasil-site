@@ -2,6 +2,14 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import fotos from './data/fotos.json';
+import autores from './data/autores.json';
+
+// Quem assina a matéria: só nomes da diretoria (src/data/autores.json). Sem assinatura pessoal, fica "Showtime Brasil".
+const autorDaLista = z
+  .string()
+  .refine((a) => autores.includes(a), (a) => ({
+    message: `O autor "${a}" não está em src/data/autores.json. Use um destes: ${autores.join(', ')}`,
+  }));
 
 // Toda matéria precisa de foto, e a foto precisa estar no banco (src/data/fotos.json),
 // com autor e licença. Para incluir: npm run foto -- "Nome do jogador".
@@ -24,7 +32,7 @@ const materia = z.object({
     linhaFina: z.string().max(220),
     data: z.coerce.date(),
     atualizado: z.coerce.date().optional(),
-    autor: z.string().default('Showtime Brasil'),
+    autor: autorDaLista.default('Showtime Brasil'),
     // OBRIGATÓRIA: foto de quem está na notícia (quem jogou, quem é o assunto). Chave do banco de fotos.
     foto: fotoDoBanco,
     legendaFoto: z.string().max(160).optional(), // ex.: "Austin Reaves fez 27 pontos em Denver"

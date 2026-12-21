@@ -1,0 +1,47 @@
+name: Pauta para o site
+description: "Mande o link de um post, vídeo ou notícia. O Claude escreve a matéria e o Pedro aprova antes de ir ao ar."
+title: "[Pauta] "
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Cole o link do post no X, do vídeo ou da notícia original.
+      placeholder: https://x.com/...
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo
+      description: "Notícia é o fato. Análise lê números e tabela. Artigo é texto de fundo, com argumento ou história."
+      options:
+        - Notícia
+        - Análise
+        - Artigo
+        - Notícia e análise
+      default: 0
+    validations:
+      required: true
+  - type: dropdown
+    id: autor
+    attributes:
+      label: Autor
+      description: "Quem assina a matéria no site. Sem assinatura pessoal, escolha Showtime Brasil."
+      options:
+        - Showtime Brasil
+        - Pedro Xerebeu
+        - Americo Gomes
+        - Ever Santos
+        - Nick Fox
+        - Raphael Silva
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: observacao
+    attributes:
+      label: Observação (opcional)
+      description: 'Algum ângulo, foco ou cuidado? Por exemplo: "foca na lesão", "compara com o ano passado", "é rumor, não confirmado".'
+    validations:
+      required: false
