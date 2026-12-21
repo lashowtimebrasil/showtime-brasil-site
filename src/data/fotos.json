@@ -10,6 +10,28 @@
     "fonte": "",
     "baixadaEm": "2026-12-21"
   },
+  "ajuste-7923237832-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7923237832-foto-1.jpg",
+    "largura": 738,
+    "altura": 415,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-21"
+  },
+  "ajuste-7923353930-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7923353930-foto-1.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-21"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -97,6 +119,17 @@
     "licenca": "CC BY-SA 3.0",
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Ivica_Zubac_2016.jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "iztok-preview-lakers-pacers": {
+    "nome": "Siakam e Luka Doncic em Lakers x Pacers",
+    "arquivo": "/fotos/iztok-preview-lakers-pacers.jpg",
+    "largura": 880,
+    "altura": 766,
+    "credito": "Reprodução / Iztok Franko (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/iztok_franko/status/2135020420273512631",
     "baixadaEm": "2026-12-21"
   },
   "jake-laravia-lakersnation": {
@@ -197,6 +230,17 @@
     "licenca": "Domínio público",
     "licencaUrl": "",
     "fonte": "https://commons.wikimedia.org/wiki/File:Spectrum_Sportsnet_logo.svg",
+    "baixadaEm": "2026-12-21"
+  },
+  "thybulle-shootaround-royer": {
+    "nome": "Matisse Thybulle no shootaround do Lakers (vídeo de Benjamin Royer)",
+    "arquivo": "/fotos/thybulle-shootaround-royer.jpg",
+    "largura": 675,
+    "altura": 1200,
+    "credito": "Reprodução / Benjamin Royer (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/thebenroyer/status/2135083779165417904",
     "baixadaEm": "2026-12-21"
   }
 }
