@@ -1,6 +1,8 @@
 // Memória do robô (Durable Object com SQLite, grátis no plano Free do Cloudflare).
-// Guarda: quem é quem no Telegram, a pauta que cada um está montando e as matérias esperando aprovação.
+// Guarda: quem é quem no Telegram, a pauta que cada um está montando, as matérias esperando aprovação
+// e a fila de posts que vão sair sozinhos no X (worker/x.js), com um alarme que confere a fila.
 import { DurableObject } from 'cloudflare:workers';
+import { esperaDoX, rodarFilaDoX } from './x.js';
 
 export class Estado extends DurableObject {
   async ler(chave) {
@@ -14,6 +16,17 @@ export class Estado extends DurableObject {
   }
   async listar(prefixo) {
     return Object.fromEntries(await this.ctx.storage.list({ prefix: prefixo }));
+  }
+  /** Põe um post na fila do X e liga o alarme. */
+  async agendarX(item) {
+    await this.ctx.storage.put(`x:${item.pr}`, { ...item, tentativas: 0 });
+    const quando = Date.now() + esperaDoX(this.env);
+    const atual = await this.ctx.storage.getAlarm();
+    if (!atual || atual > quando) await this.ctx.storage.setAlarm(quando);
+  }
+  async alarm() {
+    const restam = await rodarFilaDoX(this.env, this.ctx.storage);
+    if (restam) await this.ctx.storage.setAlarm(Date.now() + esperaDoX(this.env));
   }
 }
 

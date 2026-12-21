@@ -126,7 +126,9 @@ export async function publicarPedido(env, pr, { manchete = false } = {}) {
       await gh(env, `/repos/${REPO}/pulls/${pr}`, { method: 'PATCH', body: { state: 'closed' } });
       const pauta = Number(String(p.dados.body || '').match(/(?:Closes|Fixes|Resolves) #(\d+)/i)?.[1]);
       if (pauta) await gh(env, `/repos/${REPO}/issues/${pauta}`, { method: 'PATCH', body: { state: 'closed', state_reason: 'completed' } });
-      return { ok: true };
+      // Endereço da matéria no site (src/content/noticias/x.md → /noticias/x/), para o post automático do X.
+      const md = lista.dados.find((f) => f.status !== 'removed' && ehMateria(f.filename))?.filename;
+      return { ok: true, pagina: md ? md.replace(/^src\/content/, '').replace(/\.md$/, '/') : null };
     }
     // O main andou no meio do caminho (outra publicação, atualização dos placares): tenta de novo.
     await new Promise((r) => setTimeout(r, 1500));

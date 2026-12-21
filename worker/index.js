@@ -8,6 +8,7 @@
 //
 // Segredos (Cloudflare → Workers e Pages → showtime-brasil-site → Configurações → Variáveis e segredos):
 //   CODIGO_PAUTA, GITHUB_TOKEN, TELEGRAM_BOT_TOKEN
+//   BUFFER_API_KEY (opcional): o post do X sai sozinho, com a foto, depois do Publicar (worker/x.js)
 
 import { REMETENTES, AUTORES, TIPOS, corpoDaPauta, espera, json, tituloDaPauta } from './comum.js';
 import { criarIssue } from './github.js';

@@ -10,6 +10,7 @@
 import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaLink, corpoDaPauta, espera, json, marcaDocs, sha256hex, tituloDaPauta } from './comum.js';
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
+import { textoDoPost } from './x.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -33,6 +34,13 @@ export const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '
 const enviar = (env, chat_id, text, extra = {}) =>
   tg(env, 'sendMessage', { chat_id, text, parse_mode: 'HTML', disable_web_page_preview: true, ...extra });
 const teclado = (linhas) => ({ inline_keyboard: linhas });
+
+/** Post do X pronto para postar na mão: a foto da manchete com o texto (e o link) para copiar com um toque. */
+export async function postParaPostarNaMao(env, chat, textoX, foto, cabeca = '') {
+  const legendaX = `${cabeca ? `${cabeca}\n\n` : ''}🐦 <b>Post para o X</b>\n1. Toque no texto para copiar:\n<code>${esc(textoX)}</code>\n2. Compartilhe esta foto no X (ou salve e anexe) e cole o texto.`;
+  const fotoX = foto ? await tg(env, 'sendPhoto', { chat_id: chat, photo: foto, caption: legendaX, parse_mode: 'HTML' }) : { ok: false };
+  if (!fotoX.ok) await enviar(env, chat, legendaX.replace('Compartilhe esta foto no X (ou salve e anexe)', 'Abra o X'));
+}
 const segredoWebhook = async (env) => (await sha256hex(`webhook:${env.TELEGRAM_BOT_TOKEN}`)).slice(0, 64);
 
 const AJUDA = [
@@ -479,12 +487,15 @@ async function botao(q, env, db) {
       chat,
       `✅ <b>Publicado!</b> Em uns 2 minutos está no ar:\n${link}${comoManchete ? `\n\n⭐ Entrou nas <b>Manchetes</b> da home e fica lá por 48 horas. Para tirar antes: <code>/manchete tirar ${link}</code>` : ''}`,
     );
-    // Post do X sempre com a foto da manchete (pedido do Pedro, 21/12): a foto vem pronta para salvar ou
-    // compartilhar direto no app do X, e o texto (com o link) é copiado com um toque.
-    const textoX = `${pedido.postX || pedido.titulo || ''} ${link}`.trim();
-    const legendaX = `🐦 <b>Post para o X</b>\n1. Toque no texto para copiar:\n<code>${esc(textoX)}</code>\n2. Compartilhe esta foto no X (ou salve e anexe) e cole o texto.`;
-    const fotoX = pedido.foto ? await tg(env, 'sendPhoto', { chat_id: chat, photo: pedido.foto, caption: legendaX, parse_mode: 'HTML' }) : { ok: false };
-    if (!fotoX.ok) await enviar(env, chat, legendaX.replace('Compartilhe esta foto no X (ou salve e anexe)', 'Abra o X'));
+    // Post do X sempre com a foto da manchete (pedido do Pedro, 21/12). Com a chave do Buffer, sai sozinho
+    // quando a matéria estiver no ar (worker/x.js); sem ela, ou se falhar, vem pronto para postar na mão.
+    const textoX = textoDoPost(pedido.postX || pedido.titulo, link);
+    if (env.BUFFER_API_KEY && r.pagina && (pedido.postX || pedido.titulo)) {
+      await db.agendarX({ pr, pagina: r.pagina, link, texto: textoX, titulo: pedido.titulo || '', foto: pedido.foto || null, chat });
+      await enviar(env, chat, '🐦 O post do X sai sozinho, com a foto, assim que a matéria estiver no ar. Eu aviso aqui.');
+    } else {
+      await postParaPostarNaMao(env, chat, textoX, pedido.foto);
+    }
     if (pedido.remetente && pedido.remetente.chat !== chat) await enviar(env, pedido.remetente.chat, `🎉 Sua pauta virou matéria publicada: ${nomeMateria}\n${link}`);
     await db.apagar(`pedido:${pr}`);
     return;
