@@ -26,7 +26,8 @@ const caminho = modo === 'comentario' ? `/repos/${REPO}/issues/comments/${numero
 const r = await fetch(`${API}${caminho}`, {
   headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'showtime-brasil' },
 });
-const corpo = r.ok ? (await r.json()).body || '' : '';
+const dadosDoComentario = r.ok ? await r.json() : null;
+const corpo = dadosDoComentario?.body || '';
 const lista = (marca) => (corpo.match(new RegExp(`<!-- telegram-${marca}: ([^>]+?) -->`))?.[1] || '').split(',').map((s) => s.trim()).filter(Boolean);
 const fotos = lista('fotos');
 const docs = lista('docs').map((s) => {
@@ -83,17 +84,24 @@ for (const id of fotos) {
 // No ajuste, a primeira foto enviada vira a manchete na hora: troca o "foto:" das matérias deste pedido.
 if (modo === 'comentario' && leia.length) {
   const chave = `ajuste-${numero}-foto-1`;
+  // As matérias do pedido, pela API do GitHub (o comentário diz de qual pedido é).
+  const pr = String(dadosDoComentario?.issue_url || '').match(/\/issues\/(\d+)$/)?.[1];
   let arquivos = [];
-  try {
-    arquivos = execFileSync('git', ['diff', '--name-only', 'origin/main...HEAD', '--', 'src/content'], { encoding: 'utf8' })
-      .split('\n').filter((f) => /\.md$/.test(f) && existsSync(f));
-  } catch (e) {
-    console.log('Não consegui listar as matérias do pedido:', e.message.split('\n')[0]);
+  if (pr) {
+    const f = await fetch(`${API}/repos/${REPO}/pulls/${pr}/files?per_page=100`, {
+      headers: { authorization: `Bearer ${GH_TOKEN}`, accept: 'application/vnd.github+json', 'user-agent': 'showtime-brasil' },
+    });
+    arquivos = (f.ok ? await f.json() : [])
+      .filter((x) => x.status !== 'removed' && /^src\/content\/(noticias|analises|artigos)\/[^/]+\.md$/.test(x.filename))
+      .map((x) => x.filename)
+      .filter((x) => existsSync(x));
   }
+  if (!arquivos.length) console.log('Não achei a matéria do pedido para trocar a foto.');
   for (const f of arquivos) {
     const t = await readFile(f, 'utf8');
     if (!/^foto:/m.test(t)) continue;
-    await writeFile(f, t.replace(/^foto:.*$/m, `foto: "${chave}"`));
+    // A legenda antiga descreve a foto velha: fica uma neutra até o redator escrever a certa.
+    await writeFile(f, t.replace(/^foto:.*$/m, `foto: "${chave}"`).replace(/^legendaFoto:.*$/m, 'legendaFoto: "Foto: reprodução"'));
     leia.push(`A manchete de ${f} já foi trocada para "${chave}". Falta só reescrever a legendaFoto descrevendo a foto nova (olhe anexos/foto-1.jpg).`);
     console.log(`Manchete trocada em ${f}`);
   }

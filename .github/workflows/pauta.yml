@@ -116,8 +116,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Ir para o ramo do pedido de publicação
-        run: gh pr checkout ${{ github.event.issue.number }}
+      # O ramo do pedido pode ser mais velho que o main: guarda os scripts e o manual atuais
+      # em .automacao/ (fora do git) antes de trocar de ramo, e usa sempre essa cópia.
+      - name: Guardar os scripts atuais e ir para o ramo do pedido de publicação
+        run: |
+          mkdir -p .automacao
+          cp -r scripts .automacao/
+          cp .github/MANUAL-DE-REDACAO.md .automacao/
+          printf 'anexos/\n.automacao/\n' >> .git/info/exclude
+          gh pr checkout ${{ github.event.issue.number }}
         env:
           GH_TOKEN: ${{ github.token }}
       - uses: actions/setup-node@v4
@@ -126,10 +133,11 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Baixar e registrar o que veio pelo Telegram (foto e documentos)
-        run: node scripts/anexos-pauta.mjs comentario ${{ github.event.comment.id }}
+        run: node .automacao/scripts/anexos-pauta.mjs comentario ${{ github.event.comment.id }}
         env:
           GH_TOKEN: ${{ github.token }}
           CHAVE_ROBO: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SITE_RAIZ: ${{ github.workspace }}
       - uses: anthropics/claude-code-action@v1
         id: claude
         with:
@@ -141,7 +149,7 @@ jobs:
 
             1. Leia o comentário: gh api repos/${{ github.repository }}/issues/comments/${{ github.event.comment.id }} --jq .body
                e o pedido inteiro, com os comentários anteriores: gh pr view ${{ github.event.issue.number }} --comments
-            2. Leia .github/MANUAL-DE-REDACAO.md e siga cada regra.
+            2. Leia .automacao/MANUAL-DE-REDACAO.md (a versão atual do manual) e siga cada regra.
             3. Faça na matéria deste ramo exatamente o que o comentário pede.
                Leia anexos/LEIA.txt, se existir: quando o editor manda uma foto, ela JÁ FOI registrada e JÁ É a manchete
                da matéria (o campo foto: já foi trocado). Não rode npm run foto para ela: só reescreva a legendaFoto
@@ -170,7 +178,7 @@ jobs:
           git push
       - name: Mandar a versão ajustada para o Pedro no Telegram
         if: always()
-        run: node scripts/avisar-pauta.mjs ajustar ${{ github.event.issue.number }}
+        run: node .automacao/scripts/avisar-pauta.mjs ajustar ${{ github.event.issue.number }}
         env:
           GH_TOKEN: ${{ github.token }}
           CHAVE_ROBO: ${{ secrets.TELEGRAM_BOT_TOKEN }}

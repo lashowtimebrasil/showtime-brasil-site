@@ -12,7 +12,8 @@ import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+// SITE_RAIZ: a automação roda uma cópia deste script fora da pasta scripts/ e diz onde fica o site.
+const raiz = process.env.SITE_RAIZ || join(dirname(fileURLToPath(import.meta.url)), '..');
 const arquivoBanco = join(raiz, 'src', 'data', 'fotos.json');
 const pastaFotos = join(raiz, 'public', 'fotos');
 const UA = 'ShowtimeBrasilSite/0.1 (fanpage de basquete; busca de fotos livres)';
