@@ -91,12 +91,23 @@
   "ivica-zubac": {
     "nome": "Ivica Zubac",
     "arquivo": "/fotos/ivica-zubac.jpg",
-    "largura": 870,
-    "altura": 1190,
-    "credito": "TastyPoutine derivative work: Shakeydeal33 / Wikimedia Commons",
-    "licenca": "CC BY-SA 3.0",
-    "licencaUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "fonte": "https://commons.wikimedia.org/wiki/File:Ivica_Zubac_2016.jpg",
+    "largura": 1200,
+    "altura": 1334,
+    "credito": "All-Pro Reels / Wikimedia Commons",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Ivica_Zubac_(cropped).jpg",
+    "baixadaEm": "2026-12-21"
+  },
+  "iztok-preview-lakers-pacers": {
+    "nome": "Siakam e Luka Doncic em Lakers x Pacers",
+    "arquivo": "/fotos/iztok-preview-lakers-pacers.jpg",
+    "largura": 880,
+    "altura": 766,
+    "credito": "Reprodução / Iztok Franko (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/iztok_franko/status/2135020420273512631",
     "baixadaEm": "2026-12-21"
   },
   "jake-laravia-lakersnation": {
