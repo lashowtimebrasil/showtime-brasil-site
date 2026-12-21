@@ -2,12 +2,12 @@
 id: 1012
 titulo: "Luka Doncic sobre a parceria com Reaves: “Um se alimenta do outro”"
 autor: "Raphael Silva"
-linhaFina: "Depois de dois jogos de 42 pontos dele e 35 de Reaves contra o Timberwolves, o esloveno elogia a convivência da dupla e admite que o volume de arremessos tem limite."
+linhaFina: "Depois de 42 pontos dele no primeiro jogo contra o Timberwolves e 35 de Reaves nas duas partidas, o esloveno elogia a convivência da dupla e admite que o volume de arremessos tem limite."
 data: 2026-12-21T15:38:00-03:00
 foto: "doncic-reaves-hoopswire"
 legendaFoto: "Luka Doncic com a camisa do Lakers (imagem do Hoops Wire)"
 tags: ["Luka Doncic", "Austin Reaves", "Temporada 2026-27"]
-postX: "Luka sobre a parceria com Reaves: “Nós dois nos alimentamos um do outro”. Depois de 42 e 35 pontos nas duas vitórias em Minnesota, ele também admitiu que arremessar tanto não ajuda o time a vencer."
+postX: "Luka sobre a parceria com Reaves: “Nós dois nos alimentamos um do outro”. Depois dos 42 pontos dele e dos 35 de Reaves contra o Timberwolves, ele também admitiu que arremessar tanto não ajuda o time a vencer."
 fontes:
   - nome: "Sam Amico (Hoops Wire): Luka Doncic sobre a parceria com Austin Reaves"
     url: "https://hoopswire.com/lakers-luka-doncic-on-austin-reaves-partnership-we-both-just-feed-off-of-each-other"
@@ -24,7 +24,7 @@ Luka Doncic diz que a convivência com Austin Reaves funciona porque um ajuda o 
 
 ## A prova veio em Minnesota
 
-Nas duas vitórias sobre o Timberwolves, Doncic marcou **42 pontos** em cada jogo, e Reaves fez **35** nos dois. Um grande volume de pontos de um não tirou espaço do outro. Segundo Amico, o que mais anima é justamente isso: a pontuação de Luka não saiu às custas de Reaves.
+Doncic marcou **42 pontos** na vitória sobre o Timberwolves, e Reaves fez **35** nas duas vitórias da série, segundo o Hoops Wire. O esloveno só jogou o primeiro desses jogos. Mesmo assim, o grande volume de pontos de um não tirou espaço do outro. Segundo Amico, o que mais anima é justamente isso: a pontuação de Luka não saiu às custas de Reaves.
 
 Doncic tem **36,4 pontos por jogo**, segundo o Hoops Wire, e, segundo a reportagem, está a caminho de mais um título de cestinha da liga.
 
@@ -36,7 +36,7 @@ O próprio Luka reconheceu que há um ponto de equilíbrio. Em um período recen
 
 ## O time sabe vencer sem ele
 
-A tese tem respaldo em Denver. No sábado (19), o Lakers venceu o Nuggets sem Doncic, fora por uma contusão na panturrilha. A reportagem cita o técnico JJ Redick sobre a resiliência do grupo: “Eles não iam soltar a corda hoje”.
+O time também mostrou isso em Denver. No sábado (19), o Lakers venceu o Nuggets sem Doncic, fora por uma contusão na panturrilha. A reportagem cita o técnico JJ Redick sobre a resiliência do grupo: “Eles não iam soltar a corda hoje”.
 
 Reaves, por sua vez, resumiu a disposição do grupo em aceitar papéis: “Se ganharmos, no fim do dia todo mundo fica feliz”.
 
