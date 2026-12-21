@@ -32,6 +32,30 @@
         {
           "nome": "Los Angeles Lakers",
           "escudo": "/escudos/lakers.png"
+        },
+        {
+          "nome": "Palmeiras",
+          "escudo": "/escudos/palmeiras.png"
+        },
+        {
+          "nome": "Indianapolis Colts",
+          "escudo": "/escudos/colts.png"
+        },
+        {
+          "nome": "New York Yankees",
+          "escudo": "/escudos/yankees.png"
+        },
+        {
+          "nome": "New York Rangers",
+          "escudo": "/escudos/rangers.png"
+        },
+        {
+          "nome": "Milan",
+          "escudo": "/escudos/milan.png"
+        },
+        {
+          "nome": "Real Madrid",
+          "escudo": "/escudos/real-madrid.png"
         }
       ]
     },
@@ -43,6 +67,10 @@
         {
           "nome": "Los Angeles Lakers",
           "escudo": "/escudos/lakers.png"
+        },
+        {
+          "nome": "Santos",
+          "escudo": "/escudos/santos.png"
         }
       ]
     },
@@ -54,6 +82,14 @@
         {
           "nome": "Los Angeles Lakers",
           "escudo": "/escudos/lakers.png"
+        },
+        {
+          "nome": "Cruzeiro",
+          "escudo": "/escudos/cruzeiro.png"
+        },
+        {
+          "nome": "Baltimore Ravens",
+          "escudo": "/escudos/ravens.png"
         }
       ]
     },
@@ -65,6 +101,10 @@
         {
           "nome": "Los Angeles Lakers",
           "escudo": "/escudos/lakers.png"
+        },
+        {
+          "nome": "São Paulo",
+          "escudo": "/escudos/sao-paulo.png"
         }
       ]
     }
