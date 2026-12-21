@@ -1,0 +1,135 @@
+---
+// Página de cada integrante da diretoria: foto, mini bio, times e tudo o que a pessoa assinou no site
+// (notícias, análises e artigos). Pedido do Pedro (21/12): valorizar cada um como colunista.
+// "Showtime Brasil" (a marca) não tem página: só as pessoas de src/data/equipe.json.
+import Base from '../../layouts/Base.astro';
+import Avatar from '../../components/Avatar.astro';
+import CardNoticia from '../../components/CardNoticia.astro';
+import { SITE } from '../../config';
+import { materiasPublicadas, tipoDe } from '../../lib/dados';
+import { pessoas, slugPessoa, urlAutor, primeiroNome, BIO_PADRAO, type Pessoa } from '../../lib/equipe';
+
+export function getStaticPaths() {
+  return pessoas.map((p) => ({ params: { slug: slugPessoa(p.nome) }, props: { pessoa: p } }));
+}
+
+const { pessoa } = Astro.props as { pessoa: Pessoa };
+const minhas = (await materiasPublicadas()).filter((m) => m.data.autor === pessoa.nome);
+
+// Contagem por tipo, no singular ou plural: "3 notícias · 1 análise".
+const contagem = new Map<string, number>();
+for (const m of minhas) {
+  const r = tipoDe(m).rotulo;
+  contagem.set(r, (contagem.get(r) ?? 0) + 1);
+}
+const plural = (rotulo: string, n: number) => {
+  const r = rotulo.toLowerCase();
+  if (n === 1) return `1 ${r}`;
+  return `${n} ${r.endsWith('ão') ? r.slice(0, -2) + 'ões' : r.endsWith('l') ? r.slice(0, -1) + 'is' : r + 's'}`;
+};
+const resumo = [...contagem].map(([r, n]) => plural(r, n)).join(' · ');
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: pessoa.nome,
+    description: pessoa.bio ?? BIO_PADRAO,
+    ...(pessoa.foto ? { image: SITE.url + pessoa.foto } : {}),
+    url: SITE.url + urlAutor(pessoa),
+    worksFor: { '@type': 'Organization', name: SITE.nome, url: SITE.url + '/' },
+  },
+};
+---
+
+<Base
+  titulo={`${pessoa.nome}: matérias no Showtime Brasil`}
+  descricao={`Tudo o que ${pessoa.nome} escreveu no Showtime Brasil: notícias, análises e artigos sobre o Los Angeles Lakers.`}
+  imagem={pessoa.foto ?? undefined}
+  imagemLargura={pessoa.foto ? 400 : undefined}
+  imagemAltura={pessoa.foto ? 400 : undefined}
+  imagemAlt={pessoa.nome}
+  jsonLd={ld}
+>
+  <div class="container secao">
+    <nav class="trilha pequeno suave" aria-label="Você está em"><a href="/">Início</a> / <a href="/sobre/#equipe">Quem faz</a></nav>
+
+    <header class="perfil cartao">
+      <Avatar pessoa={pessoa} tamanho={140} />
+      <div class="perfil-texto">
+        <span class="chapeu">Diretoria do Showtime Brasil</span>
+        <h1>{pessoa.nome}</h1>
+        <p class="suave">{pessoa.bio ?? BIO_PADRAO}</p>
+        {
+          pessoa.times?.length ? (
+            <ul class="times" aria-label={`Times de ${pessoa.nome}`}>
+              {pessoa.times.map((t) => (
+                <li><img src={t.escudo} alt={t.nome} title={t.nome} width="30" height="30" loading="lazy" /></li>
+              ))}
+            </ul>
+          ) : null
+        }
+      </div>
+    </header>
+
+    <div class="secao-cabecalho">
+      <h2>Matérias de {primeiroNome(pessoa)}</h2>
+      {resumo && <span class="pequeno suave">{resumo}</span>}
+    </div>
+    {
+      minhas.length ? (
+        <div class="grade tres">{minhas.map((m) => <CardNoticia noticia={m} />)}</div>
+      ) : (
+        <p class="vazio">As primeiras matérias de {primeiroNome(pessoa)} chegam em breve.</p>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .trilha a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+  .perfil {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    margin: 1rem 0 0;
+    padding: 1.75rem;
+    background: var(--painel);
+  }
+  .perfil h1 {
+    margin: 0.2rem 0 0.5rem;
+  }
+  .perfil p {
+    margin: 0;
+    max-width: 70ch;
+  }
+  .times {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+  .times img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.55));
+  }
+  @media (max-width: 560px) {
+    .perfil {
+      flex-direction: column;
+      text-align: center;
+      padding: 1.5rem 1.25rem;
+    }
+    .times {
+      justify-content: center;
+    }
+  }
+</style>

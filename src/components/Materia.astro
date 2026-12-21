@@ -12,7 +12,7 @@ import { SITE } from '../config';
 import { destacarCitacoes } from '../lib/citacoes';
 import Avatar from './Avatar.astro';
 import PodcastLateral from './PodcastLateral.astro';
-import { pessoaDe, BIO_PADRAO } from '../lib/equipe';
+import { pessoaDe, urlAutor, primeiroNome, BIO_PADRAO } from '../lib/equipe';
 
 interface Props {
   materia: Materia;
@@ -90,9 +90,9 @@ const ld = [
       <h1>{d.titulo}</h1>
       <p class="linha-fina">{d.linhaFina}</p>
       <div class="assinatura-materia suave pequeno">
-        {autor && <Avatar pessoa={autor} tamanho={40} />}
+        {autor && <a href={urlAutor(autor)} class="link-avatar" aria-hidden="true" tabindex="-1"><Avatar pessoa={autor} tamanho={40} /></a>}
         <p>
-          Por <strong class="autor">{d.autor}</strong> · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
+          Por {autor ? <a class="autor" href={urlAutor(autor)} title={`Tudo de ${autor.nome} no Showtime Brasil`}>{d.autor}</a> : <strong class="autor">{d.autor}</strong>} · <time datetime={d.data.toISOString()}>{dataExtenso(d.data, true)}</time>
           {d.atualizado && <> · atualizado em <time datetime={d.atualizado.toISOString()}>{dataExtenso(d.atualizado)}</time></>}
         </p>
       </div>
@@ -131,10 +131,11 @@ const ld = [
       {
         autor && (
           <aside class="quem-escreveu">
-            <Avatar pessoa={autor} tamanho={88} />
+            <a href={urlAutor(autor)} class="link-avatar" aria-hidden="true" tabindex="-1"><Avatar pessoa={autor} tamanho={88} /></a>
             <div>
-              <strong class="nome-autor">{autor.nome}</strong>
+              <a class="nome-autor" href={urlAutor(autor)}>{autor.nome}</a>
               <p class="suave">{autor.bio ?? BIO_PADRAO}</p>
+              <a class="ver-tudo" href={urlAutor(autor)}>Leia tudo de {primeiroNome(autor)} no Showtime Brasil →</a>
             </div>
           </aside>
         )
@@ -176,6 +177,29 @@ const ld = [
   .autor {
     color: var(--dourado);
     font-weight: 500;
+    text-decoration: none;
+  }
+  a.autor:hover,
+  a.nome-autor:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link-avatar {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .ver-tudo {
+    display: inline-block;
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .ver-tudo:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   .assinatura-materia {
     display: flex;
@@ -203,6 +227,7 @@ const ld = [
     line-height: 1.1;
     letter-spacing: 0.02em;
     color: var(--dourado);
+    text-decoration: none;
   }
   .quem-escreveu p {
     margin: 0.35rem 0 0;

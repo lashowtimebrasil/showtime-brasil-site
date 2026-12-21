@@ -4,7 +4,7 @@ import Logo from '../components/Logo.astro';
 import kit from '../data/midia-kit.json';
 import { SITE } from '../config';
 import Avatar from '../components/Avatar.astro';
-import { pessoas, BIO_PADRAO } from '../lib/equipe';
+import { pessoas, urlAutor, primeiroNome, BIO_PADRAO } from '../lib/equipe';
 
 const dev = import.meta.env.DEV;
 const grupos = [
@@ -63,10 +63,11 @@ const ld = {
     <ul class="equipe">
       {pessoas.map((p) => (
         <li class="cartao pessoa" style={`--qtd-times: ${p.times?.length ?? 0}`}>
-          <Avatar pessoa={p} tamanho={112} />
+          <a href={urlAutor(p)} class="link-avatar" aria-hidden="true" tabindex="-1"><Avatar pessoa={p} tamanho={112} /></a>
           <div>
-            <h3>{p.nome}</h3>
+            <h3><a href={urlAutor(p)}>{p.nome}</a></h3>
             <p class="suave">{p.bio ?? BIO_PADRAO}</p>
+            <a class="ver-tudo" href={urlAutor(p)}>Matérias de {primeiroNome(p)} →</a>
           </div>
           {p.times?.length ? (
             <ul class="times" aria-label={`Times de ${p.nome}`}>
@@ -170,6 +171,28 @@ const ld = {
   .pessoa h3 {
     margin: 0 0 0.3rem;
     color: var(--dourado);
+  }
+  .pessoa h3 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pessoa h3 a:hover,
+  .ver-tudo:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .link-avatar {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .ver-tudo {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-decoration: none;
   }
   .pessoa p {
     margin: 0;
