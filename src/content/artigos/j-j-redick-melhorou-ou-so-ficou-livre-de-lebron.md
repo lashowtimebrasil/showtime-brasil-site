@@ -4,8 +4,8 @@ titulo: "J.J. Redick melhorou ou só ficou livre de LeBron?"
 autor: "Pedro Xerebeu"
 linhaFina: "O Lakers tem 22 vitórias e 6 derrotas, um elenco novo e um técnico que admite ter errado no tom. O que mudou de uma temporada para a outra?"
 data: 2026-12-21T21:53:00-03:00
-foto: "ajuste-7932389188-foto-1"
-legendaFoto: "J.J. Redick, técnico do Lakers, gesticula à beira da quadra durante jogo na temporada 2026-27."
+foto: "ajuste-7932521073-foto-1"
+legendaFoto: "J.J. Redick, técnico do Lakers, de camisa preta com o logo do time, olha para o lado durante jogo, com a arquibancada ao fundo."
 tags: ["Lakers", "J.J. Redick", "LeBron James", "Luka Doncic", "Temporada 2026-27"]
 postX: "Redick virou um técnico melhor ou só ficou mais fácil treinar o Lakers sem LeBron? O time é 22-6, o elenco é outro e o tom do técnico mudou. Um ano depois do pior Natal dele:"
 fontes:
