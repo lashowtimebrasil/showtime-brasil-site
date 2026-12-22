@@ -44,6 +44,8 @@ Aaron Nesmith marcou **23 pontos**, e Pascal Siakam fez 22 pelo Indiana. Tyrese 
 
 O Lakers tem **oito vitórias nos últimos dez jogos** e voltou à quadra de casa depois de uma viagem com três vitórias em quatro dias. A informação é do texto da AP publicado pela ESPN.
 
+Os números completos do jogo, com parciais e estatísticas de cada jogador, estão na página [Lakers x Pacers: o jogo em números](/jogos/401910167/).
+
 ## Próximo jogo
 
 O Lakers recebe o Denver Nuggets na quarta (23), no horário da Califórnia, o que é a **0h de quinta (24), em Brasília**. O Pacers visita o Phoenix Suns no mesmo dia.
