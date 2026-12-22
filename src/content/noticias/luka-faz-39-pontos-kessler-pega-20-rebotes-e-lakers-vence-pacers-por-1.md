@@ -4,8 +4,8 @@ titulo: "Luka faz 39 pontos, Kessler pega 20 rebotes e Lakers vence Pacers por 1
 autor: "Showtime Brasil"
 linhaFina: "Na volta de uma contusão na panturrilha, Doncic decidiu o quarto período. O Lakers não pontuou nos últimos 2min42, mas segurou a quinta vitória seguida."
 data: 2026-12-22T02:50:00-03:00
-foto: "pauta-27-foto-1"
-legendaFoto: "JJ Redick orienta o Lakers durante a vitória por 109 a 108 sobre o Indiana Pacers. Foto: reprodução"
+foto: "ajuste-7939109590-foto-1"
+legendaFoto: "Luka Doncic arremessa sobre a marcação de Johnny Furphy, do Pacers, na vitória do Lakers por 109 a 108. Foto: reprodução"
 tags: ["Lakers", "Pacers", "Luka Doncic", "Walker Kessler", "JJ Redick"]
 postX: "Lakers 109 x 108 Pacers. Luka Doncic fez 39 pontos na volta da contusão, Walker Kessler pegou 20 rebotes e o time chegou à quinta vitória seguida. Um jogo sofrido até o fim:"
 fontes:
