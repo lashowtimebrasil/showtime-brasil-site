@@ -9,7 +9,7 @@ legendaFoto: "À esquerda, Jake LaRavia marca Andrew Nembhard, do Pacers; à dir
 tags: ["Lakers", "Jake LaRavia", "Pacers", "Nuggets"]
 postX: "Jake LaRavia fechou as vitórias sobre Nuggets e Pacers com defesa na última posse. Ele diz que foi “um pouco de ambos”: estudo de vídeo e instinto. O Lakers está em 23-6 💜💛"
 fontes:
-  - nome: "New York Post (Khobi Price): Lakers’ defensive stopper shows doing homework pays"
+  - nome: "New York Post: Lakers’ defensive stopper shows doing homework pays"
     url: "https://nypost.com/2026/12/22/sports/lakers-jake-laravia-insight-game-sealing-plays/"
   - nome: "New York Post Sports no X: o post da matéria"
     url: "https://x.com/nypostsports/status/2135404149965455591"
