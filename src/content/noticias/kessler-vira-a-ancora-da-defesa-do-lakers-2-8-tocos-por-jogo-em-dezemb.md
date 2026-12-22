@@ -4,8 +4,8 @@ titulo: "Kessler vira a âncora da defesa do Lakers: 2,8 tocos por jogo em dezem
 autor: "Raphael Silva"
 linhaFina: "Contratado por US$ 130 milhões, o pivô fez 13 rebotes e 3 tocos em Denver e diz que o time já tem “nível de campeão” de resiliência."
 data: 2026-12-21T21:56:00-03:00
-foto: "crypto-com-arena-interior-2024"
-legendaFoto: "Crypto.com Arena, em Los Angeles, onde o Lakers recebe o Pacers na madrugada de terça (foto de arquivo)"
+foto: "ajuste-7932403838-foto-1"
+legendaFoto: "JJ Redick, técnico do Lakers, orienta o time à beira da quadra."
 tags: ["Lakers", "Walker Kessler"]
 postX: "Kessler está sendo a âncora da defesa do Lakers: 2,8 tocos e 10,5 rebotes por jogo em dezembro. “Estamos chegando ao nível de resiliência de campeão”, disse o pivô 💜💛"
 fontes:
