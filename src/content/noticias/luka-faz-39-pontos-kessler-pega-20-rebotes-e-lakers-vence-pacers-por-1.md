@@ -13,10 +13,12 @@ fontes:
     url: "https://www.espn.com/nba/game/_/gameId/401910167"
   - nome: "NBA.com: Pacers x Lakers"
     url: "https://www.nba.com/game/ind-vs-lal-0022600418"
+  - nome: "NBA (X): LaRavia na defesa decisiva do final do jogo"
+    url: "https://x.com/NBA/status/2135246882154680699"
 rascunho: false
 ---
 
-O Lakers venceu o Indiana Pacers por **109 a 108**, na noite de segunda (21), na Crypto.com Arena, e chegou à **quinta vitória seguida**. Luka Doncic fez **39 pontos**, e Walker Kessler somou **17 pontos e 20 rebotes**, a maior marca de rebotes dele na temporada. O jogo acabou na madrugada desta terça (22), no horário de Brasília.
+O Lakers venceu o Indiana Pacers por **109 a 108**, na noite de segunda (21), na Crypto.com Arena, e chegou à **quinta vitória seguida**. Luka Doncic fez **39 pontos**, e Walker Kessler somou **17 pontos e 20 rebotes**, a maior marca de rebotes dele na temporada. A bola roubada por Jake LaRavia na última posse garantiu o resultado. O jogo acabou na madrugada desta terça (22), no horário de Brasília.
 
 ## Luka volta e decide o quarto período
 
@@ -30,7 +32,9 @@ Austin Reaves fez **16 pontos** na primeira partida depois de ser eleito, pela p
 
 Foi um fim de jogo travado. O Lakers **não pontuou nos últimos 2min42**, e nenhum dos times converteu arremesso de quadra nos **últimos 2min25**. O Lakers ainda cometeu uma violação de 24 segundos, com 5,7 segundos no relógio.
 
-Na última posse, o Pacers não conseguiu finalizar. Andrew Nembhard, pressionado por Jake LaRavia, deixou a bola escapar pelo pé.
+## A defesa de LaRavia selou o jogo
+
+Na última posse, o Pacers não conseguiu finalizar. Jake LaRavia pressionou Andrew Nembhard, que perdeu a bola, e o Lakers segurou a vitória por um ponto. A NBA resumiu o lance como a “defesa decisiva de LaRavia para fechar o jogo”.
 
 O Lakers chegou a abrir **16 pontos** no segundo quarto e devolveu a vantagem. Voltou a liderar depois do intervalo, e Obi Toppin ainda converteu uma bola de três do meio da quadra, de tabela, no estouro do terceiro período, para diminuir para **84 a 81**.
 
