@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T03:50:13.694Z",
+  "atualizado": "2026-12-22T05:48:36.296Z",
   "oeste": [
     {
       "id": "24",
@@ -24,13 +24,13 @@
       "nomeCompleto": "Los Angeles Lakers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
       "semente": 2,
-      "v": 22,
+      "v": 23,
       "d": 6,
-      "pct": ".786",
-      "atras": "1.5",
-      "sequencia": "W4",
-      "ultimos10": "7-3",
-      "casa": "9-3",
+      "pct": ".793",
+      "atras": "1",
+      "sequencia": "W5",
+      "ultimos10": "8-2",
+      "casa": "10-3",
       "fora": "13-3"
     },
     {
@@ -388,28 +388,12 @@
       "fora": "5-8"
     },
     {
-      "id": "11",
-      "sigla": "IND",
-      "nome": "Pacers",
-      "nomeCompleto": "Indiana Pacers",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
-      "semente": 10,
-      "v": 12,
-      "d": 16,
-      "pct": ".429",
-      "atras": "8.5",
-      "sequencia": "W1",
-      "ultimos10": "6-4",
-      "casa": "6-7",
-      "fora": "6-8"
-    },
-    {
       "id": "4",
       "sigla": "CHI",
       "nome": "Bulls",
       "nomeCompleto": "Chicago Bulls",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
-      "semente": 11,
+      "semente": 10,
       "v": 12,
       "d": 17,
       "pct": ".414",
@@ -418,6 +402,22 @@
       "ultimos10": "5-5",
       "casa": "6-9",
       "fora": "6-8"
+    },
+    {
+      "id": "11",
+      "sigla": "IND",
+      "nome": "Pacers",
+      "nomeCompleto": "Indiana Pacers",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+      "semente": 11,
+      "v": 12,
+      "d": 17,
+      "pct": ".414",
+      "atras": "9",
+      "sequencia": "L1",
+      "ultimos10": "6-4",
+      "casa": "6-7",
+      "fora": "6-9"
     },
     {
       "id": "17",

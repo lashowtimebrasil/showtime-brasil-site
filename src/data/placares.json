@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T04:50:25.298Z",
+  "atualizado": "2026-12-22T05:48:36.353Z",
   "dia": "2026-12-21",
   "jogos": [
     {
@@ -825,12 +825,12 @@
     {
       "id": "401910167",
       "data": "2026-12-22T03:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "50.7",
-      "detalheEn": "50.7 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -838,36 +838,37 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
         "lado": "home",
-        "placar": 84,
-        "venceu": null,
+        "placar": 109,
+        "venceu": true,
         "parciais": [
           32,
           23,
-          27
+          29,
+          25
         ],
-        "recorde": "22-6",
+        "recorde": "23-6",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "32",
+            "valor": "39",
             "jogador": "L. Doncic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "15",
+            "valor": "20",
             "jogador": "W. Kessler",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "7",
             "jogador": "L. Doncic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
           },
           {
             "categoria": "rating",
-            "valor": "32 PTS",
+            "valor": "39 PTS, 6 REB, 7 AST",
             "jogador": "L. Doncic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
           }
@@ -880,36 +881,37 @@
         "nomeCompleto": "Indiana Pacers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
         "lado": "away",
-        "placar": 75,
-        "venceu": null,
+        "placar": 108,
+        "venceu": false,
         "parciais": [
           20,
           35,
-          20
+          26,
+          27
         ],
-        "recorde": "12-16",
+        "recorde": "12-17",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "16",
-            "jogador": "P. Siakam",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+            "valor": "23",
+            "jogador": "A. Nesmith",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "9",
             "jogador": "I. Zubac",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "9",
             "jogador": "A. Nembhard",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS",
+            "valor": "23 PTS",
             "jogador": "A. Nesmith",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396909.png"
           }
@@ -930,9 +932,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 3,
-      "relogio": "11:03",
-      "detalheEn": "11:03 - 3rd",
+      "periodo": 4,
+      "relogio": "42.2",
+      "detalheEn": "42.2 - 4th",
       "casa": {
         "id": "12",
         "sigla": "LAC",
@@ -940,30 +942,31 @@
         "nomeCompleto": "LA Clippers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "lado": "home",
-        "placar": 46,
+        "placar": 88,
         "venceu": null,
         "parciais": [
           20,
           26,
-          0
+          16,
+          26
         ],
         "recorde": "5-22",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "12",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+            "valor": "13",
+            "jogador": "A. Gordon",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
+            "valor": "10",
             "jogador": "G. Dick",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5106258.png"
           },
           {
             "categoria": "assists",
-            "valor": "2",
+            "valor": "5",
             "jogador": "J. Pickett",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4398390.png"
           },
@@ -982,38 +985,39 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "away",
-        "placar": 61,
+        "placar": 123,
         "venceu": null,
         "parciais": [
           32,
           29,
-          0
+          33,
+          29
         ],
         "recorde": "14-12",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "21",
+            "valor": "23",
             "jogador": "R. Hachimura",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "11",
             "jogador": "D. Jones Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936099.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "12",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "rating",
-            "valor": "21 PTS",
-            "jogador": "R. Hachimura",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066648.png"
+            "valor": "13 PTS, 8 REB, 12 AST",
+            "jogador": "N. Jokic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           }
         ]
       },
