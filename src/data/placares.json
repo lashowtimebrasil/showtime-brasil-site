@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-22T16:48:49.936Z",
+  "atualizado": "2026-12-22T20:43:03.151Z",
   "dia": "2026-12-22",
   "jogos": [
     {
@@ -223,15 +223,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "6.0",
-            "jogador": "D. Green",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png"
+            "valor": "4.0",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "28.9 PPG, 3.6 RPG, 4.1 APG, 0.8 SPG, 0.2 BPG",
-            "jogador": "S. Curry",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+            "valor": "18.8 PPG, 7.2 RPG, 4.0 APG, 0.9 SPG, 0.8 BPG",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
         ]
       },
