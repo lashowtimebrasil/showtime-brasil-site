@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import ArteJogo from './ArteJogo.astro';
 import ProximosJogos from './ProximosJogos.astro';
 import { tvBrasil, tvConfirmada, resultadoLakers, posJogoDe, noticiasPublicadas, urlNoticia, type Jogo } from '../lib/dados';
-import { ladoLakers, horaBR, diaBR, fmtBR } from '../lib/espn.js';
+import { ladoLakers, horaBR, horaFalada, diaBR, fmtBR } from '../lib/espn.js';
 import { artePre, as, confrontos, noticiaDoJogo, quandoExtenso, situacao } from '../lib/jogos';
 import { SITE } from '../config';
 
@@ -48,7 +48,7 @@ const ld = [
 
 <Base
   titulo={`Lakers x ${adversario.nome} (${dia}): dia, horário e local do jogo`}
-  descricao={`Que horas é Lakers x ${adversario.nome}: ${fmtBR(j.data, { day: 'numeric', month: 'long' })}, ${as(j.data)} ${horaBR(j.data)} de Brasília. Onde assistir no Brasil, campanha dos times e confrontos da temporada.`}
+  descricao={`Que horas é Lakers x ${adversario.nome}: ${fmtBR(j.data, { day: 'numeric', month: 'long' })}, ${as(j.data)} ${horaFalada(j.data)} de Brasília. Onde assistir no Brasil, campanha dos times e confrontos da temporada.`}
   imagem={artePre(j.id)}
   imagemLargura={1080}
   imagemAltura={1350}
@@ -77,7 +77,7 @@ const ld = [
 
       <table class="tabela ficha">
         <tbody>
-          <tr><th scope="row">Quando</th><td>{diaBR(j.data)}, {as(j.data)} {horaBR(j.data)} (Brasília)</td></tr>
+          <tr><th scope="row">Quando</th><td>{diaBR(j.data)}, {as(j.data)} {horaFalada(j.data)} (Brasília)</td></tr>
           <tr><th scope="row">Onde assistir</th><td>{tvBrasil(j)}{!confirmada && ' (TV a confirmar)'}</td></tr>
           <tr><th scope="row">Local</th><td>{[j.local, j.cidade].filter(Boolean).join(', ') || 'A definir'}</td></tr>
           {sL && <tr><th scope="row">Lakers</th><td>{sL.campanha}, {sL.lugar}</td></tr>}
@@ -108,7 +108,7 @@ const ld = [
         src={artePre(j.id)}
         alt={`Arte de dia de jogo: Lakers x ${adversario.nome}, ${diaBR(j.data)}, ${horaBR(j.data)}`}
         arquivo={`showtime-brasil-dia-de-jogo-lakers-${adversario.sigla.toLowerCase()}.jpg`}
-        texto={`Lakers x ${adversario.nome}: ${diaBR(j.data)}, ${as(j.data)} ${horaBR(j.data)}`}
+        texto={`Lakers x ${adversario.nome}: ${diaBR(j.data)}, ${as(j.data)} ${horaFalada(j.data)}`}
         url={url}
       />
 

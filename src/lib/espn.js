@@ -112,6 +112,8 @@ export function fmtBR(iso, opcoes) {
 }
 
 /** "19h" ou "21h30" no horário de Brasília. */
+/** Para textos: "meia-noite" no lugar de "0h"; o resto igual (0h30, 22h30). */
+export const horaFalada = (iso) => (horaBR(iso) === '0h' ? 'meia-noite' : horaBR(iso));
 export function horaBR(iso) {
   const [h, m] = fmtBR(iso, { hour: '2-digit', minute: '2-digit', hour12: false }).split(':');
   return m === '00' ? `${Number(h)}h` : `${Number(h)}h${m}`;

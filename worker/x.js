@@ -53,6 +53,9 @@ export function textoDoPost(base, link) {
   return `${t} ${link}`.trim();
 }
 
+/** Post de jogo já vem com o link e as hashtags no lugar. Se passar dos 280, saem as hashtags (o último bloco). */
+const textoPronto = (t) => (tamanhoNoX(t) > 280 ? t.slice(0, t.lastIndexOf('\n\n')) : t);
+
 async function buffer(env, query, variables = {}) {
   try {
     const r = await fetch(API(env), {
@@ -164,7 +167,7 @@ async function postarUm(env, memoria, item) {
   // No Instagram o link do texto não é clicável: a legenda aponta para o link da bio.
   const texto = insta && !item.pronto
     ? `${nome}\n\n${noAr.linhaFina}\n\nLeia a matéria completa no nosso site: link na bio.\n\n#Lakers #LakersBrasil #NBA #NBABrasil #ShowtimeBrasil`
-    : insta ? item.texto : textoDoPost(item.pronto ? `${item.texto}` : item.texto, item.pronto ? item.link : '');
+    : insta ? item.texto : item.pronto ? textoPronto(item.texto) : textoDoPost(item.texto, '');
   const imagem = item.pronto ? item.imagem : insta ? `${SITE}/insta/${item.link.split('/n/')[1]?.replace('/', '')}.jpg` : noAr.imagem;
   const metadata = insta ? { instagram: { type: 'post', shouldShareToFeed: true } } : null;
   const sobra = { texto, imagem };

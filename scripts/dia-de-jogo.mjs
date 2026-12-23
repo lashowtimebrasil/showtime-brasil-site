@@ -9,7 +9,7 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { ESPN, LAKERS_ID, diaDeJogo, ehOndeAssistir, fmtBR, horaBR, ladoLakers } from '../src/lib/espn.js';
+import { ESPN, LAKERS_ID, diaDeJogo, ehOndeAssistir, fmtBR, horaBR, horaFalada, ladoLakers } from '../src/lib/espn.js';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const HORA = 3600e3;
@@ -48,9 +48,7 @@ export function escrever({ j, agenda, classificacao, tv, resumo, ultimo, numeroD
   const semana = (iso) => dia(iso, { weekday: 'long' }).replace('-feira', '');
   const ddmm = dia(j.data, { day: '2-digit', month: '2-digit' });
   const num = dia(j.data, { day: 'numeric' });
-  const hora = horaBR(j.data);
-  const vespera = new Date(Date.parse(j.data) - 24 * HORA).toISOString();
-  const virada = n < 5 ? `, na virada de ${semana(vespera)} para ${semana(j.data)}` : '';
+  const hora = horaFalada(j.data); // "à meia-noite de quinta" e só, sem explicar a virada do dia (pedido do Pedro, 23/12)
   const local = j.local || (emCasa ? 'Los Angeles' : `casa do ${adv.nome}`);
   const posicao = (id) => {
     for (const [c, nome] of [['oeste', 'Oeste'], ['leste', 'Leste']]) {
@@ -63,7 +61,7 @@ export function escrever({ j, agenda, classificacao, tv, resumo, ultimo, numeroD
 
   const p = [];
   p.push(
-    `O Lakers enfrenta o ${adv.nomeCompleto} **${/^(s[áa]bado|domingo)/.test(semana(j.data)) ? 'no' : 'na'} ${dia(j.data, { weekday: 'long' })}, ${dia(j.data, { day: 'numeric', month: 'long' })}, ${as} ${hora} de Brasília**${virada}. O jogo é ${emCasa ? 'em casa' : 'fora de casa'}${j.local ? ` (${j.local})` : ''}.`,
+    `O Lakers enfrenta o ${adv.nomeCompleto} **${/^(s[áa]bado|domingo)/.test(semana(j.data)) ? 'no' : 'na'} ${dia(j.data, { weekday: 'long' })}, ${dia(j.data, { day: 'numeric', month: 'long' })}, ${as} ${hora} de Brasília**. O jogo é ${emCasa ? 'em casa' : 'fora de casa'}${j.local ? ` (${j.local})` : ''}.`,
   );
   p.push('## Onde assistir');
   p.push(

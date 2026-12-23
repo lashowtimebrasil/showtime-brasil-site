@@ -11,7 +11,7 @@ import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLi
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 import { materiaNoAr, textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
-import { lerRedes } from './jogos.js';
+import { jogosParaRefazer, lerRedes } from './jogos.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -387,6 +387,14 @@ async function comandoManchete(env, db, uid, chat, texto) {
 async function comandoJogos(env, db, uid, chat, texto) {
   const editor = await db.ler('editor');
   if (!editor || editor.uid !== uid) return enviar(env, chat, 'Só o Pedro mexe nos posts dos jogos.');
+  if (/\brefazer\b/i.test(texto)) {
+    if (await db.ler('jogos:desligado')) return enviar(env, chat, 'Os posts dos jogos estão desligados. Mande <code>/jogos ligar</code> primeiro.');
+    const lista = await jogosParaRefazer(env, await db.listar('feito:'));
+    if (!lista.length) return enviar(env, chat, 'Não há post de jogo para refazer agora.');
+    return enviar(env, chat, '🔁 <b>Refazer post de jogo</b>\n1. Apague o post antigo no X e no Instagram (eu não consigo apagar por você).\n2. Toque no jogo abaixo, e ele sai de novo com o texto e a arte de agora.', {
+      reply_markup: teclado(lista.map((j) => [{ text: `🔁 Já apaguei. Postar: ${j.titulo}`, callback_data: `refaz:${j.chave}` }])),
+    });
+  }
   if (/\b(desligar|parar)\b/i.test(texto)) await db.gravar('jogos:desligado', true);
   else if (/\bligar\b/i.test(texto)) await db.apagar('jogos:desligado');
   const desligado = await db.ler('jogos:desligado');
@@ -402,7 +410,7 @@ async function comandoJogos(env, db, uid, chat, texto) {
       '',
       ...agenda.map((j) => `• Jogo de ${hora(j.inicio)}: card a partir de ${hora(j.dia)}${j.noticia ? ' (notícia no ar)' : ''}`),
       '',
-      desligado ? 'Para voltar: <code>/jogos ligar</code>' : 'Para parar: <code>/jogos desligar</code>',
+      desligado ? 'Para voltar: <code>/jogos ligar</code>' : 'Para parar: <code>/jogos desligar</code>\nPara trocar um post que já saiu: <code>/jogos refazer</code>',
     ].join('\n'),
   );
 }
@@ -504,6 +512,12 @@ async function botao(q, env, db) {
   // Daqui para baixo, só o editor.
   const editor = await db.ler('editor');
   if (!editor || editor.uid !== uid) return responder('Só o Pedro aprova as matérias.');
+  if (acao === 'refaz') {
+    await responder('Postando de novo...');
+    await tirarBotoes();
+    const n = await db.refazerJogo(arg);
+    return enviar(env, chat, n ? '🔁 Vai sair de novo em cerca de um minuto. Eu aviso aqui.' : 'Não deu: o prazo desse post já passou.');
+  }
   const pr = Number(arg);
   const pedido = (await db.ler(`pedido:${pr}`)) || {};
   const nomeMateria = pedido.titulo ? `«${esc(pedido.titulo)}»` : `do pedido nº ${pr}`;

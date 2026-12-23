@@ -291,7 +291,7 @@ Quais matérias vão para o Instagram: `INSTAGRAM_POSTA`, em `worker/comum.js` (
 2. Quando a notícia entra no ar, o robô posta o card de dia de jogo no X e no Instagram e manda no Telegram o texto do canal do WhatsApp.
 3. Quando a partida acaba, o robô percebe em até 5 minutos, chama a automação, e o card de pós-jogo sai assim que os números entram no site.
 
-Quem faz: `src/lib/jogos.ts` (textos), `src/lib/card-jogo.ts` (artes; o tema de Natal está em `temaDoJogo`) e `worker/jogos.js` (relógio de 5 em 5 minutos). No Telegram, `/jogos` mostra o que vem aí e `/jogos desligar` para os posts (a notícia continua saindo no site). A TV vem de `src/data/tv-brasil.json`; se um jogo não estiver lá, a notícia diz que o canal não está confirmado e indica o NBA League Pass.
+Quem faz: `src/lib/jogos.ts` (textos), `src/lib/card-jogo.ts` (artes; o tema de Natal está em `temaDoJogo`) e `worker/jogos.js` (relógio de 5 em 5 minutos). No Telegram, `/jogos` mostra o que vem aí e `/jogos desligar` para os posts (a notícia continua saindo no site). `/jogos refazer` posta de novo o card de um jogo que já saiu, depois que você apagar o antigo. A TV vem de `src/data/tv-brasil.json`; se um jogo não estiver lá, a notícia diz que o canal não está confirmado e indica o NBA League Pass.
 
 Para mandar ao Instagram uma matéria que já está no ar, o Pedro escreve no Telegram `/instagram https://www.showtimebrasil.com/n/1022/` (vale para as 30 mais novas). O comando manda na hora: repetir o comando repete o post.
 

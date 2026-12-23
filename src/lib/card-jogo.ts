@@ -4,9 +4,9 @@
 import sharp from 'sharp';
 import { join } from 'node:path';
 import type { Jogo } from './dados';
-import { ladoLakers, horaBR, fmtBR, escudoPequeno, LAKERS_ID } from './espn.js';
+import { ladoLakers, horaFalada, fmtBR, escudoPequeno, LAKERS_ID } from './espn.js';
 import { escrever, medir } from './card-instagram';
-import { situacao, ladosPos, virada, diaDaSemana, semFeira } from './jogos';
+import { situacao, ladosPos, diaDaSemana, semFeira } from './jogos';
 
 const L = 1080;
 const A = 1350;
@@ -107,8 +107,7 @@ export async function artePreJogo(j: Jogo): Promise<Buffer> {
       (s ? centro('texto', `${s.campanha} · ${s.lugar}`, x, 908, 32, '#ffffff') : '')
     );
   };
-  const data = `${semFeira(diaDaSemana(j.data))}, ${fmtBR(j.data, { day: '2-digit', month: '2-digit' })} · ${horaBR(j.data)}`.toUpperCase();
-  const linha2 = ['horário de Brasília', virada(j.data).replaceAll('-feira', '')].filter(Boolean).join(' · ');
+  const data = `${semFeira(diaDaSemana(j.data))}, ${fmtBR(j.data, { day: '2-digit', month: '2-digit' })} · ${horaFalada(j.data)}`.toUpperCase();
 
   return montar([
     {
@@ -119,7 +118,7 @@ ${eL ? '' : centro('titulo', lakers.sigla, 290, 660, 170, OURO)}${eA ? '' : cent
 ${centro('titulo', 'X', 540, 640, 110, '#ffffff')}
 ${time(lakers, 290, OURO)}${time(adversario, 790, '#ffffff')}
 ${centro('titulo', data, 540, 1062, cabe('titulo', data, 940, 132), '#ffffff')}
-${centro('texto', linha2, 540, 1114, cabe('texto', linha2, 940, 34), '#ffffff')}
+${centro('texto', 'HORÁRIO DE BRASÍLIA', 540, 1114, 32, '#ffffff')}
 <rect x="70" y="1156" width="940" height="136" fill="${OURO}"/>
 ${centro('texto', 'ONDE ASSISTIR E MAIS INFORMAÇÕES', 540, 1200, 30, FUNDO, 1)}
 ${centro('titulo', 'CONFIRA NO SHOWTIMEBRASIL.COM', 540, 1270, 68, FUNDO)}`),
@@ -138,7 +137,7 @@ export async function capaDoJogo(j: Jogo): Promise<Buffer> {
   const { lakers, adversario } = ladoLakers(j);
   const tema = temaDoJogo(j.data);
   const [eL, eA, logo] = await Promise.all([escudo(lakers.sigla, 230), escudo(adversario.sigla, 230), marca()]);
-  const data = `${semFeira(diaDaSemana(j.data))}, ${fmtBR(j.data, { day: '2-digit', month: '2-digit' })} · ${horaBR(j.data)}`.toUpperCase();
+  const data = `${semFeira(diaDaSemana(j.data))}, ${fmtBR(j.data, { day: '2-digit', month: '2-digit' })} · ${horaFalada(j.data)}`.toUpperCase();
   return montar([
     {
       input: svg(`<rect width="${W}" height="${H}" fill="url(#pre)"/><g fill="none" stroke="#ffffff" stroke-opacity=".13" stroke-width="4"><circle cx="600" cy="350" r="250"/><circle cx="600" cy="350" r="90"/><path d="M0 350H1200"/></g>
@@ -146,7 +145,7 @@ ${centro('titulo', tema.chamada, 600, 190, 130, FUNDO)}
 ${eL ? '' : centro('titulo', lakers.sigla, 340, 400, 130, OURO)}${eA ? '' : centro('titulo', adversario.sigla, 860, 400, 130, '#ffffff')}
 ${centro('titulo', 'X', 600, 385, 90, '#ffffff')}
 ${centro('titulo', data, 600, 580, cabe('titulo', data, 900, 116), '#ffffff')}
-${centro('texto', 'horário de Brasília', 600, 628, 30, '#ffffff')}`, W, H),
+${centro('texto', 'HORÁRIO DE BRASÍLIA', 600, 628, 28, '#ffffff')}`, W, H),
       left: 0,
       top: 0,
     },

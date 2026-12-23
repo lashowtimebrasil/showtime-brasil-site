@@ -9,7 +9,7 @@
 //      - card de dia de jogo: quando a notícia "Onde assistir" entra no ar;
 //      - card de pós-jogo: quando os números entram no site.
 // Cada post sai uma vez só (marca "feito:" na memória) e tem prazo: passou da hora, não sai mais.
-// O Pedro desliga e liga os posts pelo Telegram: /jogos desligar e /jogos ligar.
+// O Pedro desliga e liga os posts pelo Telegram: /jogos desligar e /jogos ligar. Para trocar um post que já saiu: /jogos refazer.
 
 import { JOGOS_NAS_REDES, REPO, SITE } from './comum.js';
 import { gh } from './github.js';
@@ -52,6 +52,18 @@ async function acordarAutomacao(env, memoria, agenda, agora) {
   }
 }
 
+/** Posts de jogo que já saíram e ainda estão no prazo: são os que dá para refazer (/jogos refazer). */
+export async function jogosParaRefazer(env, feitos, agora = Date.now()) {
+  const { jogos } = await lerRedes(env);
+  return jogos.filter((j) => agora >= Date.parse(j.de) && agora <= Date.parse(j.ate) && Object.keys(feitos).some((k) => k.startsWith(`feito:${j.chave}:`)));
+}
+
+/** Esquece que o post saiu, para ele sair de novo com o texto e a arte de agora. Apagar o antigo é com o Pedro. */
+export async function esquecerPost(memoria, chave, agora = Date.now()) {
+  for (const rede of JOGOS_NAS_REDES[chave.split('-')[0]] || []) await memoria.delete(`feito:${chave}:${rede}`);
+  await memoria.put(`refeito:${chave}`, agora);
+}
+
 /** Uma volta do relógio. "memoria" é o storage do robô; agendar(item) põe um post na fila. */
 export async function conferirJogos(env, memoria, agendar, agora = Date.now()) {
   const { jogos, agenda } = await lerRedes(env);
@@ -62,11 +74,13 @@ export async function conferirJogos(env, memoria, agendar, agora = Date.now()) {
   let n = 0;
   for (const j of jogos) {
     if (agora < Date.parse(j.de) || agora > Date.parse(j.ate)) continue;
+    const refeito = await memoria.get(`refeito:${j.chave}`);
+    const imagem = refeito ? `${j.imagem}?v=${refeito}` : j.imagem; // endereço novo: ninguém reaproveita a arte antiga
     for (const rede of JOGOS_NAS_REDES[j.chave.split('-')[0]] || []) {
       const marca = `feito:${j.chave}:${rede}`;
       if (await memoria.get(marca)) continue;
       await memoria.put(marca, agora);
-      await agendar({ pr: j.chave, rede: rede === 'x' ? '' : rede, pronto: true, titulo: j.titulo, link: j.link, imagem: j.imagem, foto: j.imagem, texto: j[rede], chat: editor.chat });
+      await agendar({ pr: j.chave, rede: rede === 'x' ? '' : rede, pronto: true, titulo: j.titulo, link: j.link, imagem, foto: imagem, texto: j[rede], chat: editor.chat });
       n++;
     }
   }

@@ -1,6 +1,6 @@
 // Dia de jogo e pós-jogo: quais jogos têm página e arte, os textos em português e o que vai para as redes (/redes.json).
 import { lakers, posJogos, tvBrasil, tvConfirmada, classificacao, type Jogo, type Materia } from './dados';
-import { ladoLakers, horaBR, fmtBR, diaDeJogo, ehOndeAssistir, LAKERS_ID } from './espn.js';
+import { ladoLakers, horaBR, horaFalada, fmtBR, diaDeJogo, ehOndeAssistir, LAKERS_ID } from './espn.js';
 import { SITE } from '../config';
 
 const HORA = 3600e3;
@@ -11,12 +11,12 @@ const horaNum = (iso: string) => Number(horaBR(iso).split('h')[0]);
 export const as = (iso: string) => (horaNum(iso) <= 1 ? 'à' : 'às');
 export const diaDaSemana = (iso: string) => fmtBR(iso, { weekday: 'long' });
 export const semFeira = (dia: string) => dia.replace('-feira', '');
-const vespera = (iso: string) => new Date(new Date(iso).getTime() - 24 * HORA).toISOString();
-/** Jogo de madrugada confunde: diz de que noite para que dia ele é. Vazio nos outros horários. */
-export const virada = (iso: string) => (horaNum(iso) < 5 ? `na virada de ${diaDaSemana(vespera(iso))} para ${diaDaSemana(iso)}` : '');
-/** "sexta-feira, 25 de dezembro, às 19h" */
+/**
+ * "sexta-feira, 25 de dezembro, às 19h". Jogo à 0h de quinta é "quinta-feira, à meia-noite" e só: já se entende que é a
+ * virada da quarta, e explicar de novo fica repetido (pedido do Pedro, 23/12).
+ */
 export const quandoExtenso = (iso: string) =>
-  `${diaDaSemana(iso)}, ${fmtBR(iso, { day: 'numeric', month: 'long' })}, ${as(iso)} ${horaBR(iso)}${virada(iso) ? `, ${virada(iso)}` : ''}`;
+  `${diaDaSemana(iso)}, ${fmtBR(iso, { day: 'numeric', month: 'long' })}, ${as(iso)} ${horaFalada(iso)}`;
 
 // ---------- Jogos com página e arte ----------
 
@@ -58,6 +58,11 @@ export function ladosPos(p: any) {
 
 // ---------- Redes ----------
 
+// Modelo do post de lançamento do site (pedido do Pedro, 23/12): uma informação por linha, com emoji na frente, começando
+// em maiúscula, e uma linha em branco entre os blocos. Nada de frase corrida.
+const blocos = (...b: (string | string[])[]) => b.map((x) => [x].flat().filter(Boolean).join('\n')).filter(Boolean).join('\n\n');
+const inicial = (t: string) => t[0].toUpperCase() + t.slice(1);
+const HASHTAGS_X = '#Lakers #LakeShow #NBA';
 const HASHTAGS = '#Lakers #LakersBrasil #NBA #NBABrasil #ShowtimeBrasil';
 const iso = (ms: number) => new Date(ms).toISOString();
 
@@ -88,11 +93,13 @@ export function redesDosJogos(noticias: Materia[], agora = Date.now()) {
       // Sem TV confirmada, o post não promete canal: aponta para a notícia, que se atualiza.
       // Pela agenda da NBA, todo jogo com canal no Brasil também passa no League Pass.
       const canal = tvBrasil(j);
-      const tv = tvConfirmada(j) ? `📺 ${canal}${/league pass/i.test(canal) ? '' : ' · NBA League Pass'}` : '';
-      const quando = `🕒 ${quandoExtenso(j.data)} (horário de Brasília)`;
-      const onde = `📍 ${j.local || (emCasa ? 'Los Angeles' : adversario.nomeCompleto)}`;
-      const abre = `Dia de jogo! 🏀 Lakers x ${adversario.nome}`;
-      const linhas = (...l: string[]) => l.filter(Boolean).join('\n');
+      const tv = !tvConfirmada(j) ? [] : /league pass/i.test(canal) ? [`📺 ${canal}`] : [`📺 ${canal}`, '💻 NBA League Pass'];
+      const data = fmtBR(j.data, { day: '2-digit', month: '2-digit' });
+      const quando = [`📅 ${inicial(diaDaSemana(j.data))}, ${data}`, `⏰ ${inicial(horaFalada(j.data))} (horário de Brasília)`];
+      const onde = `📍 ${inicial(j.local || (emCasa ? 'Los Angeles' : adversario.nomeCompleto))}`;
+      const abre = data === '25/12' ? 'DIA DE JOGO NO NATAL! 🎄💜💛' : 'DIA DE JOGO! 💜💛';
+      const jogo = `🏀 LAKERS X ${adversario.nome.toUpperCase()}`;
+      const mais = '📰 Onde assistir e mais informações:';
       return [
         {
           chave: `pre-${j.id}`,
@@ -101,9 +108,9 @@ export function redesDosJogos(noticias: Materia[], agora = Date.now()) {
           link,
           de: diaDeJogo(j.data),
           ate: iso(new Date(j.data).getTime() - HORA / 4),
-          x: `${abre}\n\n${linhas(quando, tv)}\n\nOnde assistir e mais informações:`,
-          instagram: `${abre}\n\n${linhas(quando, onde, tv)}\n\nOnde assistir e mais informações: link na bio.\n\nQual é o seu palpite?\n\n${HASHTAGS}`,
-          whatsapp: `*${abre}*\n\n${linhas(quando, tv)}\n\nOnde assistir e mais informações: ${link}`,
+          x: blocos(abre, jogo, [...quando, ...tv], [mais, link], HASHTAGS_X),
+          instagram: blocos(abre, jogo, [...quando, onde, ...tv], `${mais} link na bio.`, '💬 Qual é o seu palpite?', HASHTAGS),
+          whatsapp: blocos(`*${abre}*`, `*${jogo}*`, [...quando, ...tv], [mais, link]),
         },
       ];
     });
@@ -114,8 +121,9 @@ export function redesDosJogos(noticias: Materia[], agora = Date.now()) {
       const { lal, adv, venceu, top } = ladosPos(p);
       const link = `${SITE.url}/jogos/${p.id}/`;
       const placar = `Lakers ${lal.placar} x ${adv.placar} ${adv.nome}`;
-      const abre = venceu ? 'Vitória do Lakers! 💜💛' : 'Fim de jogo.';
-      const nomes = top.map((j: any) => `${j.nome}: ${j.pts} pts, ${j.reb} reb, ${j.ast} ast`);
+      const abre = venceu ? 'VITÓRIA DO LAKERS! 💜💛' : 'FIM DE JOGO!';
+      const jogo = `🏀 ${placar.toUpperCase()}`;
+      const nomes = top.map((j: any) => `🔥 ${j.nome}: ${j.pts} PTS, ${j.reb} REB, ${j.ast} AST`);
       return {
         chave: `pos-${p.id}`,
         titulo: `Pós-jogo: ${placar}`,
@@ -123,9 +131,9 @@ export function redesDosJogos(noticias: Materia[], agora = Date.now()) {
         link,
         de: new Date(p.data).toISOString(),
         ate: iso(new Date(p.data).getTime() + 20 * HORA),
-        x: `${abre} ${placar}\n\n${nomes.slice(0, 2).join('\n')}\n\nO jogo em números:`,
-        instagram: `${abre} ${placar}\n\n${nomes.join('\n')}\n\nQuem foi o melhor em quadra?\n\nTodos os números no nosso site: link na bio.\n\n${HASHTAGS}`,
-        whatsapp: `*${abre} ${placar}*\n\n${nomes.join('\n')}\n\nO jogo em números: ${link}`,
+        x: blocos(abre, jogo, nomes.slice(0, 2), ['📊 O jogo em números:', link], HASHTAGS_X),
+        instagram: blocos(abre, jogo, nomes, '📊 Todos os números no nosso site: link na bio.', '💬 Quem foi o melhor em quadra?', HASHTAGS),
+        whatsapp: blocos(`*${abre}*`, `*${jogo}*`, nomes, ['📊 O jogo em números:', link]),
       };
     });
   return [...pos, ...pre];
