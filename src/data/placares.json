@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-23T16:48:59.013Z",
+  "atualizado": "2026-12-23T18:49:44.628Z",
   "dia": "2026-12-23",
   "jogos": [
     {
@@ -948,9 +948,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "22.5",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "14.9",
+            "jogador": "J. Fears",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -966,9 +966,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "22.5 PPG, 5.5 RPG, 3.0 APG, 1.5 SPG, 0.9 BPG",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "17.2 PPG, 6.8 RPG, 2.2 APG, 0.7 SPG, 0.5 BPG",
+            "jogador": "M. Porter Jr.",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278104.png"
           }
         ]
       },
