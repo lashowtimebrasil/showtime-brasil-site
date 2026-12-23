@@ -7,7 +7,7 @@ data: 2026-12-22T23:59:00-03:00
 foto: "ajuste-7978220443-foto-1"
 legendaFoto: "Rob Pelinka, gerente geral do Lakers, caminha pela quadra antes de um jogo (Reprodução)"
 tags: ["Lakers", "Troca", "Prazo de trocas", "Contratos", "Jarred Vanderbilt", "Naz Reid", "Brook Lopez", "Rob Pelinka"]
-postX: "Pivô reserva e ala-pivô são a maior carência do Lakers. Sete ideias de troca até o prazo de 11 de fevereiro, com Naz Reid, Brook Lopez e Vanderbilt:"
+postX: "Pivô reserva e ala-pivô são a maior carência do Lakers. Sete ideias de troca até o prazo de 11 de fevereiro, mais um bônus com possíveis dispensas:"
 fontes:
   - nome: "ShamSports: salários do Lakers em 2026-27"
     url: "https://www.shamsports.com/salaries/los-angeles-lakers/"
