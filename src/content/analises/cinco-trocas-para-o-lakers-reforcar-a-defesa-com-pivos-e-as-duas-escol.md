@@ -92,12 +92,12 @@ As sete são **alternativas**, não pacotes. A de Sims é a mais viável: o pre�
 
 ## Bônus: cinco nomes que podem ser dispensados depois do prazo
 
-Depois do prazo, times fora da briga podem dispensar veteranos com contrato expirando. Quem for dispensado até 1º de março ainda é elegível para os playoffs e pode assinar por um **contrato mínimo**, o caminho possível para o Lakers. Os cinco abaixo têm contrato que termina em 2026-27, segundo a ShamSports. **Nenhuma dispensa foi noticiada**: são palpites nossos.
+Depois do prazo, times fora da briga podem dispensar veteranos com contrato expirando. Quem for dispensado até 1º de março ainda é elegível para os playoffs e pode assinar por um **contrato mínimo**, o caminho possível para o Lakers. Os cinco abaixo são **contratos expirantes**: todos terminam ao fim de 2026-27, segundo a ShamSports, sem ano garantido depois. **Nenhuma dispensa foi noticiada**: são palpites nossos.
 
-- **DeAndre Ayton (pivô, Wizards):** **US$ 8,1 milhões**. Pivô de rotação com contrato curto.
-- **Jock Landale (pivô, Hawks):** **US$ 14,1 milhões**. Reserva de tamanho em contrato que acaba no fim do ano.
-- **Kyle Kuzma (ala-pivô, Bucks):** **US$ 20,5 milhões**. O salário alto torna a dispensa improvável.
-- **Grant Williams (ala-pivô, Hornets):** **US$ 14,3 milhões**. Defensor versátil, perfil próximo do que o Lakers busca.
-- **Larry Nance Jr. (ala-pivô, Pacers):** **US$ 2,4 milhões**. Ex-Lakers, já ganha perto do mínimo e é o mais fácil de encaixar.
+- **DeAndre Ayton (pivô, Wizards):** **US$ 8,1 milhões**, contrato expirante (termina em 2026-27). Pivô de rotação.
+- **Jock Landale (pivô, Hawks):** **US$ 14,1 milhões**, contrato expirante (termina em 2026-27). Reserva de tamanho.
+- **Kyle Kuzma (ala-pivô, Bucks):** **US$ 20,5 milhões**, contrato expirante (termina em 2026-27). O salário alto torna a dispensa improvável.
+- **Grant Williams (ala-pivô, Hornets):** **US$ 14,3 milhões**, contrato expirante (termina em 2026-27). Defensor versátil, perfil próximo do que o Lakers busca.
+- **Larry Nance Jr. (ala-pivô, Pacers):** **US$ 2,4 milhões**, contrato expirante (termina em 2026-27). Ex-Lakers, já ganha perto do mínimo e é o mais fácil de encaixar.
 
 Qualquer assinatura exige vaga no elenco, o que pode significar cortar alguém do fim do banco.
