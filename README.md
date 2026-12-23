@@ -283,6 +283,8 @@ Quando o Pedro toca em Publicar no Telegram e a matéria entra no ar, o robô (`
 
 Quais matérias vão para o Instagram: `INSTAGRAM_POSTA`, em `worker/comum.js` (`destaques` = manchetes, análises e colunas; `todas`; `nada`). Se alguma rede falhar, o robô manda o post pronto para postar na mão.
 
+Para mandar ao Instagram uma matéria que já está no ar, o Pedro escreve no Telegram `/instagram https://www.showtimebrasil.com/n/1022/` (vale para as 30 mais novas). O comando manda na hora: repetir o comando repete o post.
+
 ## Caixa de pautas (link do celular vira matéria)
 
 Viu uma notícia de insider no celular? Mande o link para o robô **Pauta Showtime** no Telegram. O Claude escreve a matéria sozinho, ela chega no seu Telegram e você aprova com um toque. Funciona com o computador desligado e serve para a diretoria toda. Custo: zero (Telegram, Cloudflare e a sua assinatura do Claude).

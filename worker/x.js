@@ -127,15 +127,22 @@ async function subirFoto(env, canal, url) {
 
 const desfazHtml = (s) => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
-/** A matéria já está no ar? Devolve a foto do link (og:image) e a descrição dela. */
-async function materiaNoAr(env, pagina) {
+/** A matéria já está no ar? Devolve título, resumo, número do link curto, a foto do link (og:image) e a descrição dela. */
+export async function materiaNoAr(env, pagina) {
   const url = SITE + pagina;
   const r = env.ASSETS ? await env.ASSETS.fetch(new Request(url)) : await fetch(url);
   if (r.status !== 200) return null;
   const html = await r.text();
   const meta = (prop) => html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`))?.[1];
   const imagem = meta('og:image');
-  return imagem ? { imagem: desfazHtml(imagem), alt: desfazHtml(meta('og:image:alt') || ''), linhaFina: desfazHtml(meta('og:description') || '') } : null;
+  if (!imagem) return null;
+  return {
+    imagem: desfazHtml(imagem),
+    alt: desfazHtml(meta('og:image:alt') || ''),
+    linhaFina: desfazHtml(meta('og:description') || ''),
+    titulo: desfazHtml(meta('og:title') || ''),
+    numero: html.match(/(?:\/n\/|%2Fn%2F)(\d+)/)?.[1] || null, // vem dos botões de compartilhar
+  };
 }
 
 async function postarUm(env, memoria, item) {
@@ -156,7 +163,7 @@ async function postarUm(env, memoria, item) {
   const sobra = { texto, imagem };
 
   const canal = await canalDe(env, memoria, servico);
-  if (insta && canal.ausente) return { fim: true, ok: false, calado: true };
+  if (insta && canal.ausente && !item.pedido) return { fim: true, ok: false, calado: true };
   if (canal.erro) return { fim: true, ok: false, erro: canal.erro, ...sobra };
 
   const alt = (insta ? `Card da matéria: ${nome}` : noAr.alt || item.titulo || 'Showtime Brasil').slice(0, 1000);

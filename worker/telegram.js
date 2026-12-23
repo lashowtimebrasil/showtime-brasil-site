@@ -10,7 +10,7 @@
 import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLink, corpoDaPauta, espera, json, marcaDocs, marcaFontes, sha256hex, tituloDaPauta } from './comum.js';
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
-import { textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
+import { materiaNoAr, textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -161,6 +161,7 @@ export async function ligar(request, env) {
       { command: 'ajuda', description: 'Como mandar pauta' },
       { command: 'cancelar', description: 'Desistir da pauta em montagem' },
       { command: 'manchete', description: 'Pedro: pôr ou tirar matéria das Manchetes' },
+      { command: 'instagram', description: 'Pedro: mandar uma matéria do site para o Instagram' },
       { command: 'entrar', description: 'Entrar com o código da diretoria' },
     ],
   });
@@ -191,6 +192,7 @@ async function tratar(update, env) {
   if (!usuario) return enviar(env, chat, 'Para usar o robô, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
   if (/^\/ajuda\b/.test(texto)) return enviar(env, chat, AJUDA);
   if (/^\/manchete\b/.test(texto)) return comandoManchete(env, db, uid, chat, texto);
+  if (/^\/instagram\b/.test(texto)) return comandoInstagram(env, db, uid, chat, texto);
   if (/^\/cancelar\b/.test(texto)) {
     await db.apagar(`rascunho:${uid}`);
     await db.apagar(`ajuste:${uid}`);
@@ -374,6 +376,27 @@ async function comandoManchete(env, db, uid, chat, texto) {
       ? `✅ ${nome} saiu das Manchetes. Em uns 2 minutos a home atualiza.`
       : `⭐ ${nome} entrou nas <b>Manchetes</b> da home por 48 horas. Em uns 2 minutos está no ar.`,
   );
+}
+
+// ---------- Instagram: matéria que já está no ar ----------
+
+/** /instagram <link>: manda uma matéria já publicada para o Instagram, pelo mesmo caminho do post automático. */
+async function comandoInstagram(env, db, uid, chat, texto) {
+  const editor = await db.ler('editor');
+  if (!editor || editor.uid !== uid) return enviar(env, chat, 'Só o Pedro manda matéria para o Instagram.');
+  const link = achaLink(texto);
+  if (!link) {
+    return enviar(env, chat, '<b>Instagram</b> (só o Pedro)\nManda para o feed uma matéria que já está no site:\n<code>/instagram https://www.showtimebrasil.com/n/1022/</code>\n\nManchetes, análises e colunas novas já vão sozinhas.');
+  }
+  if (!env.BUFFER_API_KEY) return enviar(env, chat, 'Falta a chave do Buffer (BUFFER_API_KEY) no Cloudflare.');
+  const pagina = (await arquivoDoLink(env, link))?.replace('src/content', '').replace(/\.md$/, '/');
+  const m = pagina ? await materiaNoAr(env, pagina) : null;
+  if (!m?.numero || !m.titulo) return enviar(env, chat, 'Não achei matéria nesse link. Mande o link do site (pode ser o curto, /n/…).');
+  const card = `${SITE}/insta/${m.numero}.jpg`;
+  const temCard = await (env.ASSETS ? env.ASSETS.fetch(new Request(card)) : fetch(card));
+  if (temCard.status !== 200) return enviar(env, chat, 'Essa matéria é antiga e não tem mais card. O site guarda os das 30 mais novas.');
+  await db.agendarX({ pr: `n${m.numero}`, rede: 'instagram', pedido: true, pagina, link: `${SITE}/n/${m.numero}/`, titulo: m.titulo, chat });
+  return enviar(env, chat, `📸 «${esc(tituloNasRedes(m.titulo, pagina))}» vai para o Instagram em menos de um minuto. Eu aviso aqui.`);
 }
 
 // ---------- Botões ----------
