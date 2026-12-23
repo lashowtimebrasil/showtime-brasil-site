@@ -54,7 +54,7 @@ export const SITE = {
 
   // Google Analytics: cole entre as crases o código que começa com "G-" (ou o <script> inteiro que o Google mostrar).
   // Vazio = sem Analytics e sem aviso de cookies. Com o código, o aviso aparece e o Analytics só liga para quem aceitar.
-  analytics: ``,
+  analytics: `G-LLTHJGYRDL`,
 
   // Google Search Console: cole entre as crases a meta tag (opção "Tag HTML") ou só o código.
   // Se verificar pelo DNS do Cloudflare (opção "Domínio"), deixe vazio.

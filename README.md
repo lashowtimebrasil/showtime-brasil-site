@@ -329,7 +329,7 @@ Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pe
 - [ ] Desligar as prévias de ramos no Cloudflare (Configurações → Build → controle de ramificação → desmarcar os builds de ramos que não são de produção). Elas falham desde que o robô ganhou memória própria e só deixam um X vermelho nos pedidos; a publicação de verdade não é afetada.
 - [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
 - [x] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit): ligado, conferido em 23/12.
-- [ ] Google Analytics: criar a propriedade e colar o código `G-` em `analytics` (passo 6).
+- [x] Google Analytics: ligado com o código `G-LLTHJGYRDL` (23/12), com aviso de cookies.
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
 - [x] Confirmar os @ depois da troca de nomes de 21/12: YouTube @Showtime_Brasil, X @showtime_brasil, Instagram e TikTok @showtimebrasil.ofc. O link do Spotify também já está no site.
 - [ ] Logo em alta resolução (hoje o site usa o `LOGO 2026.png`, de 640 px).
