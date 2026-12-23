@@ -1,6 +1,6 @@
 ---
 id: 1035
-titulo: "Jordan Luka 6 aparece em primeiras imagens, mas Jordan Brand ainda não confirmou lançamento"
+titulo: "Vazou: o novo tênis da linha de Luka Doncic, o Jordan Luka 6"
 autor: "Pedro Xerebeu"
 linhaFina: "Sexto tênis de assinatura de Luka Doncic vazou em fotos e vídeo de perfis de sneakers. Preço e data seguem sem confirmação oficial."
 data: 2026-12-22T23:16:00-03:00
@@ -46,7 +46,7 @@ O post do Sneaker Sense traz dez fotos do Luka 6 PF “Rojo”, uma versão toda
 
 ## Outra cor: “Infrared 23”
 
-Outra cor, a “Infrared 23” (código IR1111-600), circula em sites especializados. Segundo o Sneaker Bar Detroit, as primeiras fotos dela saíram de um anúncio no eBay, de um vendedor ucraniano que teria comprado o par em uma loja outlet da Nike. O visual tem a parte de cima em camadas, com painéis de tecido que se encontram numa ponta perto do bico, e detalhes dourados na entressola e na etiqueta da língua.
+Outra cor, a “Infrared 23” (código IR1111-600), circula em sites especializados. Segundo o Sneaker Bar Detroit, as primeiras fotos dela saíram de um anúncio no eBay. O visual tem a parte de cima em camadas, com painéis de tecido que se encontram numa ponta perto do bico, e detalhes dourados na entressola e na etiqueta da língua.
 
 ## Preço e data: ainda sem confirmação
 
