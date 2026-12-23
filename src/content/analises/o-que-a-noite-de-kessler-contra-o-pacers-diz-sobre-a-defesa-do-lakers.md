@@ -32,11 +32,11 @@ O dado mais forte da noite está na tabela de rebotes. O Lakers pegou **47, cont
 
 Rebote ofensivo vale uma posse extra. Num jogo decidido por um ponto, esses cinco rebotes a mais que o Pacers pegou no ataque pesam. É o tipo de jogada que não aparece na manchete e aparece no placar.
 
-## O Pacers, sem o garrafão que costuma ter
+## O Pacers perdeu o duelo do garrafão
 
 O Indiana chegou com o ataque mais quente da NBA em dezembro, segundo a [análise de pré-jogo](/n/2014/) (número de Franko: **125,2 pontos por 100 posses** no mês). Fez **108 pontos** em Los Angeles, com **45%** nos arremessos, e perdeu o duelo físico.
 
-Ivica Zubac, que tem a função de ser a presença do time no garrafão, jogou 25 minutos e ficou com **8 pontos e 9 rebotes**. Pascal Siakam fez 22 pontos e Aaron Nesmith, 23, mas o Pacers só levou vantagem nos pontos de contra-ataque, **13 a 9**.
+Ivica Zubac, pivô titular do Indiana, jogou 25 minutos e ficou com **8 pontos e 9 rebotes**. Pascal Siakam fez 22 pontos e Aaron Nesmith, 23, mas o Pacers só levou vantagem nos pontos de contra-ataque, **13 a 9**.
 
 ## A defesa e o papel de LaRavia
 
@@ -52,4 +52,4 @@ Três pontos saem da noite:
 - **Kessler ancorou o jogo.** Com 20 rebotes e 3 tocos, ele sustentou a defesa de garrafão e criou posses extras.
 - **O Lakers tem como ganhar sem acertar de fora.** Isso é útil contra o Denver Nuggets, que visita Los Angeles na **0h de quinta (24), em Brasília**.
 
-A amostra é de um jogo, e uma noite de 20 rebotes não vira regra. A direção, porém, é a que Franko descreve no post: o pivô tem entregado mais do que os críticos esperavam.
+A amostra é de um jogo, e uma noite de 20 rebotes não vira regra. A leitura de Franko é que as noites como essa vão calando os críticos do investimento em Kessler. Os números desta noite, ao menos, apoiam o argumento dele.
