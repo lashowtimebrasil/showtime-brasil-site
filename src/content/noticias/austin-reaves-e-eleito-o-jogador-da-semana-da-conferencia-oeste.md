@@ -4,6 +4,7 @@ titulo: "Austin Reaves é eleito o Jogador da Semana da Conferência Oeste"
 autor: "Showtime Brasil"
 linhaFina: "A NBA premiou o camisa 15 por uma semana de 32 pontos, 7,5 assistências e 5,8 rebotes de média, com o Lakers vencendo os quatro jogos."
 data: 2026-12-21T18:46:28-03:00
+manchete: 2026-12-21T20:34:26-03:00
 foto: "pauta-18-foto-1"
 legendaFoto: "Austin Reaves, eleito pela NBA o Jogador da Semana do Oeste (Reprodução)"
 tags: ["Lakers", "Austin Reaves"]

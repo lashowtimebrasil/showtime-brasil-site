@@ -43,6 +43,50 @@
     "fonte": "",
     "baixadaEm": "2026-12-21"
   },
+  "ajuste-7932389188-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7932389188-foto-1.jpg",
+    "largura": 720,
+    "altura": 405,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-22"
+  },
+  "ajuste-7932521073-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7932521073-foto-1.jpg",
+    "largura": 1200,
+    "altura": 801,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-22"
+  },
+  "ajuste-7939109590-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-7939109590-foto-1.jpg",
+    "largura": 1200,
+    "altura": 1200,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-22"
+  },
+  "ajuste-7978220443-foto-1": {
+    "nome": "Rob Pelinka",
+    "arquivo": "/fotos/ajuste-7978220443-foto-1.jpg",
+    "largura": 1173,
+    "altura": 660,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-23"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -132,6 +176,17 @@
     "fonte": "https://x.com/AmicoHoops/status/2135062078939644149",
     "baixadaEm": "2026-12-21"
   },
+  "hall-da-fama-springfield-2006": {
+    "nome": "Naismith Memorial Basketball Hall of Fame, em Springfield, em 2006",
+    "arquivo": "/fotos/hall-da-fama-springfield-2006.jpg",
+    "largura": 1200,
+    "altura": 1331,
+    "credito": "RM (canada989) / Wikimedia Commons",
+    "licenca": "Public domain",
+    "licencaUrl": "",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Basketball_Hall_of_Fame_at_noon,_August,_2006;_Springfield,_Massachusetts.jpg",
+    "baixadaEm": "2026-12-23"
+  },
   "ivica-zubac": {
     "nome": "Ivica Zubac",
     "arquivo": "/fotos/ivica-zubac.jpg",
@@ -176,6 +231,28 @@
     "fonte": "https://x.com/ESPNNBA/status/2133433364442915024",
     "baixadaEm": "2026-12-21"
   },
+  "jj-redick": {
+    "nome": "JJ Redick",
+    "arquivo": "/fotos/jj-redick.jpg",
+    "largura": 1200,
+    "altura": 1704,
+    "credito": "Verse Photography / Wikimedia Commons",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:J.J._Redick_20131118_Clippers_v_Grizzles.jpg",
+    "baixadaEm": "2026-12-22"
+  },
+  "kessler-duplos-duplos-onsi": {
+    "nome": "Walker Kessler, pivô do Lakers",
+    "arquivo": "/fotos/kessler-duplos-duplos-onsi.jpg",
+    "largura": 1080,
+    "altura": 630,
+    "credito": "Reprodução / Lakers On SI (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/LakersOnSI/status/2135525807032570333",
+    "baixadaEm": "2026-12-23"
+  },
   "kessler-sofi-rams": {
     "nome": "Walker Kessler no SoFi Stadium",
     "arquivo": "/fotos/kessler-sofi-rams.jpg",
@@ -187,6 +264,28 @@
     "fonte": "https://x.com/ESPNLosAngeles/status/2134820687516930432",
     "baixadaEm": "2026-12-21"
   },
+  "lakers-logo": {
+    "nome": "Logo do Los Angeles Lakers",
+    "arquivo": "/fotos/lakers-logo.jpg",
+    "largura": 1200,
+    "altura": 630,
+    "credito": "Reprodução / ESPN",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://www.espn.com/nba/team/_/name/lal",
+    "baixadaEm": "2026-12-23"
+  },
+  "laravia-nypost-pacers": {
+    "nome": "Jake LaRavia, do Lakers, em jogada defensiva",
+    "arquivo": "/fotos/laravia-nypost-pacers.jpg",
+    "largura": 1200,
+    "altura": 799,
+    "credito": "Reprodução / New York Post Sports (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/nypostsports/status/2135404149965455591",
+    "baixadaEm": "2026-12-22"
+  },
   "lebron-james": {
     "nome": "LeBron James",
     "arquivo": "/fotos/lebron-james.jpg",
@@ -197,6 +296,39 @@
     "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg",
     "baixadaEm": "2026-12-20"
+  },
+  "luka-6-purple": {
+    "nome": "Jordan Luka 6 “Purple”",
+    "arquivo": "/fotos/luka-6-purple.jpg",
+    "largura": 1200,
+    "altura": 1600,
+    "credito": "Reprodução / Sole Retriever (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/SoleRetriever/status/2135494998229446982",
+    "baixadaEm": "2026-12-23"
+  },
+  "luka-arena-city-of-stars": {
+    "nome": "Luka Doncic diante da crypto.com Arena e do banner “LUKAAAAAAA!”",
+    "arquivo": "/fotos/luka-arena-city-of-stars.jpg",
+    "largura": 1200,
+    "altura": 900,
+    "credito": "Reprodução / Lakers (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/Lakers/status/2135548446346207404",
+    "baixadaEm": "2026-12-23"
+  },
+  "luka-defesa-onsi": {
+    "nome": "Luka Doncic na defesa",
+    "arquivo": "/fotos/luka-defesa-onsi.jpg",
+    "largura": 1080,
+    "altura": 650,
+    "credito": "Reprodução / Lakers On SI (X); foto: Imagn Images via Reuters Connect",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/LakersOnSI/status/2135516718361702892",
+    "baixadaEm": "2026-12-23"
   },
   "luka-doncic": {
     "nome": "Luka Dončić",
@@ -221,6 +353,17 @@
     "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Deandre_Hunter_Donovan_Mitchell_Cavaliers_Jan_2026.jpg",
     "baixadaEm": "2026-12-21"
   },
+  "mcmenamin-lakers-nuggets-reaves": {
+    "nome": "Austin Reaves no jogo contra o Nuggets",
+    "arquivo": "/fotos/mcmenamin-lakers-nuggets-reaves.jpg",
+    "largura": 600,
+    "altura": 400,
+    "credito": "Reprodução / ESPN (Christopher Hanewinckel-Imagn Images)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://www.espn.com/nba/story/_/id/50835675/shorthanded-lakers-rely-total-team-effort-victory",
+    "baixadaEm": "2026-12-22"
+  },
   "pauta-18-foto-1": {
     "nome": "Foto enviada pela diretoria",
     "arquivo": "/fotos/pauta-18-foto-1.jpg",
@@ -231,6 +374,28 @@
     "licencaUrl": "",
     "fonte": "",
     "baixadaEm": "2026-12-21"
+  },
+  "pauta-27-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/pauta-27-foto-1.jpg",
+    "largura": 720,
+    "altura": 405,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-22"
+  },
+  "pauta-39-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/pauta-39-foto-1.jpg",
+    "largura": 942,
+    "altura": 2048,
+    "credito": "Reprodução",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-23"
   },
   "pauta-8-foto-1": {
     "nome": "Foto enviada pela diretoria",
@@ -253,6 +418,17 @@
     "licencaUrl": "",
     "fonte": "",
     "baixadaEm": "2026-12-21"
+  },
+  "robert-horry": {
+    "nome": "Robert Horry",
+    "arquivo": "/fotos/robert-horry.jpg",
+    "largura": 1056,
+    "altura": 1501,
+    "credito": "thepanamerican / Wikimedia Commons",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Robert_Horry_2012.jpg",
+    "baixadaEm": "2026-12-23"
   },
   "spectrum-sportsnet-logo": {
     "nome": "Logo da Spectrum SportsNet",
