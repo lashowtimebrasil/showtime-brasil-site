@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-22T23:36:04.550Z",
+  "atualizado": "2026-12-23T00:58:25.057Z",
   "dia": "2026-12-22",
   "jogos": [
     {
       "id": "401910169",
       "data": "2026-12-23T00:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/22 - 7:00 PM EST",
+      "periodo": 2,
+      "relogio": "7:08",
+      "detalheEn": "7:08 - 2nd",
       "casa": {
         "id": "27",
         "sigla": "WSH",
@@ -18,32 +18,35 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 36,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          29,
+          7
+        ],
         "recorde": "10-19",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "24.7",
+            "categoria": "points",
+            "valor": "8",
             "jogador": "A. Davis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "11.1",
+            "categoria": "rebounds",
+            "valor": "7",
             "jogador": "A. Davis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "8.9",
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "24.7 PPG, 11.1 RPG, 2.6 APG, 1.2 SPG, 1.5 BPG",
+            "valor": "8 PTS, 7 REB",
             "jogador": "A. Davis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
           }
@@ -56,34 +59,37 @@
         "nomeCompleto": "Toronto Raptors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 32,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          21,
+          11
+        ],
         "recorde": "12-16",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "19.8",
-            "jogador": "R. Barrett",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+            "categoria": "points",
+            "valor": "11",
+            "jogador": "J. Battle",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "6.1",
-            "jogador": "R. Barrett",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+            "categoria": "rebounds",
+            "valor": "3",
+            "jogador": "N. Bittle",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432586.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.2",
+            "categoria": "assists",
+            "valor": "4",
             "jogador": "I. Quickley",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           },
           {
             "categoria": "rating",
-            "valor": "19.8 PPG, 6.1 RPG, 4.2 APG, 0.6 SPG, 0.4 BPG",
-            "jogador": "R. Barrett",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+            "valor": "11 PTS",
+            "jogador": "J. Battle",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png"
           }
         ]
       },
