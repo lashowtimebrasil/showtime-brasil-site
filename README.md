@@ -79,7 +79,6 @@ npm run dados
 2. Abra o arquivo criado em `src/content/noticias/` e preencha:
    - `legendaFoto`: quem está na foto e, se for foto de arquivo, diga isso (ex.: "LeBron James nos tempos de Lakers (foto de arquivo)").
    - `linhaFina`: o resumo que aparece embaixo do título e no Google.
-   - `postX`: o texto do post no X, até 230 caracteres (o link curto entra depois).
    - o texto da matéria, embaixo da segunda linha `---`. Use `##` para intertítulos e `**negrito**`.
 3. Confira em `npm run dev`. Quando estiver bom, troque `rascunho: true` para `rascunho: false`.
 4. Envie para o GitHub (veja "Enviar mudanças"). Em um ou dois minutos está no ar.
@@ -214,7 +213,7 @@ Não precisa contratar hospedagem na HostGator: o domínio só vai "apontar" par
 3. Com o domínio ativo: **Workers e Pages → showtime-brasil-site → Domínios → Adicionar domínio →** `www.showtimebrasil.com` e depois `showtimebrasil.com`. Se ele reclamar que já existe um registro, apague em **DNS → Registros** os registros `A`/`CNAME` de `www` e `showtimebrasil.com` que vieram da HostGator. O cadeado (HTTPS) vem de graça.
 4. Para quem digitar sem `www` ir para o endereço oficial: no Cloudflare, abra o domínio, **Rules → Redirect Rules → Create rule →** modelo **Redirect from root to WWW** e salve.
 
-**E-mail de contato grátis (`contato@showtimebrasil.com`):** com o domínio ativo no Cloudflare, abra **Email → Email Routing → Get started**, crie o endereço `contato` e aponte para o seu Gmail. O Cloudflare manda um e-mail de confirmação para o Gmail; clique no link. Pronto: o que chegar em `contato@showtimebrasil.com` cai no seu Gmail. Esse endereço já aparece na página de privacidade e no mídia kit, e o AdSense gosta de ver um contato.
+**E-mail de contato grátis (`contato@showtimebrasil.com`):** com o domínio ativo no Cloudflare, abra **Compute → Email Service → Email Routing**, cadastre o seu Gmail em **Destination Addresses** (clique no link de confirmação que chega nele), apague em **DNS → Registros** o MX antigo que veio da HostGator, ligue o Email Routing e crie a regra `contato` → seu Gmail. Só recebe; responder sai pelo Gmail normal. Pronto: o que chegar em `contato@showtimebrasil.com` cai no seu Gmail. Esse endereço já aparece na página de privacidade e no mídia kit, e o AdSense gosta de ver um contato.
 
 **Renovação:** a HostGator cobra uns R$ 95 por ano na renovação (preço público de dezembro de 2026). Para pagar menos, dá para transferir o domínio para o Cloudflare Registrar depois de 60 dias da compra: lá a renovação sai a preço de custo, cerca de US$ 10,50 por ano. É opcional; anote para olhar antes de dezembro de 2027.
 
@@ -272,6 +271,18 @@ Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a 
 - No Spotify for Creators (ou no app), abra o programa → **Compartilhar → Copiar link** (ou **Incorporar** e copie o código). Cole em `redes.spotify`.
 - A home passa a mostrar o player com os últimos episódios, e o rodapé e a página `/links` ganham o botão do Spotify.
 
+## Post automático nas redes
+
+Quando o Pedro toca em Publicar no Telegram e a matéria entra no ar, o robô (`worker/x.js`) cuida das redes. O texto é sempre o **título**: notícia sai só com o título; análise, "Análise: título"; artigo, "Coluna: título".
+
+| Rede | O que acontece | O que precisa |
+| --- | --- | --- |
+| X | Sai sozinho, com a foto e o link | X conectado no Buffer e `BUFFER_API_KEY` no Cloudflare |
+| Instagram | Sai sozinho no feed, com o card 1080×1350 (`/insta/<número>.jpg`) e a linha fina na legenda | Instagram **profissional** (criador ou empresa) conectado no mesmo Buffer. Sem conexão, o robô não faz nada |
+| Canal do WhatsApp | O robô manda o texto pronto no Telegram; é só copiar e colar | Não achamos API oficial para Canal. Robô não oficial pode derrubar o número: não usar |
+
+Quais matérias vão para o Instagram: `INSTAGRAM_POSTA`, em `worker/comum.js` (`destaques` = manchetes, análises e colunas; `todas`; `nada`). Se alguma rede falhar, o robô manda o post pronto para postar na mão.
+
 ## Caixa de pautas (link do celular vira matéria)
 
 Viu uma notícia de insider no celular? Mande o link para o robô **Pauta Showtime** no Telegram. O Claude escreve a matéria sozinho, ela chega no seu Telegram e você aprova com um toque. Funciona com o computador desligado e serve para a diretoria toda. Custo: zero (Telegram, Cloudflare e a sua assinatura do Claude).
@@ -326,9 +337,9 @@ Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pe
 - [x] Domínio: `showtimebrasil.com`, comprado na HostGator em 21/12/2026.
 - [x] Domínio apontado para o Cloudflare e site no ar em www.showtimebrasil.com (21/12/2026). Sem www leva para o www.
 - [x] Hospedagem: Cloudflare Workers (projeto `showtime-brasil-site`), cada push no main publica.
-- [ ] **Sempre usar HTTPS:** Cloudflare → domínio → SSL/TLS → Certificados de borda → ligar "Sempre usar HTTPS".
+- [x] **Sempre usar HTTPS** ligado no Cloudflare (23/12/2026).
 - [ ] Rodar o Action uma vez à mão (Actions → Dados e publicação → Run workflow) e conferir em Settings → Actions → General se está "Read and write permissions".
-- [ ] Google Search Console, verificação por DNS (passo 5).
+- [x] Google Search Console: propriedade de domínio verificada e os dois sitemaps enviados (23/12/2026).
 - [ ] Desligar as prévias de ramos no Cloudflare (Configurações → Build → controle de ramificação → desmarcar os builds de ramos que não são de produção). Elas falham desde que o robô ganhou memória própria e só deixam um X vermelho nos pedidos; a publicação de verdade não é afetada.
 - [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
 - [x] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit): ligado, conferido em 23/12.

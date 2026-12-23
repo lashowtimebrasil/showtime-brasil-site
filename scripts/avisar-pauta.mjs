@@ -173,7 +173,9 @@ for (const caminho of arquivos) {
   if (!titulo) {
     titulo = fm.titulo || '';
     linkCurto = fm.id ? String(fm.id) : '';
-    postX = fm.postX || '';
+    // O post do X é o título (worker/x.js): análise e coluna ganham o rótulo na frente; notícia sai só com o título.
+    const rotulo = { analises: 'Análise: ', artigos: 'Coluna: ' }[caminho.split('/')[2]] || '';
+    postX = titulo.toLowerCase().startsWith(rotulo.trim().toLowerCase()) ? titulo : rotulo + titulo;
   }
   const f = fotos[fm.foto];
   const foto = f?.arquivo ? `https://raw.githubusercontent.com/${REPO}/${encodeURIComponent(ramo)}/public${f.arquivo}` : '';

@@ -83,7 +83,6 @@ data: ...                # o script põe a hora de Brasília; não mude (nunca a
 foto: "chave-da-foto"
 legendaFoto: "..."       # até 160 caracteres, descreve a imagem
 tags: ["Lakers", "Nome do jogador"]
-postX: "..."             # até 230 caracteres: o post do X, sem o link (ele entra depois)
 fontes:
   - nome: "Veículo ou perfil: o que é"
     url: "https://..."
@@ -97,10 +96,10 @@ rascunho: false
   1. `Closes #<nº da pauta>`.
   2. Uma linha dizendo quem mandou a pauta e qual foi a fonte.
   3. **A matéria pronta para ler no celular:** a imagem (`![](https://raw.githubusercontent.com/<repositório>/pauta-<nº>/public/fotos/<arquivo>)`), o título em `#`, a linha fina em itálico e o texto completo.
-  4. **Post para o X, pronto para copiar:** o `postX` seguido de `https://www.showtimebrasil.com/n/<número>/`.
-  5. Um título `## O que conferir` e, abaixo, uma lista com os números ou afirmações em que você teve dúvida (e se a imagem é provisória), ou "Nada pendente".
+  4. Um título `## O que conferir` e, abaixo, uma lista com os números ou afirmações em que você teve dúvida (e se a imagem é provisória), ou "Nada pendente".
 - Nunca faça o merge. Quem publica é o Pedro.
-- O Pedro lê e aprova pelo Telegram: um passo automático manda para ele a foto, o título, a linha fina, o texto, o post para o X e a seção "O que conferir". Por isso o `postX`, a `linhaFina` e o "O que conferir" precisam estar sempre preenchidos.
+- O Pedro lê e aprova pelo Telegram: um passo automático manda para ele a foto, o título, a linha fina, o texto, o post para o X e a seção "O que conferir". Por isso a `linhaFina` e o "O que conferir" precisam estar sempre preenchidos.
+- **Redes:** ao publicar, o robô posta sozinho no X e no Instagram usando o **título** (análise sai "Análise: título"; artigo, "Coluna: título"; notícia, só o título) e a **linha fina** na legenda do Instagram. O título precisa funcionar sozinho. Não escreva "Análise:" nem "Coluna:" no título: o robô põe.
 
 ## Quando o Pedro pedir ajuste
 

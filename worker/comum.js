@@ -6,6 +6,8 @@ export const SITE = 'https://www.showtimebrasil.com';
 export const TIPOS = ['Notícia', 'Análise', 'Artigo', 'Notícia e análise'];
 export const AUTORES = autores;
 export const REMETENTES = autores.filter((a) => a !== 'Showtime Brasil');
+/** O que o robô posta sozinho no Instagram: 'destaques' (manchetes, análises e colunas), 'todas' ou 'nada'. */
+export const INSTAGRAM_POSTA = 'destaques';
 export const EDITOR = 'Pedro Xerebeu'; // quem aprova as matérias no Telegram
 
 export const json = (status, dados) =>

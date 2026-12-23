@@ -113,7 +113,6 @@ data: ${br}:00-03:00
 foto: ${aspas(chaveFoto)}
 legendaFoto: ""
 tags: ["Lakers"]
-postX: ""
 fontes: []
 rascunho: true
 ---

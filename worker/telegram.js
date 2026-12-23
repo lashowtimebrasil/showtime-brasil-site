@@ -10,7 +10,7 @@
 import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLink, corpoDaPauta, espera, json, marcaDocs, marcaFontes, sha256hex, tituloDaPauta } from './comum.js';
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
-import { textoDoPost } from './x.js';
+import { textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -506,9 +506,15 @@ async function botao(q, env, db) {
     );
     // Post do X sempre com a foto da manchete (pedido do Pedro, 21/12). Com a chave do Buffer, sai sozinho
     // quando a matéria estiver no ar (worker/x.js); sem ela, ou se falhar, vem pronto para postar na mão.
-    const textoX = textoDoPost(pedido.postX || pedido.titulo, link);
-    if (env.BUFFER_API_KEY && r.pagina && (pedido.postX || pedido.titulo)) {
-      await db.agendarX({ pr, pagina: r.pagina, link, texto: textoX, titulo: pedido.titulo || '', foto: pedido.foto || null, chat });
+    // O texto é o título (pedido do Pedro, 23/12): análise e coluna ganham o rótulo na frente; notícia, não.
+    const textoX = textoDoPost(tituloNasRedes(pedido.titulo, r.pagina) || pedido.postX, link);
+    if (env.BUFFER_API_KEY && r.pagina && pedido.titulo) {
+      const item = { pr, pagina: r.pagina, link, texto: textoX, titulo: pedido.titulo, foto: pedido.foto || null, chat };
+      await db.agendarX(item);
+      if (pedido.linkCurto) {
+        if (vaiProInstagram(r.pagina, comoManchete)) await db.agendarX({ ...item, rede: 'instagram' });
+        await db.agendarX({ ...item, rede: 'whatsapp' });
+      }
       await enviar(env, chat, '🐦 O post do X sai sozinho, com a foto, assim que a matéria estiver no ar. Eu aviso aqui.');
     } else {
       await postParaPostarNaMao(env, chat, textoX, pedido.foto);

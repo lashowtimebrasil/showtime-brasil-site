@@ -1,4 +1,5 @@
-// Post automático no X, com a foto da manchete, pelo Buffer (plano grátis, API oficial).
+// Post automático no X (com a foto da manchete) e no Instagram (com o card da matéria), pelo Buffer (plano grátis, API
+// oficial), e o texto pronto para o Canal do WhatsApp, que não tem postagem automática oficial.
 //
 // Por que o Buffer: a API do X passou a cobrar por post (US$ 0,20 por post com link, em 2026). O Buffer posta
 // pela API oficial do X e libera a própria API no plano grátis (1 chave, 3.000 chamadas por mês).
@@ -7,10 +8,28 @@
 // matéria já está no ar (o site leva 1 a 2 minutos para atualizar) → quando está, manda para o X pelo Buffer, com a
 // foto que aparece no link (og:image) → avisa o Pedro no Telegram. Se der errado, manda o post pronto para postar na mão.
 //
+// O texto é sempre o título (pedido do Pedro, 23/12): notícia sai só com o título; análise sai "Análise: título" e artigo
+// sai "Coluna: título". Cada rede é um item separado na fila: se uma falhar e tentar de novo, a outra não sai repetida.
+//
+// Instagram: basta conectar a conta (profissional) no Buffer. Enquanto não estiver conectada, o robô não faz nada.
+//
 // Segredo no Cloudflare: BUFFER_API_KEY (Buffer → Settings → API). Sem ele, o robô continua mandando o post para postar na mão.
 
-import { SITE } from './comum.js';
+import { INSTAGRAM_POSTA, SITE } from './comum.js';
 import { esc, postParaPostarNaMao, tg } from './telegram.js';
+
+const ROTULO = { analises: 'Análise', artigos: 'Coluna' };
+
+/** "Análise: título", "Coluna: título" ou só o título (notícia). pagina: /analises/nome/ */
+export function tituloNasRedes(titulo, pagina) {
+  const t = String(titulo || '').trim();
+  const rotulo = ROTULO[String(pagina || '').split('/')[1]];
+  return !rotulo || !t || t.toLowerCase().startsWith(`${rotulo.toLowerCase()}:`) ? t : `${rotulo}: ${t}`;
+}
+
+/** Quais matérias vão para o Instagram (INSTAGRAM_POSTA, em worker/comum.js). */
+export const vaiProInstagram = (pagina, manchete) =>
+  INSTAGRAM_POSTA === 'todas' || (INSTAGRAM_POSTA === 'destaques' && (Boolean(manchete) || !String(pagina).startsWith('/noticias/')));
 
 const API = (env) => env.BUFFER_API || 'https://api.buffer.com';
 const UPLOADS = (env) => env.BUFFER_UPLOADS || 'https://uploads.buffer.com';
@@ -27,7 +46,7 @@ function tamanhoNoX(texto) {
   return n;
 }
 
-/** Texto do post: o post do X que o redator escreveu (ou o título) + o link curto, cabendo nos 280 do X. */
+/** Texto do post do X: o título + o link curto, cabendo nos 280 do X. */
 export function textoDoPost(base, link) {
   let t = String(base || '').trim();
   while (t && tamanhoNoX(`${t} ${link}`) > 280) t = t.slice(0, -2).trimEnd() + '…';
@@ -49,22 +68,29 @@ async function buffer(env, query, variables = {}) {
   }
 }
 
-/** Acha o X conectado no Buffer (e guarda, para não gastar chamada toda vez). */
-async function canalDoX(env, memoria) {
-  const guardado = await memoria.get('buffer:canal');
+const NOME = { twitter: 'X', instagram: 'Instagram' };
+const chaveCanal = (servico) => (servico === 'twitter' ? 'buffer:canal' : `buffer:canal:${servico}`);
+
+/** Acha a rede conectada no Buffer (e guarda, para não gastar chamada toda vez). */
+async function canalDe(env, memoria, servico) {
+  const guardado = await memoria.get(chaveCanal(servico));
   if (guardado) return guardado;
   const orgs = await buffer(env, 'query { account { organizations { id } } }');
   if (!orgs.dados) return { erro: orgs.status === 401 ? 'a chave do Buffer não foi aceita' : orgs.erro };
+  let caiu = false;
   for (const { id: org } of orgs.dados.account?.organizations || []) {
     const c = await buffer(env, 'query($org: OrganizationId!) { channels(input: { organizationId: $org }) { id service name isDisconnected } }', { org });
-    const x = (c.dados?.channels || []).find((ch) => ch.service === 'twitter' && !ch.isDisconnected);
+    if (!c.dados) return { erro: c.erro };
+    const daRede = (c.dados.channels || []).filter((ch) => ch.service === servico);
+    const x = daRede.find((ch) => !ch.isDisconnected);
+    caiu ||= daRede.length > 0 && !x;
     if (x) {
       const canal = { org, id: x.id, nome: x.name };
-      await memoria.put('buffer:canal', canal);
+      await memoria.put(chaveCanal(servico), canal);
       return canal;
     }
   }
-  return { erro: 'não achei o X conectado no Buffer' };
+  return { erro: caiu ? `o ${NOME[servico]} está desconectado no Buffer; conecte de novo` : `não achei o ${NOME[servico]} conectado no Buffer`, ausente: !caiu };
 }
 
 const CRIAR = `mutation($input: CreatePostInput!) {
@@ -75,9 +101,9 @@ const CRIAR = `mutation($input: CreatePostInput!) {
   }
 }`;
 
-async function criarPost(env, canal, texto, imagem) {
+async function criarPost(env, canal, texto, imagem, metadata) {
   const r = await buffer(env, CRIAR, {
-    input: { channelId: canal.id, text: texto, schedulingType: 'automatic', mode: 'shareNow', assets: [{ image: imagem }] },
+    input: { channelId: canal.id, text: texto, schedulingType: 'automatic', mode: 'shareNow', assets: [{ image: imagem }], ...(metadata ? { metadata } : {}) },
   });
   const c = r.dados?.createPost;
   if (c?.__typename === 'PostActionSuccess') return { ok: true, id: c.post?.id };
@@ -109,29 +135,61 @@ async function materiaNoAr(env, pagina) {
   const html = await r.text();
   const meta = (prop) => html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`))?.[1];
   const imagem = meta('og:image');
-  return imagem ? { imagem: desfazHtml(imagem), alt: desfazHtml(meta('og:image:alt') || '') } : null;
+  return imagem ? { imagem: desfazHtml(imagem), alt: desfazHtml(meta('og:image:alt') || ''), linhaFina: desfazHtml(meta('og:description') || '') } : null;
 }
 
 async function postarUm(env, memoria, item) {
   const noAr = await materiaNoAr(env, item.pagina);
   if (!noAr) return item.tentativas + 1 >= TENTATIVAS ? { fim: true, ok: false, erro: 'o site não atualizou a tempo' } : { fim: false };
 
-  const canal = await canalDoX(env, memoria);
-  if (canal.erro) return { fim: true, ok: false, erro: canal.erro };
+  const nome = tituloNasRedes(item.titulo, item.pagina);
+  if (item.rede === 'whatsapp') return { fim: true, ok: true, texto: `*${nome}*\n\n${noAr.linhaFina}\n\n${item.link}` };
 
-  const alt = (noAr.alt || item.titulo || 'Showtime Brasil').slice(0, 1000);
-  let r = await criarPost(env, canal, item.texto, { url: noAr.imagem, metadata: { altText: alt } });
+  const insta = item.rede === 'instagram';
+  const servico = insta ? 'instagram' : 'twitter';
+  // No Instagram o link do texto não é clicável: a legenda aponta para o link da bio.
+  const texto = insta
+    ? `${nome}\n\n${noAr.linhaFina}\n\nLeia a matéria completa no nosso site: link na bio.\n\n#Lakers #LakersBrasil #NBA #NBABrasil #ShowtimeBrasil`
+    : item.texto;
+  const imagem = insta ? `${SITE}/insta/${item.link.split('/n/')[1]?.replace('/', '')}.jpg` : noAr.imagem;
+  const metadata = insta ? { instagram: { type: 'post', shouldShareToFeed: true } } : null;
+  const sobra = { texto, imagem };
+
+  const canal = await canalDe(env, memoria, servico);
+  if (insta && canal.ausente) return { fim: true, ok: false, calado: true };
+  if (canal.erro) return { fim: true, ok: false, erro: canal.erro, ...sobra };
+
+  const alt = (insta ? `Card da matéria: ${nome}` : noAr.alt || item.titulo || 'Showtime Brasil').slice(0, 1000);
+  let r = await criarPost(env, canal, texto, { url: imagem, metadata: { altText: alt } }, metadata);
   if (!r.ok && r.status !== 429 && r.status < 500) {
     // A foto por link não passou: tenta subir a foto para o Buffer e mandar pelo código dela.
-    const assetId = await subirFoto(env, canal, noAr.imagem);
-    if (assetId) r = await criarPost(env, canal, item.texto, { id: assetId, metadata: { altText: alt } });
+    const assetId = await subirFoto(env, canal, imagem);
+    if (assetId) r = await criarPost(env, canal, texto, { id: assetId, metadata: { altText: alt } }, metadata);
   }
   if (r.ok) return { fim: true, ok: true };
-  if (r.tipo === 'NotFoundError') await memoria.delete('buffer:canal'); // o X foi reconectado: procura de novo na próxima
+  if (r.tipo === 'NotFoundError') await memoria.delete(chaveCanal(servico)); // a rede foi reconectada: procura de novo na próxima
   // Buffer fora do ar ou no limite: tenta de novo na próxima volta, até acabar o prazo.
   if ((r.status === 0 || r.status === 429 || r.status >= 500) && item.tentativas + 1 < TENTATIVAS) return { fim: false };
-  return { fim: true, ok: false, erro: r.erro };
+  return { fim: true, ok: false, erro: r.erro, ...sobra };
 }
+
+/** Instagram falhou: manda o card e a legenda para postar na mão. */
+async function instagramNaMao(env, item, r, nome) {
+  const cabeca = `⚠️ Não consegui postar ${nome} sozinho no Instagram: ${esc(r.erro || 'sem detalhes')}.`;
+  const legenda = r.texto ? `${cabeca}\nPoste na mão: salve o card e toque na legenda para copiar.\n<code>${esc(r.texto)}</code>` : cabeca;
+  const f = r.imagem ? await tg(env, 'sendPhoto', { chat_id: item.chat, photo: r.imagem, caption: legenda, parse_mode: 'HTML' }) : { ok: false };
+  if (!f.ok) await tg(env, 'sendMessage', { chat_id: item.chat, text: legenda, parse_mode: 'HTML', disable_web_page_preview: true });
+}
+
+/** Sem API oficial para Canal: o Pedro copia com um toque (ou abre o WhatsApp com o texto pronto) e publica. */
+const textoDoCanal = (env, item, r) =>
+  tg(env, 'sendMessage', {
+    chat_id: item.chat,
+    text: `📲 <b>Canal do WhatsApp</b>\nToque no texto para copiar e cole no canal:\n<code>${esc(r.texto)}</code>`,
+    parse_mode: 'HTML',
+    disable_web_page_preview: true,
+    reply_markup: { inline_keyboard: [[{ text: '📲 Abrir no WhatsApp', url: `https://wa.me/?text=${encodeURIComponent(r.texto)}` }]] },
+  });
 
 /** Roda no alarme da memória do robô. Devolve quantos posts ainda esperam. */
 export async function rodarFilaDoX(env, memoria) {
@@ -150,8 +208,14 @@ export async function rodarFilaDoX(env, memoria) {
       continue;
     }
     await memoria.delete(chave);
+    if (r.calado) continue;
     const nome = item.titulo ? `«${esc(item.titulo)}»` : 'a matéria';
-    if (r.ok) {
+    if (item.rede === 'whatsapp') {
+      if (r.ok) await textoDoCanal(env, item, r);
+    } else if (item.rede === 'instagram') {
+      if (r.ok) await tg(env, 'sendMessage', { chat_id: item.chat, text: `📸 <b>Enviado para o Instagram</b>, com o card: ${nome}`, parse_mode: 'HTML' });
+      else await instagramNaMao(env, item, r, nome);
+    } else if (r.ok) {
       await tg(env, 'sendMessage', { chat_id: item.chat, text: `🐦 <b>Postado no X</b>, com a foto: ${nome}\n${item.link}`, parse_mode: 'HTML', disable_web_page_preview: true });
     } else {
       await postParaPostarNaMao(env, item.chat, item.texto, item.foto, `⚠️ Não consegui postar ${nome} sozinho no X: ${esc(r.erro || 'sem detalhes')}.\nPoste na mão:`);

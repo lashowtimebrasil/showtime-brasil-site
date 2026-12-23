@@ -17,9 +17,9 @@ export class Estado extends DurableObject {
   async listar(prefixo) {
     return Object.fromEntries(await this.ctx.storage.list({ prefix: prefixo }));
   }
-  /** Põe um post na fila do X e liga o alarme. */
+  /** Põe um post na fila (X, Instagram ou aviso do WhatsApp) e liga o alarme. */
   async agendarX(item) {
-    await this.ctx.storage.put(`x:${item.pr}`, { ...item, tentativas: 0 });
+    await this.ctx.storage.put(`x:${item.rede ? `${item.rede}:` : ''}${item.pr}`, { ...item, tentativas: 0 });
     const quando = Date.now() + esperaDoX(this.env);
     const atual = await this.ctx.storage.getAlarm();
     if (!atual || atual > quando) await this.ctx.storage.setAlarm(quando);
