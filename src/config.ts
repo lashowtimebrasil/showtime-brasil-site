@@ -52,6 +52,10 @@ export const SITE = {
     },
   },
 
+  // Google Analytics: cole entre as crases o código que começa com "G-" (ou o <script> inteiro que o Google mostrar).
+  // Vazio = sem Analytics e sem aviso de cookies. Com o código, o aviso aparece e o Analytics só liga para quem aceitar.
+  analytics: ``,
+
   // Google Search Console: cole entre as crases a meta tag (opção "Tag HTML") ou só o código.
   // Se verificar pelo DNS do Cloudflare (opção "Domínio"), deixe vazio.
   googleVerificacao: ``,
@@ -75,6 +79,8 @@ for (const k of Object.keys(SITE.adsense.slots) as (keyof typeof SITE.adsense.sl
 // Spotify: aceita o link do programa, o link de compartilhar ou o código "Incorporar" (iframe).
 const idSpotify = SITE.redes.spotify.match(/spotify\.com\/(?:intl-[a-z-]+\/)?(?:embed\/)?show\/([A-Za-z0-9]+)/)?.[1];
 if (idSpotify) SITE.redes.spotify = `https://open.spotify.com/show/${idSpotify}`;
+// Analytics: aceita só o código "G-..." ou o <script> inteiro.
+SITE.analytics = SITE.analytics.match(/\bG-[A-Z0-9]{6,}\b/)?.[0] || '';
 // Search Console: aceita só o código ou a meta tag inteira.
 SITE.googleVerificacao = SITE.googleVerificacao.match(/content="([^"]+)"/)?.[1] || SITE.googleVerificacao.trim();
 

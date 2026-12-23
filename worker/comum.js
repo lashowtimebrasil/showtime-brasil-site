@@ -36,11 +36,21 @@ export function tituloDaPauta(tipo, remetente, resumo) {
   return `[Pauta] ${tipo} (${remetente}): ${fonte.length > 60 ? fonte.slice(0, 59) + '…' : fonte}`;
 }
 
+/** Fonte da foto escrita por quem mandou: "fonte: ESPN", "crédito da foto: Getty / ESPN" ou "fonte: https://...". Devolve a fonte e o texto sem ela. */
+export function achaFonteDaFoto(texto) {
+  const m = (texto || '').match(/(?:^|[\s(])(?:fonte|cr[ée]ditos?)(?: d[ae] (?:foto|imagem))?\s*:\s*([^\n]+)/i);
+  if (!m) return { fonte: '', resto: texto || '' };
+  return { fonte: m[1].trim().replace(/[.;)]+$/, '').slice(0, 200), resto: texto.replace(m[0], '').trim() };
+}
+
+/** Fontes das fotos, na mesma ordem delas, num comentário HTML que a automação lê ("-" = não informada). */
+export const marcaFontes = (fontes) => `<!-- telegram-fontes: ${fontes.map((f) => (f ? encodeURIComponent(f) : '-')).join(',')} -->`;
+
 /** Documentos (Word, PDF...) enviados pelo Telegram, num comentário HTML que a automação lê. */
 export const marcaDocs = (docs) => `<!-- telegram-docs: ${docs.map((d) => `${d.id}|${encodeURIComponent(d.nome)}`).join(',')} -->`;
 
 /** Corpo da issue: o mesmo formato do formulário do GitHub, mais os anexos do Telegram em comentários HTML. */
-export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem, fotos = [], docs = [], chat }) {
+export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem, fotos = [], fontes = [], docs = [], chat }) {
   return [
     '### Link', '', link || '_Sem link: a pauta está na observação e nos documentos._', '',
     ...(docs.length ? ['### Documentos', '', ...docs.map((d) => `- ${d.nome}`), '', 'A automação baixa em anexos/ (Word vira também .txt).', ''] : []),
@@ -52,6 +62,7 @@ export function corpoDaPauta({ link, tipo, autor, observacao, remetente, origem,
     '',
     '### Enviado por', '', `${remetente} (${origem})`, '',
     fotos.length ? `<!-- telegram-fotos: ${fotos.join(',')} -->` : '',
+    fotos.length ? marcaFontes(fotos.map((_, i) => fontes[i] || '')) : '',
     docs.length ? marcaDocs(docs) : '',
     chat ? `<!-- telegram-chat: ${chat} -->` : '',
   ].join('\n');

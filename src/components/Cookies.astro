@@ -1,0 +1,149 @@
+---
+// Google Analytics com aviso de cookies (LGPD).
+// O Analytics só carrega DEPOIS que a pessoa aceita. Quem recusa ou ignora o aviso não recebe cookie nem manda nada ao Google
+// (é o "modo de consentimento básico" do Google). O contador da Cloudflare, sem cookies, continua contando todo mundo.
+// Sem SITE.analytics em src/config.ts, nada disto aparece no site.
+import { SITE } from '../config';
+
+const id = SITE.analytics;
+---
+
+{
+  id && (
+    <section class="aviso-cookies" id="aviso-cookies" aria-label="Aviso de cookies" hidden>
+      <p>
+        Podemos usar cookies do Google Analytics para saber quais matérias são mais lidas? O site funciona igual se você recusar.{' '}
+        <a href="/privacidade/">Saiba mais</a>
+      </p>
+      <div class="aviso-botoes">
+        <button type="button" data-cookies="nao">Recusar</button>
+        <button type="button" data-cookies="sim">Aceitar</button>
+      </div>
+    </section>
+  )
+}
+
+{
+  id && (
+    <script is:inline define:vars={{ id }}>
+      (function () {
+        var CHAVE = 'cookies-analytics';
+        var aviso = document.getElementById('aviso-cookies');
+        var ligado = false;
+
+        function ler() {
+          try { return localStorage.getItem(CHAVE); } catch (e) { return null; }
+        }
+        function guardar(v) {
+          try { localStorage.setItem(CHAVE, v); } catch (e) {}
+        }
+        function ligar() {
+          window['ga-disable-' + id] = false;
+          if (ligado) return;
+          ligado = true;
+          window.dataLayer = window.dataLayer || [];
+          window.gtag = function () { window.dataLayer.push(arguments); };
+          // Só estatística: nada de cookie de publicidade por aqui.
+          window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+          window.gtag('js', new Date());
+          window.gtag('config', id);
+          var s = document.createElement('script');
+          s.async = true;
+          s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+          document.head.appendChild(s);
+        }
+        function desligar() {
+          window['ga-disable-' + id] = true;
+          // Apaga os cookies do Analytics de quem tinha aceitado e mudou de ideia.
+          var dominio = location.hostname.replace(/^www\./, '');
+          document.cookie.split(';').forEach(function (c) {
+            var nome = c.split('=')[0].trim();
+            if (!/^_ga(_|$)/.test(nome)) return;
+            ['', '; domain=' + location.hostname, '; domain=.' + dominio].forEach(function (d) {
+              document.cookie = nome + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+            });
+          });
+        }
+
+        aviso.addEventListener('click', function (e) {
+          var b = e.target.closest('[data-cookies]');
+          if (!b) return;
+          guardar(b.dataset.cookies);
+          aviso.hidden = true;
+          if (b.dataset.cookies === 'sim') ligar();
+          else desligar();
+        });
+        // Link "Cookies" do rodapé: abre o aviso de novo para mudar a escolha.
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('[data-abrir-cookies]')) aviso.hidden = false;
+        });
+
+        var escolha = ler();
+        if (escolha === 'sim') ligar();
+        else if (escolha !== 'nao') aviso.hidden = false;
+      })();
+    </script>
+  )
+}
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    z-index: 50;
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 0.9rem 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem 1.2rem;
+    background: var(--fundo-2);
+    color: var(--texto);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  }
+  .aviso-cookies[hidden] {
+    display: none;
+  }
+  .aviso-cookies p {
+    margin: 0;
+    flex: 1;
+    font-size: 0.92rem;
+    line-height: 1.4;
+  }
+  .aviso-botoes {
+    display: flex;
+    gap: 0.6rem;
+  }
+  /* Os dois botões são iguais de propósito: recusar tem que ser tão fácil quanto aceitar. */
+  .aviso-botoes button {
+    font: inherit;
+    font-size: 0.9rem;
+    min-width: 6.2rem;
+    min-height: 44px;
+    padding: 0.4rem 0.9rem;
+    color: var(--texto);
+    background: transparent;
+    border: 1px solid var(--dourado);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .aviso-botoes button:hover {
+    background: var(--fundo-3);
+  }
+  @media (max-width: 560px) {
+    .aviso-cookies {
+      left: 0.6rem;
+      right: 0.6rem;
+      bottom: 0.6rem;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .aviso-botoes button {
+      flex: 1;
+    }
+  }
+</style>

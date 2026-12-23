@@ -126,6 +126,7 @@ Enquanto o canal não tiver vídeos e o Spotify não tiver link, o bloco mostra 
 - **Ginásio, torcida ou outro lugar do Wikimedia:** `npm run foto -- --chave ball-arena --nome "Ball Arena, em Denver" --arquivo "File:Nome do arquivo.jpg"`.
 - **Print de vídeo ou imagem de post:** `npm run foto -- --externa --chave reaves-entrevista --nome "Austin Reaves em entrevista" --url "link da imagem" --credito "Reprodução / quem publicou" --fonte "link do post"`. Com um arquivo do seu computador, troque `--url` por `--local "C:\caminho\imagem.jpg"`. A legenda mostra "Imagem: Reprodução / ...".
 - **Logo:** igual ao print, com `--logo` (monta um cartão branco com a logo no meio, inteira em qualquer recorte). Exemplo: a da Spectrum SportsNet.
+- **Foto de terceiro sempre com a fonte (decisão do Pedro, 23/12):** no Telegram, escreva `fonte: ESPN` (ou o link) na legenda da foto. O crédito sai "Reprodução / ESPN". Esqueceu? Mande `fonte: ESPN` logo depois da foto; se a matéria já estiver pronta para aprovar, toque em **Ajustar** e mande a mesma coisa.
 - **O jeito mais fácil:** me mande o link ou o print aqui na conversa, que eu baixo, recorto e coloco.
 - **Só fotos livres.** O `npm run foto -- "Nome do jogador"` busca no Wikimedia Commons uma foto com licença livre (Creative Commons ou domínio público), dando preferência às fotos com a camisa do Lakers. Ele baixa, deixa leve para o site e anota autor e licença em `src/data/fotos.json`. O crédito aparece embaixo da foto, como a licença exige.
 - **Outra foto do mesmo jogador:** o comando mostra as outras opções. Para trocar: `npm run foto -- "Luka Doncic" --arquivo "File:Nome do arquivo.jpg"`.
@@ -243,6 +244,13 @@ Todos ficam em `src/config.ts`, e o site aceita o código do jeito que o serviç
 
 Antes de mexer pelo GitHub Desktop, clique em **Fetch origin / Pull origin**: a Action grava dados novos toda hora, e a sua cópia precisa estar em dia.
 
+**Google Analytics**
+
+1. Em https://analytics.google.com, crie a propriedade do site (fuso de Brasília, moeda real) e um fluxo de dados **Web** com `https://www.showtimebrasil.com`.
+2. Copie o **ID da métrica**, que começa com `G-`, e cole em `analytics`, em `src/config.ts`. Esse código é público: pode mandar na conversa.
+3. O site passa a mostrar o aviso de cookies. O Analytics só liga para quem clica em **Aceitar**, então ele mostra menos visitas do que o Cloudflare Web Analytics, que não usa cookies e conta todo mundo.
+4. Quem quiser mudar de ideia usa o link **Cookies**, no rodapé.
+
 **AdSense**
 
 1. Em https://adsense.google.com, adicione o site `showtimebrasil.com`.
@@ -320,14 +328,15 @@ Se o código vazar, troque `CODIGO_PAUTA` no Cloudflare e mande o novo para o pe
 - [ ] Google Search Console, verificação por DNS (passo 5).
 - [ ] Desligar as prévias de ramos no Cloudflare (Configurações → Build → controle de ramificação → desmarcar os builds de ramos que não são de produção). Elas falham desde que o robô ganhou memória própria e só deixam um X vermelho nos pedidos; a publicação de verdade não é afetada.
 - [ ] Robô do Telegram: permissões da chave do GitHub, criar o robô no @BotFather, guardar a chave no Cloudflare e no GitHub, ligar e entrar (seção "Caixa de pautas", passos 4 a 9).
-- [ ] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit).
+- [x] Cloudflare Web Analytics (estatística sem cookie, para o mídia kit): ligado, conferido em 23/12.
+- [ ] Google Analytics: criar a propriedade e colar o código `G-` em `analytics` (passo 6).
 - [x] Links dos grupos do WhatsApp do Showtime e do LA Brazucas (21/12).
 - [x] Confirmar os @ depois da troca de nomes de 21/12: YouTube @Showtime_Brasil, X @showtime_brasil, Instagram e TikTok @showtimebrasil.ofc. O link do Spotify também já está no site.
 - [ ] Logo em alta resolução (hoje o site usa o `LOGO 2026.png`, de 640 px).
 - [ ] Ligar o e-mail `contato@showtimebrasil.com` no Cloudflare Email Routing (passo 3).
 - [ ] Números do mídia kit (depois de um mês de Web Analytics).
 - [x] Quatro notícias, uma análise e um artigo publicados (saíram do rascunho em 21/12/2026).
-- [ ] AdSense, YouTube e Spotify (passo 6).
+- [ ] AdSense (passo 6). Em 23/12 o Pedro decidiu manter as fotos de terceiros, com a fonte no crédito. Isso pesa contra na análise do AdSense e pode dar problema depois de aprovado: pedir ou não é decisão dele, sabendo disso.
 
 ## Para quem for mexer no código
 

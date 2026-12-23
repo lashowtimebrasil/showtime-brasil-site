@@ -5,6 +5,7 @@ import Ticker from '../components/Ticker.astro';
 import Logo from '../components/Logo.astro';
 import Rodape from '../components/Rodape.astro';
 import TemaSeletor from '../components/TemaSeletor.astro';
+import Cookies from '../components/Cookies.astro';
 import { temEpisodioPublicado } from '../lib/dados';
 
 interface Props {
@@ -167,6 +168,7 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
             <slot />
           </main>
           <Rodape />
+          <Cookies />
         </>
       )
     }

@@ -7,7 +7,7 @@
 // Segredos no Cloudflare: TELEGRAM_BOT_TOKEN (do @BotFather), CODIGO_PAUTA, GITHUB_TOKEN.
 // Áudio vira texto pelo Workers AI (Whisper), grátis até ~200 minutos por dia.
 
-import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaLink, corpoDaPauta, espera, json, marcaDocs, sha256hex, tituloDaPauta } from './comum.js';
+import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLink, corpoDaPauta, espera, json, marcaDocs, marcaFontes, sha256hex, tituloDaPauta } from './comum.js';
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 import { textoDoPost } from './x.js';
@@ -41,6 +41,7 @@ export async function postParaPostarNaMao(env, chat, textoX, foto, cabeca = '') 
   const fotoX = foto ? await tg(env, 'sendPhoto', { chat_id: chat, photo: foto, caption: legendaX, parse_mode: 'HTML' }) : { ok: false };
   if (!fotoX.ok) await enviar(env, chat, legendaX.replace('Compartilhe esta foto no X (ou salve e anexe)', 'Abra o X'));
 }
+const PEDE_FONTE = 'De onde é a foto? Mande, por exemplo: <code>fonte: ESPN</code> (ou o link). O crédito sai "Reprodução / ESPN".';
 const segredoWebhook = async (env) => (await sha256hex(`webhook:${env.TELEGRAM_BOT_TOKEN}`)).slice(0, 64);
 
 const AJUDA = [
@@ -49,7 +50,7 @@ const AJUDA = [
   '   🔗 link da notícia (no app do X: Compartilhar → Telegram → este robô)',
   '   🎙️ áudio ou ✍️ texto explicando a pauta (não precisa de link)',
   '   📄 documento Word ou PDF com um texto pronto',
-  '   📸 foto para a manchete',
+  '   📸 foto para a manchete, com a fonte na legenda (ex.: <code>fonte: ESPN</code>)',
   '2. Toque no tipo (Notícia, Análise, Artigo) e em quem assina.',
   '',
   'Sem foto? A gente escolhe uma. Toda matéria sai com imagem.',
@@ -237,10 +238,23 @@ async function tratar(update, env) {
 
   const avisos = [];
   let resto = texto;
-  const link = achaLink(texto);
+  // Fonte da foto: na legenda da própria foto, ou numa mensagem "fonte: ..." logo depois (vale para as fotos ainda sem fonte).
+  r.fontes ||= r.fotos.map(() => '');
+  const semFonte = r.fotos.some((_, i) => !r.fontes[i]);
+  let fonteFoto = '';
+  if (fotoId || (semFonte && /^(fonte|cr[ée]dito)/i.test(texto))) {
+    const a = achaFonteDaFoto(texto);
+    fonteFoto = a.fonte;
+    resto = a.resto;
+  }
+  if (fonteFoto && !fotoId) {
+    r.fontes = r.fotos.map((_, i) => r.fontes[i] || fonteFoto);
+    avisos.push(`📸 Crédito da foto: ${esc(fonteFoto)}`);
+  }
+  const link = achaLink(resto);
   if (link && !r.link) {
     r.link = link;
-    resto = texto.replace(link, '').replace(/\s+([.,;:!?]+)(\s|$)/g, '$2').trim();
+    resto = resto.replace(link, '').replace(/\s+([.,;:!?]+)(\s|$)/g, '$2').trim();
     avisos.push('🔗 Link anotado.');
   }
   if (resto) {
@@ -253,7 +267,8 @@ async function tratar(update, env) {
   }
   if (fotoId) {
     r.fotos.push(fotoId);
-    avisos.push('📸 Foto da manchete guardada.' + avisoFotoPequena);
+    r.fontes.push(fonteFoto);
+    avisos.push('📸 Foto da manchete guardada.' + (fonteFoto ? ` Crédito: ${esc(fonteFoto)}.` : ` ${PEDE_FONTE}`) + avisoFotoPequena);
   }
   if (doc) {
     r.docs.push(doc);
@@ -262,7 +277,7 @@ async function tratar(update, env) {
   if (!avisos.length) return enviar(env, chat, 'Não entendi esse tipo de mensagem. /ajuda mostra o que dá para mandar.');
 
   await db.gravar(`rascunho:${uid}`, r);
-  if (nova) return enviar(env, chat, `${transcricao ? avisos.find((a) => a.startsWith('🎙️')) + '\n\n' : ''}${painel(r)}`, { reply_markup: botoes() });
+  if (nova) return enviar(env, chat, `${transcricao ? avisos.find((a) => a.startsWith('🎙️')) + '\n\n' : ''}${painel(r)}${fotoId && !fonteFoto ? `\n\n📸 ${PEDE_FONTE}` : ''}`, { reply_markup: botoes() });
   return enviar(env, chat, `${avisos.join('\n')}\n\n${continuar()}`, { reply_markup: botoes() });
 }
 
@@ -290,19 +305,21 @@ async function enviarAjuste(env, db, uid, chat, ajuste, { texto, audio, fotoId, 
     if (!t) return enviar(env, chat, 'Não consegui entender o áudio. Pode mandar de novo ou escrever?');
     instrucao = `(áudio) ${t}`;
   }
+  let fonteFoto = '';
+  if (fotoId) ({ fonte: fonteFoto, resto: instrucao } = achaFonteDaFoto(instrucao));
   if (!instrucao && !fotoId && !doc) return enviar(env, chat, 'Me diga o que mudar: escreva, mande um áudio, uma foto nova ou um documento.');
   const corpo = [
     instrucao || (fotoId ? 'Troque a imagem da manchete pela foto enviada.' : 'Use o documento enviado.'),
     fotoId ? '\n(Foto nova enviada pelo Telegram: use como imagem da manchete. A automação baixa em anexos/.)' : '',
     doc ? `\n(Documento enviado pelo Telegram: ${doc.nome}. A automação baixa em anexos/.)` : '',
-    fotoId ? `<!-- telegram-fotos: ${fotoId} -->` : '',
+    fotoId ? `<!-- telegram-fotos: ${fotoId} -->\n${marcaFontes([fonteFoto])}` : '',
     doc ? marcaDocs([doc]) : '',
     '\n_Pedido de ajuste enviado pelo Telegram._',
   ].join('\n');
   const c = await gh(env, `/repos/${REPO}/issues/${ajuste.pr}/comments`, { method: 'POST', body: { body: corpo } });
   if (!c.ok) return enviar(env, chat, '⚠️ O GitHub não aceitou o pedido de ajuste agora. Tente de novo em um minuto.');
   await db.apagar(`ajuste:${uid}`);
-  return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.${aviso}`);
+  return enviar(env, chat, `✏️ Mandei para o redator${audio ? `:\n<i>${esc(instrucao.replace(/^\(áudio\) /, ''))}</i>\n\n` : '. '}Em uns 5 minutos chega a versão nova aqui.${fotoId && !fonteFoto ? '\n📸 A foto foi sem fonte: o crédito sai só "Reprodução". Para completar, quando a versão nova chegar, toque em Ajustar e mande <code>fonte: ESPN</code>.' : ''}${aviso}`);
 }
 
 // ---------- Manchetes ----------
@@ -421,7 +438,7 @@ async function botao(q, env, db) {
     const numero = await criarIssue(
       env,
       tituloDaPauta(r.tipo, usuario.nome, resumo),
-      corpoDaPauta({ link: r.link, tipo: r.tipo, autor, observacao: r.obs.join('\n\n'), remetente: usuario.nome, origem: 'pelo robô do Telegram', fotos: r.fotos, docs: r.docs, chat }),
+      corpoDaPauta({ link: r.link, tipo: r.tipo, autor, observacao: r.obs.join('\n\n'), remetente: usuario.nome, origem: 'pelo robô do Telegram', fotos: r.fotos, fontes: r.fontes, docs: r.docs, chat }),
     );
     if (!numero) return enviar(env, chat, '⚠️ O GitHub não aceitou a pauta agora. Tente tocar no nome de novo em um minuto.');
     await db.apagar(`rascunho:${uid}`);

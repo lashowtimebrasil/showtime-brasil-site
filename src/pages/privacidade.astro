@@ -1,14 +1,14 @@
 ---
-// Política de privacidade. O AdSense exige uma, com menção a cookies do Google e de parceiros.
+// Política de privacidade. As partes do Analytics e do AdSense só aparecem quando cada um estiver ligado em src/config.ts.
 // Revisar (o Pedro é advogado) antes de pedir a aprovação.
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config';
 ---
 
-<Base titulo="Política de privacidade" descricao="Como o Showtime Brasil trata dados de quem visita o site, cookies e anúncios do Google AdSense.">
+<Base titulo="Política de privacidade" descricao="Como o Showtime Brasil trata dados de quem visita o site, estatísticas de visita e cookies.">
   <div class="container secao prosa">
     <h1>Política de privacidade</h1>
-    <p class="suave pequeno">Última atualização: 21 de dezembro de 2026.</p>
+    <p class="suave pequeno">Última atualização: 23 de dezembro de 2026.</p>
     <p>
       Esta página explica quais dados são tratados quando você visita o site do {SITE.nome} ({SITE.url.replace('https://', '')}), em linha com a Lei Geral de Proteção de Dados
       (Lei 13.709/2018, a LGPD).
@@ -20,33 +20,67 @@ import { SITE } from '../config';
     </p>
 
     <h2>O que coletamos</h2>
-    <p>O site não tem cadastro, login nem formulário. Não pedimos nome, e-mail ou qualquer outro dado pessoal seu.</p>
+    <p>O site não tem cadastro nem login para visitantes. Não pedimos nome, e-mail ou qualquer outro dado pessoal para você ler o que publicamos.</p>
     <p>
       O site é hospedado na Cloudflare. Como em qualquer site, o provedor registra dados técnicos de acesso (endereço IP, navegador, página visitada e horário) para
-      segurança e funcionamento. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies e não identifica quem visita: vemos só números gerais,
-      como páginas mais lidas e visitas por dia.
+      segurança e funcionamento. Para contar visitas usamos o Cloudflare Web Analytics, que não usa cookies: vemos só números gerais, como páginas mais lidas e visitas
+      por dia.
     </p>
+    {
+      SITE.analytics && (
+        <>
+          <h2>Google Analytics</h2>
+          <p>
+            Se você aceitar no aviso de cookies, usamos também o Google Analytics para entender como as pessoas chegam ao site e o que leem. Ele grava cookies no seu
+            navegador (com nomes que começam com <code>_ga</code>) e envia ao Google dados como páginas visitadas, tipo de aparelho, navegador e localização aproximada.
+            Esses dados podem ser tratados fora do Brasil.
+          </p>
+          <p>
+            Sem o seu aceite, o Google Analytics não é carregado. Você pode mudar de ideia quando quiser:{' '}
+            <button type="button" class="botao contorno" data-abrir-cookies>Rever minha escolha</button>
+          </p>
+          <p>
+            Saiba mais em <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa os dados de sites parceiros</a>.
+          </p>
+        </>
+      )
+    }
 
-    <h2>Anúncios e cookies</h2>
+    {
+      SITE.adsense.cliente && (
+        <>
+          <h2>Anúncios</h2>
+          <p>
+            O site usa o Google AdSense. Fornecedores terceiros, inclusive o Google, usam cookies para veicular anúncios com base em visitas anteriores a este e a outros
+            sites. Com os cookies de publicidade, o Google e os parceiros dele podem mostrar anúncios com base nessas visitas.
+          </p>
+          <p>
+            Você pode desativar a publicidade personalizada nas{' '}
+            <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>. Para desativar cookies de outros fornecedores de
+            publicidade personalizada, acesse <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Saiba mais em{' '}
+            <a href="https://policies.google.com/technologies/ads?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa cookies em publicidade</a>.
+          </p>
+        </>
+      )
+    }
+
+    <h2>No seu navegador</h2>
     <p>
-      O site exibe anúncios do Google AdSense. Fornecedores terceiros, inclusive o Google, usam cookies para veicular anúncios com base em visitas anteriores a este e a
-      outros sites. Com os cookies de publicidade, o Google e os parceiros dele podem mostrar anúncios com base nessas visitas.
+      O site guarda no seu próprio navegador a sua escolha de tema (Dia, Noite ou Automático){SITE.analytics && ' e a sua resposta ao aviso de cookies'}. Você pode apagar ou
+      bloquear cookies e esses dados nas configurações do navegador.
     </p>
-    <p>
-      Você pode desativar a publicidade personalizada nas
-      <a href="https://adssettings.google.com" target="_blank" rel="noopener">Configurações de anúncios do Google</a>. Para desativar cookies de outros fornecedores de
-      publicidade personalizada, acesse <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info</a>. Saiba mais em
-      <a href="https://policies.google.com/technologies/ads?hl=pt-BR" target="_blank" rel="noopener">Como o Google usa cookies em publicidade</a>.
-    </p>
-    <p>Você também pode apagar ou bloquear cookies nas configurações do seu navegador.</p>
 
     <h2>Conteúdo de outros sites</h2>
     <p>
       Algumas páginas carregam conteúdo de terceiros: placares e escudos da ESPN, vídeos do YouTube (no modo de privacidade reforçada, que só carrega o vídeo quando você
       clica nele) e o player do Spotify. Esses serviços têm as suas próprias políticas de privacidade.
     </p>
-    <p>As fotos de jogadores têm licença livre e o crédito do autor aparece embaixo de cada uma.</p>
 
+    <h2>Fotos</h2>
+    <p>
+      Parte das fotos tem licença livre, com o autor e a licença indicados. Outras são reproduções de publicações de terceiros, com a indicação de origem quando
+      conhecida. Se você é autor de uma imagem e quer corrigir o crédito ou pedir a retirada, fale com a gente pelo contato abaixo.
+    </p>
     <h2>Seus direitos</h2>
     <p>
       Pela LGPD, você pode pedir informações sobre o tratamento de dados, a correção ou a exclusão de dados seus.

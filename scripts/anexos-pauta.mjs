@@ -30,6 +30,19 @@ const dadosDoComentario = r.ok ? await r.json() : null;
 const corpo = dadosDoComentario?.body || '';
 const lista = (marca) => (corpo.match(new RegExp(`<!-- telegram-${marca}: ([^>]+?) -->`))?.[1] || '').split(',').map((s) => s.trim()).filter(Boolean);
 const fotos = lista('fotos');
+// Fonte de cada foto, escrita por quem mandou ("fonte: ESPN"). Vira o crédito "Reprodução / ESPN".
+const fontes = lista('fontes').map((f) => (f === '-' ? '' : decodeURIComponent(f)));
+function creditoDaFonte(texto = '') {
+  const fonte = texto.match(/https?:\/\/[^\s<>"]+/)?.[0] || '';
+  let nome = texto.replace(fonte, '').replace(/^\s*reprodu[çc][ãa]o\s*[/:-]?\s*/i, '').replace(/[\s,;(/-]+$/, '').trim();
+  if (!nome && fonte) {
+    const u = new URL(fonte);
+    const site = u.hostname.replace(/^(www|m|mobile)\./, '');
+    const perfil = u.pathname.split('/')[1];
+    nome = /^(x|twitter)\.com$/.test(site) && perfil && perfil !== 'i' ? `@${perfil} (X)` : site;
+  }
+  return { credito: nome ? `Reprodução / ${nome}` : 'Reprodução', fonte };
+}
 const docs = lista('docs').map((s) => {
   const [id, nome = 'documento'] = s.split('|');
   return { id, nome: decodeURIComponent(nome) };
@@ -73,8 +86,9 @@ for (const id of fotos) {
   // Já registra no banco de fotos do site, para ninguém precisar rodar comando nenhum.
   const chave = `${modo === 'comentario' ? 'ajuste' : 'pauta'}-${numero}-foto-${n}`;
   try {
-    await fotoExterna({ chave, nome: 'Foto enviada pela diretoria', local: `anexos/foto-${n}.jpg`, credito: 'Reprodução', fonte: '' });
-    leia.push(`anexos/foto-${n}.jpg já está registrada no site com a chave "${chave}" (src/data/fotos.json, crédito "Reprodução").`);
+    const { credito, fonte } = creditoDaFonte(fontes[fotos.indexOf(id)]);
+    await fotoExterna({ chave, nome: 'Foto enviada pela diretoria', local: `anexos/foto-${n}.jpg`, credito, fonte });
+    leia.push(`anexos/foto-${n}.jpg já está registrada no site com a chave "${chave}" (src/data/fotos.json, crédito "${credito}").${credito === 'Reprodução' ? ' Quem mandou não disse a fonte: só complete o crédito se tiver certeza de onde a foto saiu.' : ' O crédito foi informado por quem mandou: não mude.'}`);
     console.log(`Registrada como "${chave}"`);
   } catch (e) {
     console.log(`Não consegui registrar a foto ${n}: ${e.message}`);

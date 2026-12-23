@@ -182,7 +182,7 @@ for (const caminho of arquivos) {
     '',
     `<b>${esc(fm.titulo)}</b>`,
     `<i>${esc(fm.linhaFina)}</i>`,
-    f ? `\n📷 ${esc(f.credito || '')}` : '',
+    f ? `\n📷 ${esc(f.credito || '')}${/^reprodução$/i.test(f.credito || '') ? ' (sem fonte: toque em Ajustar e mande "fonte: ESPN")' : ''}` : '',
   ].join('\n').slice(0, 1000);
   const partes = fatiar(paraTelegram(m[2]));
   materias.push({ foto, legenda, partes });
