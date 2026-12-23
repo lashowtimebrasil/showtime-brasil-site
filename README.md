@@ -20,6 +20,8 @@ A casa da Lakernation no Brasil, agora com endereço próprio. Este guia é para
 | Jogos | `/jogos/` | Agenda da temporada em horário de Brasília, onde assistir, resultados e classificação dos dois lados |
 | Onde assistir | `/onde-assistir/` | Horário e canal dos próximos jogos. Página fixa para quem procura isso no Google; atualiza sozinha |
 | Classificação | `/classificacao/` | Tabela completa do Oeste e do Leste, atualizada sozinha |
+| Dia de jogo | `/jogos/<id>/` | Horário, TV, campanhas, confrontos e a arte dos próximos 8 jogos. Depois da partida, o mesmo endereço vira o pós-jogo |
+| Artes dos jogos | `/arte/pre-<id>.jpg` e `/arte/pos-<id>.jpg` | JPG 1080×1350, com botão de baixar na página do jogo. É o que o robô posta |
 | Pós-jogo em números | `/jogos/<id>/` | Página automática de cada jogo encerrado |
 | Card do pós-jogo | `/card/<id>/` | Arte 1080×1350 do pós-jogo, pronta para print e Instagram |
 | Notícias | `/noticias/` | Matérias completas, com botão de postar no X |
@@ -282,6 +284,14 @@ Quando o Pedro toca em Publicar no Telegram e a matéria entra no ar, o robô (`
 | Canal do WhatsApp | O robô manda o texto pronto no Telegram; é só copiar e colar | Não achamos API oficial para Canal. Robô não oficial pode derrubar o número: não usar |
 
 Quais matérias vão para o Instagram: `INSTAGRAM_POSTA`, em `worker/comum.js` (`destaques` = manchetes, análises e colunas; `todas`; `nada`). Se alguma rede falhar, o robô manda o post pronto para postar na mão.
+
+**Dia de jogo e pós-jogo (sem aprovação):**
+
+1. Às 8h do dia de jogo (jogo à 0h de quinta conta como quarta), `scripts/dia-de-jogo.mjs` publica a notícia "Onde assistir", com horário, TV, desfalques, campanhas, líderes e retrospecto, tudo da ESPN. Até o jogo começar, ela se atualiza se os desfalques ou a TV mudarem. Se alguém da equipe já publicou um "Onde assistir" daquele jogo, vale o da equipe. Para editar a automática na mão, apague a linha `automatica: true` do arquivo.
+2. Quando a notícia entra no ar, o robô posta o card de dia de jogo no X e no Instagram e manda no Telegram o texto do canal do WhatsApp.
+3. Quando a partida acaba, o robô percebe em até 5 minutos, chama a automação, e o card de pós-jogo sai assim que os números entram no site.
+
+Quem faz: `src/lib/jogos.ts` (textos), `src/lib/card-jogo.ts` (artes; o tema de Natal está em `temaDoJogo`) e `worker/jogos.js` (relógio de 5 em 5 minutos). No Telegram, `/jogos` mostra o que vem aí e `/jogos desligar` para os posts (a notícia continua saindo no site). Nenhuma fonte grátis informa a TV do Brasil: sem anotação em `src/data/tv-brasil.json`, a notícia diz que o canal não está confirmado e indica o NBA League Pass.
 
 Para mandar ao Instagram uma matéria que já está no ar, o Pedro escreve no Telegram `/instagram https://www.showtimebrasil.com/n/1022/` (vale para as 30 mais novas). O comando manda na hora: repetir o comando repete o post.
 

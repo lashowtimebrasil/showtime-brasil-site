@@ -20,5 +20,7 @@
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Estado"] }],
   // Áudio vira texto (Whisper), grátis até ~200 minutos por dia.
   "ai": { "binding": "AI" },
+  // De 5 em 5 minutos o robô confere o dia de jogo e o fim da partida (worker/jogos.js). Grátis.
+  "triggers": { "crons": ["*/5 * * * *"] },
   "observability": { "enabled": true }
 }

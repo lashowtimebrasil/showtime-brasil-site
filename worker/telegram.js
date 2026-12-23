@@ -11,6 +11,7 @@ import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLi
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 import { materiaNoAr, textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
+import { lerRedes } from './jogos.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -162,6 +163,7 @@ export async function ligar(request, env) {
       { command: 'cancelar', description: 'Desistir da pauta em montagem' },
       { command: 'manchete', description: 'Pedro: pôr ou tirar matéria das Manchetes' },
       { command: 'instagram', description: 'Pedro: mandar uma matéria do site para o Instagram' },
+      { command: 'jogos', description: 'Pedro: ligar ou desligar os cards dos jogos nas redes' },
       { command: 'entrar', description: 'Entrar com o código da diretoria' },
     ],
   });
@@ -192,6 +194,7 @@ async function tratar(update, env) {
   if (!usuario) return enviar(env, chat, 'Para usar o robô, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
   if (/^\/ajuda\b/.test(texto)) return enviar(env, chat, AJUDA);
   if (/^\/manchete\b/.test(texto)) return comandoManchete(env, db, uid, chat, texto);
+  if (/^\/jogos\b/.test(texto)) return comandoJogos(env, db, uid, chat, texto);
   if (/^\/instagram\b/.test(texto)) return comandoInstagram(env, db, uid, chat, texto);
   if (/^\/cancelar\b/.test(texto)) {
     await db.apagar(`rascunho:${uid}`);
@@ -375,6 +378,32 @@ async function comandoManchete(env, db, uid, chat, texto) {
     tirar
       ? `✅ ${nome} saiu das Manchetes. Em uns 2 minutos a home atualiza.`
       : `⭐ ${nome} entrou nas <b>Manchetes</b> da home por 48 horas. Em uns 2 minutos está no ar.`,
+  );
+}
+
+// ---------- Cards de dia de jogo e de pós-jogo ----------
+
+/** /jogos mostra se está ligado e o que vem aí; /jogos ligar e /jogos desligar mudam. */
+async function comandoJogos(env, db, uid, chat, texto) {
+  const editor = await db.ler('editor');
+  if (!editor || editor.uid !== uid) return enviar(env, chat, 'Só o Pedro mexe nos posts dos jogos.');
+  if (/\b(desligar|parar)\b/i.test(texto)) await db.gravar('jogos:desligado', true);
+  else if (/\bligar\b/i.test(texto)) await db.apagar('jogos:desligado');
+  const desligado = await db.ler('jogos:desligado');
+  const hora = (iso) => new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).format(new Date(iso));
+  const agora = Date.now();
+  const { agenda } = await lerRedes(env);
+  return enviar(
+    env,
+    chat,
+    [
+      desligado ? '⏸️ <b>Posts dos jogos: desligados</b>' : '🏀 <b>Posts dos jogos: ligados</b>',
+      'O card de dia de jogo sai de manhã, junto com a notícia de onde assistir. O de pós-jogo sai minutos depois do fim da partida.',
+      '',
+      ...agenda.map((j) => `• Jogo de ${hora(j.inicio)}: card a partir de ${hora(j.dia)}${j.noticia ? ' (notícia no ar)' : ''}`),
+      '',
+      desligado ? 'Para voltar: <code>/jogos ligar</code>' : 'Para parar: <code>/jogos desligar</code>',
+    ].join('\n'),
   );
 }
 

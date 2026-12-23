@@ -12,6 +12,7 @@
 
 import { REMETENTES, AUTORES, TIPOS, corpoDaPauta, espera, json, tituloDaPauta } from './comum.js';
 import { criarIssue } from './github.js';
+import { estado } from './estado.js';
 import { anexo, avisar, avisarPautaDoSite, ligar, webhook } from './telegram.js';
 
 export { Estado } from './estado.js';
@@ -64,6 +65,10 @@ async function receberPauta(request, env, ctx) {
 }
 
 export default {
+  /** Relógio do Cloudflare (triggers.crons no wrangler.jsonc): dia de jogo e pós-jogo nas redes. */
+  async scheduled(evento, env, ctx) {
+    ctx.waitUntil(estado(env).conferirJogos());
+  },
   async fetch(request, env, ctx) {
     const caminho = new URL(request.url).pathname.replace(/\/$/, '');
     if (caminho === '/api/pauta') return receberPauta(request, env, ctx);

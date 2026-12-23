@@ -3,6 +3,7 @@
 // e a fila de posts que vão sair sozinhos no X (worker/x.js), com um alarme que confere a fila.
 import { DurableObject } from 'cloudflare:workers';
 import { esperaDoX, rodarFilaDoX } from './x.js';
+import { conferirJogos } from './jogos.js';
 
 export class Estado extends DurableObject {
   async ler(chave) {
@@ -23,6 +24,10 @@ export class Estado extends DurableObject {
     const quando = Date.now() + esperaDoX(this.env);
     const atual = await this.ctx.storage.getAlarm();
     if (!atual || atual > quando) await this.ctx.storage.setAlarm(quando);
+  }
+  /** Chamado de 5 em 5 minutos: acorda a automação e põe na fila o card do jogo que já pode sair. */
+  async conferirJogos() {
+    return conferirJogos(this.env, this.ctx.storage, (item) => this.agendarX(item));
   }
   async alarm() {
     const restam = await rodarFilaDoX(this.env, this.ctx.storage);

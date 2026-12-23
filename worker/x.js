@@ -145,20 +145,27 @@ export async function materiaNoAr(env, pagina) {
   };
 }
 
+/** Arte de dia de jogo ou de pós-jogo: já está no site? */
+async function arteNoAr(env, item) {
+  const r = env.ASSETS ? await env.ASSETS.fetch(new Request(item.imagem)) : await fetch(item.imagem);
+  return r.status === 200 ? { imagem: item.imagem, alt: item.titulo, linhaFina: '' } : null;
+}
+
 async function postarUm(env, memoria, item) {
-  const noAr = await materiaNoAr(env, item.pagina);
+  // item.pronto: dia de jogo ou pós-jogo (worker/jogos.js), que já vem com texto e imagem. Sem isso, é matéria.
+  const noAr = item.pronto ? await arteNoAr(env, item) : await materiaNoAr(env, item.pagina);
   if (!noAr) return item.tentativas + 1 >= TENTATIVAS ? { fim: true, ok: false, erro: 'o site não atualizou a tempo' } : { fim: false };
 
   const nome = tituloNasRedes(item.titulo, item.pagina);
-  if (item.rede === 'whatsapp') return { fim: true, ok: true, texto: `*${nome}*\n\n${noAr.linhaFina}\n\n${item.link}` };
+  if (item.rede === 'whatsapp') return { fim: true, ok: true, texto: item.pronto ? item.texto : `*${nome}*\n\n${noAr.linhaFina}\n\n${item.link}` };
 
   const insta = item.rede === 'instagram';
   const servico = insta ? 'instagram' : 'twitter';
   // No Instagram o link do texto não é clicável: a legenda aponta para o link da bio.
-  const texto = insta
+  const texto = insta && !item.pronto
     ? `${nome}\n\n${noAr.linhaFina}\n\nLeia a matéria completa no nosso site: link na bio.\n\n#Lakers #LakersBrasil #NBA #NBABrasil #ShowtimeBrasil`
-    : item.texto;
-  const imagem = insta ? `${SITE}/insta/${item.link.split('/n/')[1]?.replace('/', '')}.jpg` : noAr.imagem;
+    : insta ? item.texto : textoDoPost(item.pronto ? `${item.texto}` : item.texto, item.pronto ? item.link : '');
+  const imagem = item.pronto ? item.imagem : insta ? `${SITE}/insta/${item.link.split('/n/')[1]?.replace('/', '')}.jpg` : noAr.imagem;
   const metadata = insta ? { instagram: { type: 'post', shouldShareToFeed: true } } : null;
   const sobra = { texto, imagem };
 
@@ -166,7 +173,7 @@ async function postarUm(env, memoria, item) {
   if (insta && canal.ausente && !item.pedido) return { fim: true, ok: false, calado: true };
   if (canal.erro) return { fim: true, ok: false, erro: canal.erro, ...sobra };
 
-  const alt = (insta ? `Card da matéria: ${nome}` : noAr.alt || item.titulo || 'Showtime Brasil').slice(0, 1000);
+  const alt = (insta && !item.pronto ? `Card da matéria: ${nome}` : noAr.alt || item.titulo || 'Showtime Brasil').slice(0, 1000);
   let r = await criarPost(env, canal, texto, { url: imagem, metadata: { altText: alt } }, metadata);
   if (!r.ok && r.status !== 429 && r.status < 500) {
     // A foto por link não passou: tenta subir a foto para o Buffer e mandar pelo código dela.
@@ -225,7 +232,7 @@ export async function rodarFilaDoX(env, memoria) {
     } else if (r.ok) {
       await tg(env, 'sendMessage', { chat_id: item.chat, text: `🐦 <b>Postado no X</b>, com a foto: ${nome}\n${item.link}`, parse_mode: 'HTML', disable_web_page_preview: true });
     } else {
-      await postParaPostarNaMao(env, item.chat, item.texto, item.foto, `⚠️ Não consegui postar ${nome} sozinho no X: ${esc(r.erro || 'sem detalhes')}.\nPoste na mão:`);
+      await postParaPostarNaMao(env, item.chat, r.texto || item.texto, item.foto, `⚠️ Não consegui postar ${nome} sozinho no X: ${esc(r.erro || 'sem detalhes')}.\nPoste na mão:`);
     }
   }
   return restam;

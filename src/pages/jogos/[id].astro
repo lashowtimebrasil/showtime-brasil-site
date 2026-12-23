@@ -1,15 +1,29 @@
 ---
-// Pós-jogo em números: gerado sozinho para cada jogo encerrado (dados das Actions).
+// Antes da partida: dia de jogo (src/components/PreJogo.astro). Depois: pós-jogo em números.
+// Tudo gerado sozinho com os dados das Actions; o endereço é o mesmo.
 import Base from '../../layouts/Base.astro';
 import Anuncio from '../../components/Anuncio.astro';
+import PreJogo from '../../components/PreJogo.astro';
+import ArteJogo from '../../components/ArteJogo.astro';
 import { posJogos } from '../../lib/dados';
 import { ROTULOS_ESTATISTICA, LAKERS_ID, diaBR, horaBR, fmtBR } from '../../lib/espn.js';
+import { artePos, jogosPre, posComArte } from '../../lib/jogos';
 import { SITE } from '../../config';
 
 export function getStaticPaths() {
-  return posJogos.filter((p) => p.concluido).map((p) => ({ params: { id: p.id }, props: { p } }));
+  return [
+    ...posJogos.filter((p) => p.concluido).map((p) => ({ params: { id: p.id }, props: { p, j: null } })),
+    ...jogosPre().map((j) => ({ params: { id: j.id }, props: { p: null, j } })),
+  ];
 }
-const { p } = Astro.props;
+const { j: jogoPre } = Astro.props;
+// No dia de jogo as contas abaixo não são usadas: um jogo vazio evita repetir "se" em cada linha.
+const vazio = { id: '', data: new Date().toISOString(), local: '', publico: null, estatisticas: {}, jogadores: {}, times: [
+  { id: LAKERS_ID, sigla: 'LAL', nome: 'Lakers', nomeCompleto: '', lado: 'home', placar: 0, parciais: [] },
+  { id: '0', sigla: 'ADV', nome: '', nomeCompleto: '', lado: 'away', placar: 0, parciais: [] },
+] };
+const p: any = Astro.props.p ?? vazio;
+const temArte = posComArte().some((x) => x.id === p.id);
 const lal = p.times.find((t: any) => t.id === LAKERS_ID);
 const adv = p.times.find((t: any) => t.id !== LAKERS_ID);
 const fora = p.times.find((t: any) => t.lado === 'away');
@@ -35,7 +49,16 @@ const ld = {
 };
 ---
 
-<Base titulo={titulo} descricao={descricao} jsonLd={ld}>
+{jogoPre && <PreJogo j={jogoPre} />}
+{!jogoPre && <Base
+  titulo={titulo}
+  descricao={descricao}
+  jsonLd={ld}
+  imagem={temArte ? artePos(p.id) : undefined}
+  imagemLargura={temArte ? 1080 : undefined}
+  imagemAltura={temArte ? 1350 : undefined}
+  imagemAlt={temArte ? `Arte de pós-jogo: Lakers ${lal.placar} x ${adv.placar} ${adv.nome}` : undefined}
+>
   <div class="container secao">
     <span class="chapeu">Pós-jogo em números · {diaBR(p.data)} · {horaBR(p.data)}</span>
     <h1>
@@ -102,9 +125,18 @@ const ld = {
         <p class="pequeno suave">T = titular. Arr. = arremessos certos-tentados.</p>
       </section>
     </div>
-    <p class="pequeno"><a href={`/card/${p.id}/`}>Card do pós-jogo (1080×1350) para as redes</a> · <a href="/jogos/">Todos os jogos</a></p>
+    {temArte && (
+      <ArteJogo
+        src={artePos(p.id)}
+        alt={`Arte de pós-jogo: Lakers ${lal.placar} x ${adv.placar} ${adv.nome}`}
+        arquivo={`showtime-brasil-pos-lakers-${adv.sigla.toLowerCase()}.jpg`}
+        texto={`Lakers ${lal.placar} x ${adv.placar} ${adv.nome}: o jogo em números`}
+        url={`${SITE.url}/jogos/${p.id}/`}
+      />
+    )}
+    <p class="pequeno"><a href="/jogos/">Todos os jogos</a></p>
   </div>
-</Base>
+</Base>}
 
 <style>
   .parciais td,

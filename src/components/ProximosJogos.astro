@@ -1,6 +1,7 @@
 ---
 import { proximosJogos, tvBrasil } from '../lib/dados';
 import { ladoLakers, diaBR, horaBR } from '../lib/espn.js';
+import { jogosPre } from '../lib/jogos';
 
 interface Props {
   quantos?: number;
@@ -8,6 +9,7 @@ interface Props {
 }
 const { quantos = 5, titulo = 'Próximos jogos' } = Astro.props;
 const jogos = proximosJogos(quantos);
+const comPagina = new Set(jogosPre().map((j) => j.id)); // página do jogo, com a arte
 ---
 
 <section class="cartao proximos" aria-labelledby="titulo-proximos">
@@ -27,7 +29,7 @@ const jogos = proximosJogos(quantos);
               <span class="adv">
                 <img class="escudo" src={adversario.logo} alt="" width="28" height="28" loading="lazy" />
                 <span>
-                  {emCasa ? 'x' : '@'} {adversario.nome}
+                  {emCasa ? 'x' : '@'} {comPagina.has(j.id) ? <a href={`/jogos/${j.id}/`}>{adversario.nome}</a> : adversario.nome}
                   <small>{tvBrasil(j)}</small>
                 </span>
               </span>

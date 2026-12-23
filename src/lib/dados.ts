@@ -119,6 +119,13 @@ export type Foto = {
 
 /** Foto do banco (src/data/fotos.json). A chave é validada no content.config.ts. */
 export function fotoDe(chave: string): Foto {
+  // Capa das notícias automáticas de dia de jogo: arte feita pelo site (src/pages/arte). Fora da agenda, usa a arena.
+  const idJogo = chave.match(/^jogo-(\d+)$/)?.[1];
+  if (idJogo) {
+    const j = lakers.jogos.find((x) => x.id === idJogo);
+    if (!j) return fotoDe('crypto-com-arena-quadra');
+    return { nome: `Arte: Lakers x ${ladoLakers(j).adversario.nome}`, arquivo: `/arte/capa-${idJogo}.jpg`, largura: 1200, altura: 675, credito: SITE.nome, licenca: '', foco: '50% 50%' };
+  }
   const f = (bancoFotos as Record<string, Foto>)[chave];
   if (!f) throw new Error(`Foto "${chave}" não está em src/data/fotos.json`);
   return { foco: '50% 20%', ...f };

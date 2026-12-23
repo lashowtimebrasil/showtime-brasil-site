@@ -12,6 +12,9 @@ import { SITE } from '../config';
 import { destacarCitacoes } from '../lib/citacoes';
 import Avatar from './Avatar.astro';
 import PodcastLateral from './PodcastLateral.astro';
+import ArteJogo from './ArteJogo.astro';
+import { artePre, jogosPre } from '../lib/jogos';
+import { posJogoDe } from '../lib/dados';
 import { pessoaDe, urlAutor, primeiroNome, BIO_PADRAO } from '../lib/equipe';
 
 interface Props {
@@ -36,7 +39,10 @@ const repetidaEm = import.meta.env.DEV
 // Pedido do Pedro (21/12): matéria assinada por alguém da equipe leva a foto redonda no topo e a mini bio no fim.
 // Assinada por "Showtime Brasil", nada disso aparece.
 const autor = pessoaDe(d.autor);
-const rotuloFoto =/^logo/i.test(foto.nome) || /^reprodu/i.test(foto.credito) ? 'Imagem' : 'Foto';
+// "Onde assistir": a arte do dia de jogo aparece até a partida acabar; depois, o link para os números.
+const jogoDaMateria = d.jogo ? jogosPre().find((j) => j.id === d.jogo) : undefined;
+const posDaMateria = d.jogo ? posJogoDe(d.jogo) : undefined;
+const rotuloFoto =/^(logo|arte)/i.test(foto.nome) || /^reprodu/i.test(foto.credito) ? 'Imagem' : 'Foto';
 
 const ld = [
   {
@@ -118,6 +124,7 @@ const ld = [
           )
         }
       </figure>
+      {posDaMateria?.concluido && <p><a class="botao" href={`/jogos/${d.jogo}/`}>O jogo já acabou: veja os números</a></p>}
       <Compartilhar texto={d.titulo} url={curta} postX={d.postX} />
       {
         htmlMateria ? (
@@ -126,6 +133,11 @@ const ld = [
           <div class="prosa">
             <Content />
           </div>
+        )
+      }
+      {
+        jogoDaMateria && (
+          <ArteJogo src={artePre(jogoDaMateria.id)} alt={`Arte de dia de jogo. ${d.legendaFoto ?? ''}`} arquivo={`showtime-brasil-dia-de-jogo-${jogoDaMateria.id}.jpg`} texto={d.titulo} url={curta} />
         )
       }
       {

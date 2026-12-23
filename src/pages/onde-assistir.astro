@@ -4,19 +4,14 @@
 import Base from '../layouts/Base.astro';
 import Classificacao from '../components/Classificacao.astro';
 import { proximosJogos, tvBrasil, tvConfirmada } from '../lib/dados';
-import { ladoLakers, quandoBR, horaBR, fmtBR } from '../lib/espn.js';
+import { ladoLakers, quandoBR } from '../lib/espn.js';
+import { jogosPre, quandoExtenso } from '../lib/jogos';
 import { SITE } from '../config';
 
 const jogos = proximosJogos(8);
 const proximo = jogos[0];
 
-const horaNum = (iso: string) => Number(horaBR(iso).split('h')[0]);
-const as = (iso: string) => (horaNum(iso) <= 1 ? 'à' : 'às');
-const diaDaSemana = (iso: string) => fmtBR(iso, { weekday: 'long' });
-/** Jogo de madrugada confunde: "na virada de quarta-feira para quinta-feira". */
-const virada = (iso: string) =>
-  horaNum(iso) < 5 ? `, na virada de ${diaDaSemana(new Date(new Date(iso).getTime() - 864e5).toISOString())} para ${diaDaSemana(iso)}` : '';
-const frase = (iso: string) => `${diaDaSemana(iso)}, ${fmtBR(iso, { day: 'numeric', month: 'long' })}, ${as(iso)} ${horaBR(iso)}${virada(iso)}`;
+const comPagina = new Set(jogosPre().map((j) => j.id));
 
 const ld = {
   '@context': 'https://schema.org',
@@ -38,7 +33,7 @@ const ld = {
     {
       proximo && (
         <p class="resumo" data-jogo={proximo.data}>
-          O próximo jogo do Lakers é contra o <strong>{ladoLakers(proximo).adversario.nomeCompleto}</strong>: {frase(proximo.data)}, no horário de Brasília.{' '}
+          O próximo jogo do Lakers é contra o <strong>{ladoLakers(proximo).adversario.nomeCompleto}</strong>: {quandoExtenso(proximo.data)}, no horário de Brasília.{' '}
           {tvConfirmada(proximo) ? (
             <>
               No Brasil, passa em <strong>{tvBrasil(proximo)}</strong>.
@@ -65,7 +60,7 @@ const ld = {
                     <img class="escudo" src={adversario.logo} alt="" width="44" height="44" loading="lazy" />
                     <div>
                       <time datetime={j.data} data-quando>{quandoBR(j.data)}</time>
-                      <strong>Lakers x {adversario.nomeCompleto}</strong>
+                      <strong>{comPagina.has(j.id) ? <a href={`/jogos/${j.id}/`}>Lakers x {adversario.nomeCompleto}</a> : <>Lakers x {adversario.nomeCompleto}</>}</strong>
                       <small>{emCasa ? 'Em casa' : 'Fora de casa'} · {j.local}</small>
                     </div>
                     <span class="canal">

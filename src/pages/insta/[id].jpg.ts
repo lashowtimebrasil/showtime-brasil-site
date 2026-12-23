@@ -5,7 +5,8 @@ import { materiasPublicadas, type Materia } from '../../lib/dados';
 import { cardInstagram } from '../../lib/card-instagram';
 
 export async function getStaticPaths() {
-  return (await materiasPublicadas()).slice(0, 30).map((m) => ({ params: { id: String(m.data.id) }, props: { m } }));
+  // As de dia de jogo têm arte própria (/arte/pre-<jogo>.jpg).
+  return (await materiasPublicadas()).filter((m) => !m.data.foto.startsWith('jogo-')).slice(0, 30).map((m) => ({ params: { id: String(m.data.id) }, props: { m } }));
 }
 
 export async function GET({ props }: APIContext) {

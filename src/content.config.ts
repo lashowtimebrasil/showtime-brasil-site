@@ -15,7 +15,7 @@ const autorDaLista = z
 // com autor e licença. Para incluir: npm run foto -- "Nome do jogador".
 const fotoDoBanco = z
   .string()
-  .refine((k) => k in fotos, (k) => ({
+  .refine((k) => k in fotos || /^jogo-\d+$/.test(k), (k) => ({ // "jogo-<id>": capa com a arte do jogo, feita pelo site
     message: `A foto "${k}" não está em src/data/fotos.json. Rode: npm run foto -- "Nome do jogador"`,
   }));
 
@@ -43,6 +43,9 @@ const materia = z.object({
     // Quando o Pedro marcou como manchete (botão "⭐ Publicar como manchete" ou /manchete no Telegram).
     // Fica no bloco de Manchetes da home por 48 horas.
     manchete: z.coerce.date().optional(),
+    // "Onde assistir" de um jogo: o id dele na ESPN. Com "automatica: true", quem escreve e atualiza é scripts/dia-de-jogo.mjs.
+    jogo: z.string().optional(),
+    automatica: z.boolean().default(false),
 });
 
 const noticias = defineCollection({

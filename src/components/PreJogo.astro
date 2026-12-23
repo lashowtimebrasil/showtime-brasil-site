@@ -1,0 +1,150 @@
+---
+// Página de dia de jogo (/jogos/<id>/ antes da partida): horário, TV, campanha dos times, confrontos e a arte.
+// Quando o jogo termina, o mesmo endereço vira o pós-jogo em números.
+import Base from '../layouts/Base.astro';
+import ArteJogo from './ArteJogo.astro';
+import ProximosJogos from './ProximosJogos.astro';
+import { tvBrasil, tvConfirmada, resultadoLakers, posJogoDe, noticiasPublicadas, urlNoticia, type Jogo } from '../lib/dados';
+import { ladoLakers, horaBR, diaBR, fmtBR } from '../lib/espn.js';
+import { artePre, as, confrontos, noticiaDoJogo, quandoExtenso, situacao } from '../lib/jogos';
+import { SITE } from '../config';
+
+const { j } = Astro.props as { j: Jogo };
+const { lakers, adversario, emCasa } = ladoLakers(j);
+const sL = situacao(lakers.id);
+const sA = situacao(adversario.id);
+const anteriores = confrontos(j);
+const confirmada = tvConfirmada(j);
+const noticia = noticiaDoJogo(await noticiasPublicadas(), j); // "Onde assistir", com desfalques e retrospecto
+const dia = fmtBR(j.data, { day: '2-digit', month: '2-digit' });
+const url = `${SITE.url}/jogos/${j.id}/`;
+
+const ld = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SportsEvent',
+    name: `${j.fora.nomeCompleto} x ${j.casa.nomeCompleto}`,
+    startDate: j.data,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    sport: 'Basketball',
+    image: SITE.url + artePre(j.id),
+    location: { '@type': 'Place', name: j.local || 'A definir', address: j.cidade || undefined },
+    homeTeam: { '@type': 'SportsTeam', name: j.casa.nomeCompleto },
+    awayTeam: { '@type': 'SportsTeam', name: j.fora.nomeCompleto },
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Jogos', item: `${SITE.url}/jogos/` },
+      { '@type': 'ListItem', position: 3, name: `Lakers x ${adversario.nome}`, item: url },
+    ],
+  },
+];
+---
+
+<Base
+  titulo={`Lakers x ${adversario.nome} (${dia}): dia, horário e local do jogo`}
+  descricao={`Que horas é Lakers x ${adversario.nome}: ${fmtBR(j.data, { day: 'numeric', month: 'long' })}, ${as(j.data)} ${horaBR(j.data)} de Brasília. Onde assistir no Brasil, campanha dos times e confrontos da temporada.`}
+  imagem={artePre(j.id)}
+  imagemLargura={1080}
+  imagemAltura={1350}
+  imagemAlt={`Arte de dia de jogo: Lakers x ${adversario.nome}`}
+  jsonLd={ld}
+>
+  <div class="container secao grade com-lateral">
+    <div>
+      <nav class="trilha pequeno suave" aria-label="Você está em"><a href="/">Início</a> / <a href="/jogos/">Jogos</a></nav>
+      <span class="chapeu">Dia de jogo · {diaBR(j.data)} · {horaBR(j.data)}</span>
+      <h1>Lakers x {adversario.nome}: dia, horário e local</h1>
+      <p class="resumo">
+        O Lakers enfrenta o {adversario.nomeCompleto} {emCasa ? 'em casa' : 'fora de casa'}: {quandoExtenso(j.data)}, no horário de Brasília.{' '}
+        {confirmada ? (
+          <>
+            No Brasil, passa em <strong>{tvBrasil(j)}</strong>.
+          </>
+        ) : (
+          <>
+            Ainda não confirmamos a TV no Brasil para este jogo; a opção é o <strong>{SITE.tvPadrao}</strong>.
+          </>
+        )}
+      </p>
+
+      {noticia && <p><a class="botao" href={urlNoticia(noticia)}>Onde assistir, desfalques e retrospecto</a></p>}
+
+      <table class="tabela ficha">
+        <tbody>
+          <tr><th scope="row">Quando</th><td>{diaBR(j.data)}, {as(j.data)} {horaBR(j.data)} (Brasília)</td></tr>
+          <tr><th scope="row">Onde assistir</th><td>{tvBrasil(j)}{!confirmada && ' (TV a confirmar)'}</td></tr>
+          <tr><th scope="row">Local</th><td>{[j.local, j.cidade].filter(Boolean).join(', ') || 'A definir'}</td></tr>
+          {sL && <tr><th scope="row">Lakers</th><td>{sL.campanha}, {sL.lugar}</td></tr>}
+          {sA && <tr><th scope="row">{adversario.nome}</th><td>{sA.campanha}, {sA.lugar}</td></tr>}
+        </tbody>
+      </table>
+
+      {
+        anteriores.length > 0 && (
+          <>
+            <h2>Lakers x {adversario.nome} nesta temporada</h2>
+            <ul>
+              {anteriores.map((x) => {
+                const r = resultadoLakers(x);
+                return (
+                  <li>
+                    {diaBR(x.data)}: {r.venceu ? 'vitória' : 'derrota'} do Lakers por {r.placar} {r.emCasa ? 'em casa' : 'fora'}
+                    {posJogoDe(x.id) && <> · <a href={`/jogos/${x.id}/`}>o jogo em números</a></>}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )
+      }
+
+      <ArteJogo
+        src={artePre(j.id)}
+        alt={`Arte de dia de jogo: Lakers x ${adversario.nome}, ${diaBR(j.data)}, ${horaBR(j.data)}`}
+        arquivo={`showtime-brasil-dia-de-jogo-lakers-${adversario.sigla.toLowerCase()}.jpg`}
+        texto={`Lakers x ${adversario.nome}: ${diaBR(j.data)}, ${as(j.data)} ${horaBR(j.data)}`}
+        url={url}
+      />
+
+      <p>
+        <a href="/ao-vivo/">Placar ao vivo do Lakers</a> · <a href="/onde-assistir/">Onde assistir aos próximos jogos</a> · <a href="/classificacao/">Classificação da NBA</a>
+      </p>
+    </div>
+    <aside><ProximosJogos /></aside>
+  </div>
+</Base>
+
+<style>
+  .trilha a {
+    color: var(--texto-suave);
+    text-decoration: none;
+  }
+  .resumo {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .resumo strong {
+    color: var(--dourado);
+  }
+  .ficha {
+    margin: 1.5rem 0;
+    max-width: 640px;
+  }
+  .ficha :is(th, td) {
+    text-align: left;
+    white-space: normal;
+    padding-block: 0.6rem;
+  }
+  .ficha th {
+    width: 9rem;
+    color: var(--texto-suave);
+    font-weight: 400;
+  }
+</style>

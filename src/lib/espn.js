@@ -136,6 +136,19 @@ export function quandoBR(iso, agora = new Date()) {
   return `${dia} · ${horaBR(iso)}`;
 }
 
+/** Quando começa o "dia de jogo": 8h de Brasília do dia em que o torcedor vai ver. Jogo à 0h de quinta é da quarta. */
+export function diaDeJogo(iso) {
+  return new Date(`${chaveDiaBR(new Date(new Date(iso).getTime() - 6 * 3600e3).toISOString())}T08:00:00-03:00`).toISOString();
+}
+
+/** Esta notícia é o "Onde assistir" deste jogo? Pelo campo "jogo" ou, nas escritas à mão, pelo nome do arquivo e a data. */
+export function ehOndeAssistir({ arquivo, jogo, data }, idJogo, nomeAdversario, inicio) {
+  if (jogo) return String(jogo) === idJogo;
+  const adv = String(nomeAdversario).toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  const antes = new Date(inicio).getTime() - new Date(data).getTime();
+  return arquivo.startsWith('onde-assistir') && arquivo.includes(adv) && antes > 0 && antes < 4 * 864e5;
+}
+
 /** Lakers e adversário de um jogo, do ponto de vista do Lakers. */
 export function ladoLakers(j) {
   const lakersEmCasa = j.casa?.id === LAKERS_ID;

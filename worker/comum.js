@@ -8,6 +8,11 @@ export const AUTORES = autores;
 export const REMETENTES = autores.filter((a) => a !== 'Showtime Brasil');
 /** O que o robô posta sozinho no Instagram: 'destaques' (manchetes, análises e colunas), 'todas' ou 'nada'. */
 export const INSTAGRAM_POSTA = 'destaques';
+/** Dia de jogo (pre) e pós-jogo (pos) automáticos (worker/jogos.js): em quais redes sai cada um. Tire uma rede da lista para parar nela. */
+export const JOGOS_NAS_REDES = {
+  pre: ['x', 'instagram', 'whatsapp'],
+  pos: ['x', 'instagram', 'whatsapp'],
+};
 export const EDITOR = 'Pedro Xerebeu'; // quem aprova as matérias no Telegram
 
 export const json = (status, dados) =>

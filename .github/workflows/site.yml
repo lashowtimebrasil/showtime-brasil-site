@@ -11,6 +11,8 @@ on:
     branches: [main]
   schedule:
     - cron: '7 * * * *' # toda hora, no minuto 7
+  repository_dispatch: # o robô (worker/jogos.js) chama às 8h do dia de jogo e assim que a partida acaba
+    types: [dia-de-jogo, fim-de-jogo]
   workflow_dispatch: # botão "Run workflow" na aba Actions
 
 permissions:
@@ -35,13 +37,16 @@ jobs:
           node-version: 24
       - name: Baixar dados da NBA
         run: node scripts/atualizar-dados.mjs
+      - name: Notícia de onde assistir, em dia de jogo
+        run: node scripts/dia-de-jogo.mjs
+        continue-on-error: true
       - name: Commit se mudou algo importante
         id: commit
         run: |
           # placares.json muda a cada minuto de jogo; sozinho não vale um commit
           # (o ticker já se atualiza no navegador). Entra junto quando outra coisa mudou.
           # youtube.json (vídeo novo no canal) e spotify.json (episódio novo do podcast) também valem publicar.
-          if git diff --quiet -- src/data/lakers.json src/data/classificacao.json && [ -z "$(git status --porcelain -- src/data/jogos src/data/youtube.json src/data/spotify.json)" ]; then
+          if git diff --quiet -- src/data/lakers.json src/data/classificacao.json && [ -z "$(git status --porcelain -- src/data/jogos src/data/youtube.json src/data/spotify.json src/content/noticias)" ]; then
             git checkout -- src/data/placares.json || true
             echo "mudou=nao" >> "$GITHUB_OUTPUT"
             echo "Nada importante mudou."
@@ -49,8 +54,9 @@ jobs:
           fi
           git config user.name "showtime-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/data
+          git add src/data src/content/noticias
           git commit -m "dados: atualização automática"
+          git pull --rebase origin main # se uma matéria entrou no meio do caminho
           git push
           echo "mudou=sim" >> "$GITHUB_OUTPUT"
 

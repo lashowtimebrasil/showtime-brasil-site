@@ -4,9 +4,11 @@ import Classificacao from '../../components/Classificacao.astro';
 import Anuncio from '../../components/Anuncio.astro';
 import { lakers, proximosJogos, tvBrasil, resultadoLakers, posJogoDe, carimbo } from '../../lib/dados';
 import { ladoLakers, diaBR, horaBR, fmtBR } from '../../lib/espn.js';
+import { jogosPre } from '../../lib/jogos';
 import { SITE } from '../../config';
 
 const proximos = proximosJogos(100);
+const comPagina = new Set(jogosPre().map((j) => j.id)); // página do jogo, com a arte
 const concluidos = lakers.jogos.filter((j) => j.concluido).reverse();
 
 // Mês a mês (em Brasília)
@@ -33,7 +35,7 @@ const ld = proximos.slice(0, 10).map((j) => ({
     { '@type': 'SportsTeam', name: j.casa.nomeCompleto },
     { '@type': 'SportsTeam', name: j.fora.nomeCompleto },
   ],
-  url: `${SITE.url}/jogos/`,
+  url: comPagina.has(j.id) ? `${SITE.url}/jogos/${j.id}/` : `${SITE.url}/jogos/`,
 }));
 ---
 
@@ -73,7 +75,10 @@ const ld = proximos.slice(0, 10).map((j) => ({
                           <small>{emCasa ? 'em casa' : 'fora'} · {j.local}</small>
                         </span>
                       </span>
-                      <span class="tv">{tvBrasil(j)}</span>
+                      <span class="tv">
+                        {tvBrasil(j)}
+                        {comPagina.has(j.id) && <> · <a href={`/jogos/${j.id}/`}>dia de jogo</a></>}
+                      </span>
                     </li>
                   );
                 })}

@@ -17,10 +17,10 @@ const glifo = (fonte: Fonte, c: string): [number, string] => {
   const g = letras[fonte].letras as unknown as Record<string, [number, string]>;
   return g[c] ?? g[c.normalize('NFD')[0]] ?? g[' '];
 };
-const medir = (fonte: Fonte, texto: string, tam: number, esp = 0) =>
+export const medir = (fonte: Fonte, texto: string, tam: number, esp = 0) =>
   [...texto].reduce((s, c) => s + (glifo(fonte, c)[0] * tam) / letras[fonte].em + esp, 0);
 
-function escrever(fonte: Fonte, texto: string, x: number, y: number, tam: number, cor: string, esp = 0) {
+export function escrever(fonte: Fonte, texto: string, x: number, y: number, tam: number, cor: string, esp = 0) {
   const e = tam / letras[fonte].em;
   let svg = '';
   for (const c of texto) {

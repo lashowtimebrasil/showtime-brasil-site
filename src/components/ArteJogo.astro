@@ -1,0 +1,47 @@
+---
+// Arte do jogo (pré ou pós) com botão de baixar e de compartilhar.
+import Compartilhar from './Compartilhar.astro';
+
+interface Props {
+  src: string;
+  alt: string;
+  arquivo: string; // nome do arquivo ao baixar
+  texto: string;
+  url: string;
+}
+const { src, alt, arquivo, texto, url } = Astro.props;
+---
+
+<section class="arte" aria-label="Arte do jogo">
+  <img src={src} alt={alt} width="1080" height="1350" loading="lazy" />
+  <div>
+    <h2>Arte para compartilhar</h2>
+    <p class="suave">Baixe e poste no seu Instagram, no status ou no grupo da galera.</p>
+    <a class="botao" href={src} download={arquivo}>Baixar a arte</a>
+    <Compartilhar texto={texto} url={url} />
+  </div>
+</section>
+
+<style>
+  .arte {
+    display: grid;
+    gap: 1.5rem;
+    margin: 2rem 0;
+  }
+  .arte img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    border-radius: var(--raio);
+    border: 1px solid var(--linha);
+  }
+  .arte h2 {
+    margin-top: 0;
+  }
+  @media (min-width: 700px) {
+    .arte {
+      grid-template-columns: 340px 1fr;
+      align-items: center;
+    }
+  }
+</style>
