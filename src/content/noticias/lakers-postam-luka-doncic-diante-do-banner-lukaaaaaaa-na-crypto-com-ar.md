@@ -1,20 +1,20 @@
 ---
 id: 1045
-titulo: "Lakers postam Luka Doncic diante do banner “LUKAAAAAAA!” na crypto.com Arena"
+titulo: "Em ação de marketing, Lakers postam Luka Doncic diante do banner “LUKAAAAAAA!” na fachada da arena"
 autor: "Showtime Brasil"
 linhaFina: "Com a legenda “City of Stars”, o perfil oficial do time publicou uma foto de Luka de mãos nos bolsos em frente à fachada da arena, coberta por uma arte gigante com o grito da torcida."
 data: 2026-12-23T11:42:00-03:00
 foto: "luka-arena-city-of-stars"
 legendaFoto: "Luka Doncic posa em frente à crypto.com Arena, com a arte “LUKAAAAAAA!” na fachada. Foto: reprodução / Lakers (X)"
 tags: ["Lakers", "Luka Doncic", "crypto.com Arena"]
-postX: "“City of Stars”: o Lakers postou Luka Doncic posando diante da crypto.com Arena, cuja fachada traz a arte gigante “LUKAAAAAAA!”, com o craque em três momentos e a temporada 2026-27."
+postX: "Marketing do Lakers: o time postou Luka Doncic diante da fachada da crypto.com Arena, coberta pela arte gigante “LUKAAAAAAA!”, com a legenda “City of Stars”."
 fontes:
   - nome: "Los Angeles Lakers (X): post “City of Stars”"
     url: "https://x.com/Lakers/status/2135548446346207404"
 rascunho: false
 ---
 
-O perfil oficial do Lakers no X publicou, na noite de terça-feira, 22 de dezembro, uma foto de **Luka Doncic** em frente à crypto.com Arena. A legenda tem só duas palavras: “City of Stars” (“Cidade das Estrelas”).
+Em uma ação de marketing, o perfil oficial do Lakers no X publicou, na noite de terça-feira, 22 de dezembro, uma foto de **Luka Doncic** em frente à crypto.com Arena. A legenda tem só duas palavras: “City of Stars” (“Cidade das Estrelas”).
 
 ## O que aparece na imagem
 
