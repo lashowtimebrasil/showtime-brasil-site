@@ -150,7 +150,7 @@ Copie `src/content/episodios/almanaque-01-showtime-ano-zero.md`, troque os dados
 
 ### Onde assistir no Brasil
 
-O site não tem como saber sozinho quem transmite cada jogo no Brasil. Por padrão mostra "NBA League Pass". Para jogos na ESPN, Disney+ ou Prime Video, acrescente uma linha em `src/data/tv-brasil.json` com o número do jogo (está no endereço `/jogos/<id>/` e em `src/data/lakers.json`). O jogo de Natal já está lá.
+Os canais do Brasil estão em `src/data/tv-brasil.json`, jogo a jogo, até o fim da temporada regular. A fonte é a [agenda da NBA com a região Brasil](https://www.nba.com/schedule/lakers?region=11), lida em 23/12/2026; lá, jogo sem canal passa só no NBA League Pass. O servidor da NBA recusa robôs, por isso a leitura não é automática: peça ao Claude "atualiza a TV dos jogos" de vez em quando, e quando saírem o play-in e os playoffs. Para mudar um jogo na mão, edite a linha com o número dele (está no endereço `/jogos/<id>/`).
 
 ### Trocar links, @ e textos fixos
 
@@ -291,7 +291,7 @@ Quais matérias vão para o Instagram: `INSTAGRAM_POSTA`, em `worker/comum.js` (
 2. Quando a notícia entra no ar, o robô posta o card de dia de jogo no X e no Instagram e manda no Telegram o texto do canal do WhatsApp.
 3. Quando a partida acaba, o robô percebe em até 5 minutos, chama a automação, e o card de pós-jogo sai assim que os números entram no site.
 
-Quem faz: `src/lib/jogos.ts` (textos), `src/lib/card-jogo.ts` (artes; o tema de Natal está em `temaDoJogo`) e `worker/jogos.js` (relógio de 5 em 5 minutos). No Telegram, `/jogos` mostra o que vem aí e `/jogos desligar` para os posts (a notícia continua saindo no site). Nenhuma fonte grátis informa a TV do Brasil: sem anotação em `src/data/tv-brasil.json`, a notícia diz que o canal não está confirmado e indica o NBA League Pass.
+Quem faz: `src/lib/jogos.ts` (textos), `src/lib/card-jogo.ts` (artes; o tema de Natal está em `temaDoJogo`) e `worker/jogos.js` (relógio de 5 em 5 minutos). No Telegram, `/jogos` mostra o que vem aí e `/jogos desligar` para os posts (a notícia continua saindo no site). A TV vem de `src/data/tv-brasil.json`; se um jogo não estiver lá, a notícia diz que o canal não está confirmado e indica o NBA League Pass.
 
 Para mandar ao Instagram uma matéria que já está no ar, o Pedro escreve no Telegram `/instagram https://www.showtimebrasil.com/n/1022/` (vale para as 30 mais novas). O comando manda na hora: repetir o comando repete o post.
 

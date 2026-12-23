@@ -67,8 +67,10 @@ export function escrever({ j, agenda, classificacao, tv, resumo, ultimo, numeroD
   );
   p.push('## Onde assistir');
   p.push(
-    tv
-      ? `No Brasil, a transmissão é de **${tv}**. O jogo também pode ser visto no **NBA League Pass**, o streaming da liga, conforme a disponibilidade do serviço.`
+    /league pass/i.test(tv || '')
+      ? 'No Brasil, o jogo passa só no **NBA League Pass**, o serviço por assinatura da própria liga. Não há transmissão marcada na ESPN nem no Prime Video.'
+      : tv
+      ? `No Brasil, a transmissão é de **${tv}**. O jogo também passa no **NBA League Pass**, o serviço por assinatura da própria liga.`
       : 'Até a publicação desta notícia, não tínhamos a confirmação de um canal de TV no Brasil. A opção é o **NBA League Pass**, o streaming da liga. Se um canal for confirmado, atualizamos aqui.',
   );
   if (j.tvEUA?.length) p.push(`Nos Estados Unidos, passa em ${lista([...new Set(j.tvEUA)])}.`);
@@ -129,6 +131,7 @@ export function escrever({ j, agenda, classificacao, tv, resumo, ultimo, numeroD
     legendaFoto: `Lakers x ${adv.nome}: ${semana(j.data)}, ${ddmm}, ${as} ${hora} de Brasília`,
     tags: ['Lakers', adv.nome, 'Onde assistir'],
     arquivo: `onde-assistir-lakers-x-${slug(adv.nome)}-${chaveArquivo(j.data)}.md`,
+    temTv: Boolean(tv),
     corpo: p.join('\n\n') + '\n',
   };
 }
@@ -150,7 +153,7 @@ automatica: true
 fontes:
   - nome: "ESPN: dados do jogo, lista de lesões e estatísticas"
     url: "https://www.espn.com/nba/game/_/gameId/${j.id}"
-rascunho: false
+${m.temTv ? '  - nome: "NBA: agenda oficial, com os canais do Brasil"\n    url: "https://www.nba.com/schedule/lakers?region=11"\n' : ''}rascunho: false
 ---
 
 ${m.corpo}`;

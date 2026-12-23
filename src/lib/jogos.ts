@@ -86,7 +86,9 @@ export function redesDosJogos(noticias: Materia[], agora = Date.now()) {
       const { adversario, emCasa } = ladoLakers(j);
       const link = `${SITE.url}/n/${noticia.data.id}/`;
       // Sem TV confirmada, o post não promete canal: aponta para a notícia, que se atualiza.
-      const tv = tvConfirmada(j) ? `📺 ${tvBrasil(j)}` : '';
+      // Pela agenda da NBA, todo jogo com canal no Brasil também passa no League Pass.
+      const canal = tvBrasil(j);
+      const tv = tvConfirmada(j) ? `📺 ${canal}${/league pass/i.test(canal) ? '' : ' · NBA League Pass'}` : '';
       const quando = `🕒 ${quandoExtenso(j.data)} (horário de Brasília)`;
       const onde = `📍 ${j.local || (emCasa ? 'Los Angeles' : adversario.nomeCompleto)}`;
       const abre = `Dia de jogo! 🏀 Lakers x ${adversario.nome}`;
