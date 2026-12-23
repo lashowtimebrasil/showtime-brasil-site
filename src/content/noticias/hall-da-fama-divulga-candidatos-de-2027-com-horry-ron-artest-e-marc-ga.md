@@ -4,8 +4,8 @@ titulo: "Hall da Fama divulga candidatos de 2027, com Horry, Ron Artest e Marc G
 autor: "Showtime Brasil"
 linhaFina: "Lista de elegíveis inclui três campeões pelo Lakers e o técnico que comandou o início do Showtime; a turma será anunciada em 3 de abril."
 data: 2026-12-23T11:27:00-03:00
-foto: "robert-horry"
-legendaFoto: "Robert Horry, que ganhou três títulos com o Lakers, aparece na lista de elegíveis ao Hall da Fama em 2027."
+foto: "hall-da-fama-springfield-2006"
+legendaFoto: "O Hall da Fama do Basquete, em Springfield, em 2006 (foto de arquivo). Os candidatos de 2027 disputam uma vaga ali."
 tags: ["Lakers", "Hall da Fama", "Robert Horry", "Ron Artest", "Marc Gasol"]
 postX: "Hall da Fama divulga os elegíveis de 2027: Robert Horry, Metta Sandiford-Artest e Marc Gasol, ex-Lakers, estão na lista. A turma sai em 3 de abril."
 fontes:
@@ -18,13 +18,17 @@ O Naismith Basketball Hall of Fame divulgou na terça, 22 de dezembro, a lista d
 
 A lista foi mostrada primeiro no programa “NBA Today”, da ESPN2. Entre os estreantes estão Derrick Rose, Danny Ainge, Rick Carlisle e Diana Taurasi. Blake Griffin e Kelvin Sampson voltam como candidatos que já tinham sido finalistas em 2026.
 
-## Quem tem ligação com o Lakers
+## Nomes históricos do Lakers na lista
 
 Na categoria América do Norte, a lista inclui Robert Horry e Metta Sandiford-Artest. O nome de Artest aparece como estreante. Horry foi campeão com o Lakers em 2000, 2001 e 2002. Artest foi campeão em 2010.
 
 Marc Gasol está na lista internacional. Ele jogou pelo Lakers na temporada 2021-22.
 
 Na lista de veteranos está Jack McKinney, que aparece na categoria de contribuidor. Ele foi o técnico do Lakers em 1979-80, ano de estreia de Magic Johnson, antes de Pat Riley assumir. Butch van Breda Kolff, que treinou o time nos anos 1960, aparece como técnico na lista da América do Norte.
+
+## O Brasil na lista internacional
+
+A lista internacional tem três brasileiros: **Amaury Pasos**, **Marcos Leite** e **Togo Soares**, o Kanela. Os três aparecem na categoria de jogadores. Pasos e Leite representaram a seleção em Olimpíadas, e Kanela é um dos nomes mais lembrados do basquete brasileiro.
 
 ## O que vem a seguir
 
