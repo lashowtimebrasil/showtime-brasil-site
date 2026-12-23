@@ -26,6 +26,26 @@ O Jordan Luka 6, sexto tênis de assinatura de Luka Doncic, apareceu em primeira
 
 O Sole Retriever, um dos maiores perfis de sneakers do X, chamou a publicação de “primeiro olhar” e creditou o vídeo ao perfil 77xworld, no Instagram. Já o Sneaker Sense mostrou uma versão chamada “Rojo”, que descreveu como “olhar oficial” do novo modelo. Nenhum dos dois cita uma fonte da Jordan Brand.
 
+![Luka Doncic segura um par do Jordan Luka 6 na cor “Purple”, em foto do post do Sole Retriever.](/fotos/luka-6-purple-2.jpg)
+
+*Luka Doncic mostra o Luka 6 “Purple” na segunda foto do post do Sole Retriever. Reprodução / Sole Retriever (X).*
+
+## A versão vermelha “Rojo”
+
+O post do Sneaker Sense traz dez fotos do Luka 6 PF “Rojo”, uma versão toda vermelha, com detalhes pretos e dourados. Abaixo, quatro delas: o lado de fora, a sola com a marca Air Zoom, o lado de dentro e o tênis visto de cima.
+
+![Jordan Luka 6 “Rojo”, visto de lado.](/fotos/luka-6-rojo-1.jpg)
+
+![Sola do Jordan Luka 6 “Rojo”, com a marca Air Zoom.](/fotos/luka-6-rojo-2.jpg)
+
+![Jordan Luka 6 “Rojo”, visto do lado de dentro.](/fotos/luka-6-rojo-3.jpg)
+
+![Jordan Luka 6 “Rojo”, visto de cima, com o logo dourado na língua.](/fotos/luka-6-rojo-4.jpg)
+
+*Fotos do Luka 6 “Rojo” publicadas pelo Sneaker Sense. Reprodução / Sneaker Sense (X).*
+
+## Outra cor: “Infrared 23”
+
 Outra cor, a “Infrared 23” (código IR1111-600), circula em sites especializados. Segundo o Sneaker Bar Detroit, as primeiras fotos dela saíram de um anúncio no eBay, de um vendedor ucraniano que teria comprado o par em uma loja outlet da Nike. O visual tem a parte de cima em camadas, com painéis de tecido que se encontram numa ponta perto do bico, e detalhes dourados na entressola e na etiqueta da língua.
 
 ## Preço e data: ainda sem confirmação
