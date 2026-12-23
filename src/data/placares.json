@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-23T05:49:23.559Z",
+  "atualizado": "2026-12-23T06:58:51.953Z",
   "dia": "2026-12-22",
   "jogos": [
     {
@@ -211,12 +211,12 @@
     {
       "id": "401910171",
       "data": "2026-12-23T03:30Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "4:54",
-      "detalheEn": "4:54 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -224,25 +224,25 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 110,
-        "venceu": null,
+        "placar": 118,
+        "venceu": false,
         "parciais": [
           32,
           26,
           32,
-          20
+          28
         ],
-        "recorde": "15-13",
+        "recorde": "15-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "23",
+            "valor": "29",
             "jogador": "B. Podziemski",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "12",
+            "valor": "13",
             "jogador": "C. Bassey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397886.png"
           },
@@ -254,7 +254,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "23 PTS, 11 AST",
+            "valor": "29 PTS, 11 AST",
             "jogador": "B. Podziemski",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           }
@@ -267,37 +267,37 @@
         "nomeCompleto": "Dallas Mavericks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
         "lado": "away",
-        "placar": 120,
-        "venceu": null,
+        "placar": 128,
+        "venceu": true,
         "parciais": [
           34,
           32,
           37,
-          17
+          25
         ],
-        "recorde": "16-11",
+        "recorde": "17-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "23",
+            "valor": "29",
             "jogador": "C. Flagg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "11",
+            "valor": "13",
             "jogador": "M. Johnson Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4873153.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "7",
             "jogador": "C. Flagg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
           },
           {
             "categoria": "rating",
-            "valor": "23 PTS, 7 REB, 6 AST",
+            "valor": "29 PTS, 8 REB, 7 AST",
             "jogador": "C. Flagg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
           }
