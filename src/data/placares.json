@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-23T02:49:47.730Z",
+  "atualizado": "2026-12-23T03:49:49.986Z",
   "dia": "2026-12-22",
   "jogos": [
     {
@@ -108,12 +108,12 @@
     {
       "id": "401910170",
       "data": "2026-12-23T01:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "4:28",
-      "detalheEn": "4:28 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "25",
         "sigla": "OKC",
@@ -121,38 +121,39 @@
         "nomeCompleto": "Oklahoma City Thunder",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "lado": "home",
-        "placar": 82,
-        "venceu": null,
+        "placar": 117,
+        "venceu": false,
         "parciais": [
           32,
           28,
+          35,
           22
         ],
-        "recorde": "15-13",
+        "recorde": "15-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "20",
+            "valor": "31",
             "jogador": "S. Gilgeous-Alexander",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "10",
+            "valor": "12",
             "jogador": "I. Hartenstein",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png"
           },
           {
             "categoria": "assists",
-            "valor": "3",
-            "jogador": "B. Stirtz",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
+            "valor": "6",
+            "jogador": "A. Mara",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS, 10 REB",
-            "jogador": "I. Hartenstein",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png"
+            "valor": "31 PTS, 3 STL",
+            "jogador": "S. Gilgeous-Alexander",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
           }
         ]
       },
@@ -163,24 +164,25 @@
         "nomeCompleto": "Detroit Pistons",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
         "lado": "away",
-        "placar": 96,
-        "venceu": null,
+        "placar": 127,
+        "venceu": true,
         "parciais": [
           32,
           37,
-          27
+          35,
+          23
         ],
-        "recorde": "16-12",
+        "recorde": "17-12",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "17",
-            "jogador": "D. Jenkins",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
+            "valor": "22",
+            "jogador": "D. Robinson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
+            "valor": "8",
             "jogador": "P. Reed",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
           },
@@ -192,7 +194,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "10 PTS, 13 AST",
+            "valor": "12 PTS, 13 AST",
             "jogador": "A. Thompson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           }
@@ -209,12 +211,12 @@
     {
       "id": "401910171",
       "data": "2026-12-23T03:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/22 - 10:30 PM EST",
+      "periodo": 1,
+      "relogio": "9:05",
+      "detalheEn": "9:05 - 1st",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -222,34 +224,30 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 7,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          7
+        ],
         "recorde": "15-13",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "18.8",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "categoria": "points",
+            "valor": "3",
+            "jogador": "B. Podziemski",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.2",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
-          },
-          {
-            "categoria": "assistsPerGame",
-            "valor": "4.0",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "categoria": "assists",
+            "valor": "2",
+            "jogador": "B. Podziemski",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           },
           {
             "categoria": "rating",
-            "valor": "18.8 PPG, 7.2 RPG, 4.0 APG, 0.9 SPG, 0.8 BPG",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "valor": "3 PTS",
+            "jogador": "B. Podziemski",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           }
         ]
       },
@@ -260,34 +258,36 @@
         "nomeCompleto": "Dallas Mavericks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 7,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          7
+        ],
         "recorde": "16-11",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "26.6",
-            "jogador": "C. Flagg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+            "categoria": "points",
+            "valor": "5",
+            "jogador": "C. Martin",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "6.8",
-            "jogador": "C. Flagg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+            "categoria": "rebounds",
+            "valor": "1",
+            "jogador": "D. Gafford",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.7",
-            "jogador": "C. Flagg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "D. Gafford",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278049.png"
           },
           {
             "categoria": "rating",
-            "valor": "26.6 PPG, 6.8 RPG, 7.7 APG, 2.2 SPG, 1.0 BPG",
-            "jogador": "C. Flagg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5041939.png"
+            "valor": "5 PTS",
+            "jogador": "C. Martin",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3138160.png"
           }
         ]
       },
