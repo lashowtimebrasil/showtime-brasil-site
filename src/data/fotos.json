@@ -375,6 +375,17 @@
     "fonte": "",
     "baixadaEm": "2026-12-21"
   },
+  "robert-horry": {
+    "nome": "Robert Horry",
+    "arquivo": "/fotos/robert-horry.jpg",
+    "largura": 1056,
+    "altura": 1501,
+    "credito": "thepanamerican / Wikimedia Commons",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Robert_Horry_2012.jpg",
+    "baixadaEm": "2026-12-23"
+  },
   "spectrum-sportsnet-logo": {
     "nome": "Logo da Spectrum SportsNet",
     "arquivo": "/fotos/spectrum-sportsnet-logo.jpg",
