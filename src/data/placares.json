@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-23T00:58:25.057Z",
+  "atualizado": "2026-12-23T01:59:37.315Z",
   "dia": "2026-12-22",
   "jogos": [
     {
@@ -8,9 +8,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "7:08",
-      "detalheEn": "7:08 - 2nd",
+      "periodo": 3,
+      "relogio": "1:47",
+      "detalheEn": "1:47 - 3rd",
       "casa": {
         "id": "27",
         "sigla": "WSH",
@@ -18,35 +18,36 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "home",
-        "placar": 36,
+        "placar": 75,
         "venceu": null,
         "parciais": [
           29,
-          7
+          25,
+          21
         ],
         "recorde": "10-19",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "8",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "17",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "14",
             "jogador": "A. Davis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "9",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "8 PTS, 7 REB",
+            "valor": "15 PTS, 14 REB",
             "jogador": "A. Davis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
           }
@@ -59,37 +60,38 @@
         "nomeCompleto": "Toronto Raptors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "lado": "away",
-        "placar": 32,
+        "placar": 76,
         "venceu": null,
         "parciais": [
           21,
-          11
+          33,
+          22
         ],
         "recorde": "12-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "11",
-            "jogador": "J. Battle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png"
+            "valor": "25",
+            "jogador": "I. Quickley",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
-            "jogador": "N. Bittle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432586.png"
+            "valor": "7",
+            "jogador": "C. Murray-Boyles",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "5",
             "jogador": "I. Quickley",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           },
           {
             "categoria": "rating",
-            "valor": "11 PTS",
-            "jogador": "J. Battle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431893.png"
+            "valor": "25 PTS",
+            "jogador": "I. Quickley",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           }
         ]
       },
@@ -104,12 +106,12 @@
     {
       "id": "401910170",
       "data": "2026-12-23T01:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/22 - 8:00 PM EST",
+      "periodo": 2,
+      "relogio": "7:19",
+      "detalheEn": "7:19 - 2nd",
       "casa": {
         "id": "25",
         "sigla": "OKC",
@@ -117,34 +119,37 @@
         "nomeCompleto": "Oklahoma City Thunder",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 42,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          32,
+          10
+        ],
         "recorde": "15-13",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "30.9",
-            "jogador": "S. Gilgeous-Alexander",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+            "categoria": "points",
+            "valor": "10",
+            "jogador": "J. McCain",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "11.1",
+            "categoria": "rebounds",
+            "valor": "6",
             "jogador": "I. Hartenstein",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4222252.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.2",
-            "jogador": "S. Gilgeous-Alexander",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+            "categoria": "assists",
+            "valor": "2",
+            "jogador": "N. Clifford",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4702384.png"
           },
           {
             "categoria": "rating",
-            "valor": "30.9 PPG, 4.2 RPG, 5.2 APG, 0.9 SPG, 0.9 BPG",
-            "jogador": "S. Gilgeous-Alexander",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
+            "valor": "6 PTS",
+            "jogador": "A. Mara",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
           }
         ]
       },
@@ -155,32 +160,35 @@
         "nomeCompleto": "Detroit Pistons",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 42,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          32,
+          10
+        ],
         "recorde": "16-12",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "15.4",
+            "categoria": "points",
+            "valor": "7",
             "jogador": "D. Robinson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "8.6",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "P. Reed",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.6",
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "A. Thompson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           },
           {
             "categoria": "rating",
-            "valor": "11.4 PPG, 8.6 RPG, 5.6 APG, 1.5 SPG, 1.1 BPG",
+            "valor": "6 PTS",
             "jogador": "A. Thompson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           }
