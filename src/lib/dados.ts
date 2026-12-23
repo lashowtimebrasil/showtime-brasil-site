@@ -33,6 +33,12 @@ export function tvBrasil(j: Jogo): string {
   return mapa[j.id] || mapa[chaveDiaBR(j.data)] || SITE.tvPadrao;
 }
 
+/** A transmissão deste jogo está anotada em tv-brasil.json? (Sem isso, tvBrasil() devolve só o padrão.) */
+export function tvConfirmada(j: Jogo): boolean {
+  const mapa = tvBrasilMapa as Record<string, string>;
+  return Boolean(mapa[j.id] || mapa[chaveDiaBR(j.data)]);
+}
+
 export function resultadoLakers(j: Jogo) {
   const { lakers: l, adversario: a, emCasa } = ladoLakers(j);
   const venceu = l?.venceu ?? ((l?.placar ?? 0) > (a?.placar ?? 0));

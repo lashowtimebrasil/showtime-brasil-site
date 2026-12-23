@@ -18,6 +18,8 @@ A casa da Lakernation no Brasil, agora com endereço próprio. Este guia é para
 | Ao vivo | `/ao-vivo/` | Placar, quarto a quarto, comparação de estatísticas e destaques, a cada 15 s |
 | OBS | `/obs/?modo=barra` | Faixa de placar com fundo transparente para usar em live ou vídeo gravado |
 | Jogos | `/jogos/` | Agenda da temporada em horário de Brasília, onde assistir, resultados e classificação dos dois lados |
+| Onde assistir | `/onde-assistir/` | Horário e canal dos próximos jogos. Página fixa para quem procura isso no Google; atualiza sozinha |
+| Classificação | `/classificacao/` | Tabela completa do Oeste e do Leste, atualizada sozinha |
 | Pós-jogo em números | `/jogos/<id>/` | Página automática de cada jogo encerrado |
 | Card do pós-jogo | `/card/<id>/` | Arte 1080×1350 do pós-jogo, pronta para print e Instagram |
 | Notícias | `/noticias/` | Matérias completas, com botão de postar no X |
@@ -28,7 +30,7 @@ A casa da Lakernation no Brasil, agora com endereço próprio. Este guia é para
 | Links | `/links/` | Página para a bio das redes, com a portinha do LA Brazucas |
 | Privacidade | `/privacidade/` | Exigida pelo AdSense |
 
-E, para o Google: `sitemap-index.xml`, `robots.txt`, `rss.xml`, dados estruturados (NewsArticle, SportsEvent, PodcastEpisode) e meta tags de compartilhamento em todas as páginas.
+E, para o Google: `sitemap-index.xml`, `sitemap-noticias.xml` (só as matérias dos últimos 2 dias), `robots.txt`, `rss.xml`, dados estruturados (NewsArticle, SportsEvent, PodcastEpisode) e meta tags de compartilhamento em todas as páginas.
 
 ## Rodar no seu computador
 
@@ -228,8 +230,9 @@ O GitHub desliga Actions agendadas de repositórios sem nenhuma atividade por 60
 
 1. Entre em https://search.google.com/search-console e adicione a propriedade do tipo **Domínio**: `showtimebrasil.com`.
 2. O Google mostra um registro TXT. Como o domínio está no Cloudflare, ele costuma oferecer um botão para verificar direto pelo Cloudflare; se não oferecer, cole o TXT em **DNS → Records → Add record** no Cloudflare.
-3. Em **Sitemaps**, envie `https://www.showtimebrasil.com/sitemap-index.xml`.
-4. Em **Inspeção de URL**, cole o endereço da home e clique em **Solicitar indexação**.
+3. Em **Sitemaps**, envie `https://www.showtimebrasil.com/sitemap-index.xml` e depois `https://www.showtimebrasil.com/sitemap-noticias.xml`.
+4. Em **Inspeção de URL**, cole o endereço da home e clique em **Solicitar indexação**. Repita com `/onde-assistir/` e `/classificacao/`.
+5. Não apague o registro TXT do Cloudflare depois: é ele que mantém a verificação.
 
 (Se preferir a verificação por **Tag HTML**, cole a meta tag inteira em `googleVerificacao`, em `src/config.ts`.)
 

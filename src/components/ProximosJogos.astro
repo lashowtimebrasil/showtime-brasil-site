@@ -39,7 +39,7 @@ const jogos = proximosJogos(quantos);
       <p class="vazio">Sem jogos marcados.</p>
     )
   }
-  <a class="mais" href="/jogos/">Agenda completa →</a>
+  <p class="links"><a class="mais" href="/onde-assistir/">Onde assistir →</a> <a class="mais" href="/jogos/">Agenda completa →</a></p>
 </section>
 
 <style>
@@ -86,6 +86,12 @@ const jogos = proximosJogos(quantos);
     display: block;
     color: var(--texto-suave);
     font-size: 0.75rem;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.2rem;
+    margin: 0;
   }
   .mais {
     font-size: 0.85rem;

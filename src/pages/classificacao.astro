@@ -1,0 +1,78 @@
+---
+// "Classificação da NBA": página fixa para quem procura a tabela no Google. Os números vêm de src/data/classificacao.json,
+// que a automação atualiza sozinha.
+import Base from '../layouts/Base.astro';
+import Classificacao from '../components/Classificacao.astro';
+import ProximosJogos from '../components/ProximosJogos.astro';
+import { classificacao, lakers, posicaoNoOeste } from '../lib/dados';
+import { SITE } from '../config';
+
+const temporada = lakers.temporada;
+const oeste = posicaoNoOeste();
+const lider = classificacao.oeste[0];
+const liderLeste = classificacao.leste[0];
+const atras = String(oeste?.linha.atras ?? '').replace('.', ',');
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Classificação da NBA', item: `${SITE.url}/classificacao/` },
+  ],
+};
+---
+
+<Base
+  titulo={`Classificação da NBA ${temporada}: Oeste e Leste`}
+  descricao={`Tabela da NBA ${temporada} atualizada: classificação do Oeste e do Leste, zona de playoffs e de play-in e a posição do Lakers.`}
+  jsonLd={ld}
+>
+  <div class="container secao">
+    <h1>Classificação da NBA {temporada}</h1>
+    {
+      oeste && (
+        <p class="resumo">
+          O Lakers {oeste.posicao === 1 ? <>lidera o Oeste</> : <>é o <strong>{oeste.posicao}º do Oeste</strong></>}, com {oeste.linha.v} vitórias e {oeste.linha.d} derrotas
+          {oeste.posicao > 1 && atras && atras !== '-' && <>, a {atras} {Number(oeste.linha.atras) > 1 ? 'jogos' : 'jogo'} do líder, o {lider.nome}</>}. No Leste, o líder é o {liderLeste.nome}, com{' '}
+          {liderLeste.v} vitórias e {liderLeste.d} derrotas.
+        </p>
+      )
+    }
+    <div class="grade duas tabelas">
+      <Classificacao completa />
+      <Classificacao conferencia="leste" completa />
+    </div>
+    <div class="grade com-lateral">
+      <div>
+        <h2>Como ler a tabela</h2>
+        <ul>
+          <li><strong>1º ao 6º:</strong> vão direto para os playoffs.</li>
+          <li><strong>7º ao 10º:</strong> disputam o play-in, que define as duas últimas vagas de cada conferência.</li>
+          <li><strong>11º ao 15º:</strong> ficam fora.</li>
+          <li><strong>JA (jogos atrás):</strong> a distância para o líder da conferência. Meio jogo aparece quando os times fizeram um número diferente de partidas.</li>
+          <li><strong>Seq.:</strong> a sequência atual. V3 são três vitórias seguidas; D2, duas derrotas.</li>
+        </ul>
+        <p><a href="/onde-assistir/">Onde assistir ao próximo jogo do Lakers</a> · <a href="/analises/">Análises do Lakers</a></p>
+      </div>
+      <aside><ProximosJogos quantos={4} /></aside>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .resumo {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .resumo strong {
+    color: var(--dourado);
+  }
+  .tabelas {
+    margin: 1.5rem 0 2.5rem;
+  }
+  /* Deixa a tabela rolar dentro da coluna, sem alargar a página no celular. */
+  .tabelas > :global(*) {
+    min-width: 0;
+  }
+</style>

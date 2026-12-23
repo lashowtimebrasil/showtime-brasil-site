@@ -61,8 +61,8 @@ const slug = titulo
   .toLowerCase()
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '')
-  .slice(0, 70)
-  .replace(/-$/, '');
+  .replace(/^(.{0,70})(-.*)?$/, '$1') // até 70 letras, sem cortar palavra no meio
+  .slice(0, 70);
 
 // O número do link curto é único entre notícias e artigos.
 // Números a partir de 1000 são da Caixa de pautas (1000 + nº da pauta) e não entram na conta.

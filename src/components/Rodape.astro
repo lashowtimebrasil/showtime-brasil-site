@@ -21,6 +21,15 @@ const ano = new Date().getFullYear();
         <p class="rodape-marca">Showtime <span class="assinatura marca">Brasil</span></p>
         <p class="suave">{SITE.slogan}. Fanpage independente, feita por torcedores, sem ligação oficial com o Los Angeles Lakers ou a NBA.</p>
       </div>
+      <nav aria-label="Lakers">
+        <h2>Lakers</h2>
+        <ul>
+          <li><a href="/onde-assistir/">Onde assistir</a></li>
+          <li><a href="/jogos/">Próximos jogos</a></li>
+          <li><a href="/classificacao/">Classificação da NBA</a></li>
+          <li><a href="/ao-vivo/">Placar ao vivo</a></li>
+        </ul>
+      </nav>
       <nav aria-label="Redes sociais">
         <h2>Siga</h2>
         <ul>{redes.map(([nome, url]) => <li><a href={url} rel="me noopener" target="_blank">{nome}</a></li>)}</ul>
@@ -62,7 +71,7 @@ const ano = new Date().getFullYear();
   }
   @media (min-width: 800px) {
     .rodape-grade {
-      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
     }
   }
   .rodape-marca {

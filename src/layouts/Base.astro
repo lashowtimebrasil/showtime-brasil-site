@@ -10,6 +10,7 @@ import { temEpisodioPublicado } from '../lib/dados';
 
 interface Props {
   titulo?: string;
+  tituloBusca?: string; // título só para o Google e a aba do navegador (a home usa); o de compartilhar não muda
   descricao?: string;
   imagem?: string;
   imagemLargura?: number;
@@ -25,6 +26,7 @@ interface Props {
 
 const {
   titulo,
+  tituloBusca,
   descricao = SITE.descricao,
   imagem = '/og-padrao.jpg',
   imagemLargura,
@@ -40,6 +42,8 @@ const {
 
 const menu = (await temEpisodioPublicado()) ? NAV : NAV.filter((i) => !('soComEpisodios' in i));
 const tituloCompleto =titulo ? `${titulo} | ${SITE.nome}` : `${SITE.nome}: ${SITE.slogan}`;
+// O Google corta títulos com mais de ~60 letras e já mostra o nome do site ao lado: título longo vai sem "| Showtime Brasil".
+const tituloAba = tituloBusca ?? (titulo && tituloCompleto.length > 65 ? titulo : tituloCompleto);
 const canonica = new URL(Astro.url.pathname, SITE.url).toString();
 const imagemAbs = new URL(imagem, SITE.url).toString();
 const caminho = Astro.url.pathname;
@@ -67,10 +71,11 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{tituloCompleto}</title>
+    <title>{tituloAba}</title>
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonica} />
-    {semIndex && <meta name="robots" content="noindex, follow" />}
+    {/* Imagem grande liberada: é o que o Google pede para a matéria aparecer com foto grande no Discover. */}
+    <meta name="robots" content={semIndex ? 'noindex, follow' : 'max-image-preview:large'} />
     <meta name="theme-color" content="#1c0a30" />
     {
       !limpo && (

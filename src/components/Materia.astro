@@ -59,7 +59,7 @@ const ld = [
         ...(foto.fonte ? { acquireLicensePage: foto.fonte } : {}),
       },
     ],
-    author: { '@type': d.autor === SITE.nome ? 'Organization' : 'Person', name: d.autor },
+    author: { '@type': d.autor === SITE.nome ? 'Organization' : 'Person', name: d.autor, url: autor ? SITE.url + urlAutor(autor) : `${SITE.url}/` },
     publisher: {
       '@type': 'Organization',
       name: SITE.nome,

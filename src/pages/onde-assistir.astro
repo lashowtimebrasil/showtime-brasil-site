@@ -1,0 +1,182 @@
+---
+// "Onde assistir ao jogo do Lakers hoje": página fixa para quem procura isso no Google. Atualiza sozinha com a agenda
+// (src/data/lakers.json) e a TV de cada jogo (src/data/tv-brasil.json). Jogo que já passou some no navegador.
+import Base from '../layouts/Base.astro';
+import Classificacao from '../components/Classificacao.astro';
+import { proximosJogos, tvBrasil, tvConfirmada } from '../lib/dados';
+import { ladoLakers, quandoBR, horaBR, fmtBR } from '../lib/espn.js';
+import { SITE } from '../config';
+
+const jogos = proximosJogos(8);
+const proximo = jogos[0];
+
+const horaNum = (iso: string) => Number(horaBR(iso).split('h')[0]);
+const as = (iso: string) => (horaNum(iso) <= 1 ? 'à' : 'às');
+const diaDaSemana = (iso: string) => fmtBR(iso, { weekday: 'long' });
+/** Jogo de madrugada confunde: "na virada de quarta-feira para quinta-feira". */
+const virada = (iso: string) =>
+  horaNum(iso) < 5 ? `, na virada de ${diaDaSemana(new Date(new Date(iso).getTime() - 864e5).toISOString())} para ${diaDaSemana(iso)}` : '';
+const frase = (iso: string) => `${diaDaSemana(iso)}, ${fmtBR(iso, { day: 'numeric', month: 'long' })}, ${as(iso)} ${horaBR(iso)}${virada(iso)}`;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Início', item: `${SITE.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Onde assistir', item: `${SITE.url}/onde-assistir/` },
+  ],
+};
+---
+
+<Base
+  titulo="Onde assistir ao jogo do Lakers hoje: horário e canal"
+  descricao="Que horas é o jogo do Lakers e onde assistir no Brasil: horário de Brasília e transmissão dos próximos jogos, sempre atualizados."
+  jsonLd={ld}
+>
+  <div class="container secao">
+    <h1>Onde assistir ao jogo do Lakers</h1>
+    {
+      proximo && (
+        <p class="resumo" data-jogo={proximo.data}>
+          O próximo jogo do Lakers é contra o <strong>{ladoLakers(proximo).adversario.nomeCompleto}</strong>: {frase(proximo.data)}, no horário de Brasília.{' '}
+          {tvConfirmada(proximo) ? (
+            <>
+              No Brasil, passa em <strong>{tvBrasil(proximo)}</strong>.
+            </>
+          ) : (
+            <>
+              Ainda não confirmamos TV no Brasil para este jogo; a opção é o <strong>{SITE.tvPadrao}</strong>.
+            </>
+          )}
+        </p>
+      )
+    }
+
+    <div class="grade com-lateral">
+      <div>
+        <h2>Próximos jogos do Lakers</h2>
+        {
+          jogos.length ? (
+            <ol class="jogos" id="lista-jogos">
+              {jogos.map((j) => {
+                const { adversario, emCasa } = ladoLakers(j);
+                return (
+                  <li data-jogo={j.data}>
+                    <img class="escudo" src={adversario.logo} alt="" width="44" height="44" loading="lazy" />
+                    <div>
+                      <time datetime={j.data} data-quando>{quandoBR(j.data)}</time>
+                      <strong>Lakers x {adversario.nomeCompleto}</strong>
+                      <small>{emCasa ? 'Em casa' : 'Fora de casa'} · {j.local}</small>
+                    </div>
+                    <span class="canal">
+                      {tvBrasil(j)}
+                      {!tvConfirmada(j) && <small>TV a confirmar</small>}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          ) : (
+            <p class="vazio">Sem jogos marcados.</p>
+          )
+        }
+        <p>
+          <a href="/jogos/">Agenda completa da temporada</a> · <a href="/ao-vivo/">Placar ao vivo do Lakers</a>
+        </p>
+
+        <h2>Onde a NBA passa no Brasil</h2>
+        <ul>
+          <li><strong>ESPN e Disney+:</strong> transmitem parte dos jogos da temporada.</li>
+          <li><strong>Prime Video:</strong> transmite parte dos jogos da temporada.</li>
+          <li><strong>NBA League Pass:</strong> o serviço por assinatura da própria NBA. É a opção para os jogos que não passam nos outros.</li>
+        </ul>
+        <p class="suave">
+          Os canais escolhem os jogos ao longo da temporada. Por isso só marcamos a TV quando ela está confirmada; confira também a programação do canal no dia.
+        </p>
+
+        <h2>Por que o jogo do Lakers é tão tarde?</h2>
+        <p>
+          O Lakers joga em Los Angeles, na costa oeste dos Estados Unidos. Os jogos em casa costumam começar à noite por lá, o que no Brasil já é fim de noite ou
+          madrugada. Todos os horários desta página estão convertidos para Brasília: quando o jogo aparece à 0h ou à 1h, ele acontece na virada da noite anterior.
+        </p>
+      </div>
+      <aside>
+        <Classificacao limite={10} />
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  // Atualiza "Hoje" e "Amanhã" e tira os jogos que já acabaram, mesmo que o site não tenha sido refeito.
+  import { quandoBR } from '../lib/espn.js';
+  const agora = new Date();
+  document.querySelectorAll<HTMLElement>('[data-jogo]').forEach((el) => {
+    const iso = el.dataset.jogo!;
+    if (new Date(iso).getTime() < agora.getTime() - 4 * 3600e3) return el.remove();
+    const t = el.querySelector('[data-quando]');
+    if (t) t.textContent = quandoBR(iso, agora);
+  });
+</script>
+
+<style>
+  .resumo {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    max-width: 62ch;
+  }
+  .resumo strong {
+    color: var(--dourado);
+  }
+  .jogos {
+    list-style: none;
+    margin: 1rem 0 1.5rem;
+    padding: 0;
+  }
+  .jogos li {
+    display: grid;
+    grid-template-columns: 44px 1fr auto;
+    gap: 0.9rem;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--divisor);
+  }
+  /* O próximo jogo fica em destaque. */
+  .jogos li:first-child {
+    padding: 1.1rem;
+    margin-bottom: 0.5rem;
+    background: var(--painel);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+  }
+  .jogos time {
+    display: block;
+    font-family: var(--titulo);
+    font-size: 1.5rem;
+    line-height: 1.1;
+    color: var(--dourado);
+  }
+  .jogos strong {
+    display: block;
+    color: var(--branco);
+    font-weight: 500;
+  }
+  .jogos small {
+    display: block;
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+  }
+  .canal {
+    text-align: right;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 600px) {
+    .jogos li {
+      grid-template-columns: 44px 1fr;
+    }
+    .canal {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
+</style>

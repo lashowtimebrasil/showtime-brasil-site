@@ -77,7 +77,7 @@ Ordem de preferência:
 ```yaml
 id: 1012                 # 1000 + nº da pauta (o script já põe com --id)
 autor: "Showtime Brasil" # o nome escolhido no campo Autor da pauta (lista em src/data/autores.json; o script põe com --autor)
-titulo: "..."            # até 110 caracteres, informativo. Aspas internas sempre curvas: “ ”
+titulo: "..."            # até 90 caracteres, informativo; quem e o quê nos primeiros 60 (o Google corta o resto). Aspas internas sempre curvas: “ ”
 linhaFina: "..."         # até 220 caracteres: o que o título não disse
 data: ...                # o script põe a hora de Brasília; não mude (nunca a data do fato nem hora no futuro). O Publicar troca pela hora da publicação.
 foto: "chave-da-foto"
