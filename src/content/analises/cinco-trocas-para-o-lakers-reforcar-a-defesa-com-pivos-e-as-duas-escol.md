@@ -4,8 +4,8 @@ titulo: "Possíveis trocas para reforçar o elenco do Lakers nesta temporada"
 autor: "Pedro Xerebeu"
 linhaFina: "A maior carência é o pivô reserva e um ala-pivô. Sete ideias de troca, de Naz Reid a Brook Lopez, com salários que cabem no teto do Lakers."
 data: 2026-12-22T23:59:00-03:00
-foto: "lakers-logo"
-legendaFoto: "Logo do Los Angeles Lakers (imagem provisória, à espera de foto de Rob Pelinka)"
+foto: "ajuste-7978220443-foto-1"
+legendaFoto: "Rob Pelinka, gerente geral do Lakers, caminha pela quadra antes de um jogo (Reprodução)"
 tags: ["Lakers", "Troca", "Prazo de trocas", "Contratos", "Jarred Vanderbilt", "Naz Reid", "Brook Lopez", "Rob Pelinka"]
 postX: "Pivô reserva e ala-pivô são a maior carência do Lakers. Sete ideias de troca até o prazo de 11 de fevereiro, com Naz Reid, Brook Lopez e Vanderbilt:"
 fontes:
