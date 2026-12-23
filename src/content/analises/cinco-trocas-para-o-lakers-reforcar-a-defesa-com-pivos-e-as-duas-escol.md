@@ -1,13 +1,13 @@
 ---
 id: 1037
-titulo: "Cinco trocas para o Lakers reforçar a defesa com pivôs, mais cinco nomes para o mercado de dispensas"
+titulo: "Possíveis trocas para reforçar o elenco do Lakers nesta temporada"
 autor: "Pedro Xerebeu"
-linhaFina: "Com 23-6 e pouco espaço no teto, o Lakers pode usar Vanderbilt, contratos curtos e picks de segunda rodada para buscar pivô reserva e ala-pivô. Bônus: cinco nomes que podem ser dispensados."
+linhaFina: "A maior carência é o pivô reserva e um ala-pivô. Sete ideias de troca, de Naz Reid a Brook Lopez, com salários que cabem no teto do Lakers."
 data: 2026-12-22T23:59:00-03:00
 foto: "lakers-logo"
-legendaFoto: "Logo do Los Angeles Lakers (reprodução ESPN)"
-tags: ["Lakers", "Troca", "Prazo de trocas", "Contratos", "Jarred Vanderbilt"]
-postX: "Cinco ideias de troca para o Lakers buscar pivô reserva e ala-pivô até o prazo de 11 de fevereiro, com Vanderbilt na conversa. E cinco nomes que podem aparecer no mercado de dispensas:"
+legendaFoto: "Logo do Los Angeles Lakers (imagem provisória, à espera de foto de Rob Pelinka)"
+tags: ["Lakers", "Troca", "Prazo de trocas", "Contratos", "Jarred Vanderbilt", "Naz Reid", "Brook Lopez", "Rob Pelinka"]
+postX: "Pivô reserva e ala-pivô são a maior carência do Lakers. Sete ideias de troca até o prazo de 11 de fevereiro, com Naz Reid, Brook Lopez e Vanderbilt:"
 fontes:
   - nome: "ShamSports: salários do Lakers em 2026-27"
     url: "https://www.shamsports.com/salaries/los-angeles-lakers/"
@@ -15,6 +15,8 @@ fontes:
     url: "https://bleacherreport.com/articles/25537152-lakers-trade-deadline-targets-who-la-can-realistically-afford"
   - nome: "Bleacher Report: opções de pivô reserva (6/11), com informação de Jake Fischer sobre Jericho Sims"
     url: "https://bleacherreport.com/articles/25529913-lakers-top-backup-center-options-trade-market-amid-latest-nba-rumors"
+  - nome: "ShamSports: contratos de Hornets (Naz Reid) e Clippers (Brook Lopez)"
+    url: "https://www.shamsports.com/salaries/charlotte-hornets/"
   - nome: "ShamSports: contratos de Bucks, Magic, Pelicans, Bulls e Raptors"
     url: "https://www.shamsports.com/salaries/milwaukee-bucks/"
   - nome: "ShamSports: contratos de Wizards, Hawks, Hornets e Pacers (nomes do mercado de dispensas)"
@@ -22,7 +24,7 @@ fontes:
 rascunho: false
 ---
 
-O Lakers (23-6) briga pela ponta do Oeste, mas o próprio Rob Pelinka já disse que quer “reforçar” o que vê como ponto fraco antes do prazo de trocas, em **11 de fevereiro**. O ponto fraco é o pivô reserva, atrás de Walker Kessler, e falta também um ala-pivô. Esta análise propõe cinco trocas e, de bônus, cinco nomes do mercado de dispensas. Tudo são **hipóteses nossas**, não negociações reportadas.
+O Lakers (23-6) briga pela ponta do Oeste, mas a maior carência do elenco, segundo analistas e a própria torcida, é a posição de **pivô reserva**, atrás de Walker Kessler, e a de **ala-pivô**. O prazo de trocas termina em **11 de fevereiro**, e o gerente geral Rob Pelinka já disse que quer “reforçar” o que vê como ponto fraco. Esta análise propõe sete trocas, com Naz Reid e Brook Lopez, dois nomes sempre lembrados, e fecha com um bônus. Tudo são **hipóteses nossas**, não negociações reportadas.
 
 ## O que o Lakers tem para oferecer
 
@@ -70,11 +72,25 @@ Matkovic tem 6 pés e 10 polegadas (cerca de 2,08 m), é ala-pivô e arremessa d
 
 Entra na lista de alvos citada pelo Bleacher Report e quase não mexe na folha. A moeda é um jovem em vez de um veterano, e a escolha usada é a própria do Lakers.
 
+## Ideia 6: Naz Reid, o ala-pivô que a torcida pede (Hornets)
+
+**Lakers enviam:** Vanderbilt (US$ 12,4 milhões), Hardy (US$ 6 milhões), Looney (US$ 2,45 milhões) e uma segunda rodada.
+**Lakers recebem:** Reid (**US$ 23,3 milhões** em 2026-27, contrato até 2029-30, com opção do jogador no último ano).
+
+É a ideia mais cara. Segundo Brett Siegel, do ClutchPoints, o Lakers tem “forte interesse” em Reid, mas o Charlotte não sinalizou que o colocará à venda. Os três salários somam **US$ 20,85 milhões** e cobrem o de Reid, com a folha subindo só **US$ 2,4 milhões**. O problema é o contrato longo, com mais três temporadas depois desta.
+
+## Ideia 7: Brook Lopez, o pivô veterano (Clippers)
+
+**Lakers enviam:** Hardy (US$ 6 milhões), Thiero (US$ 2,15 milhões) e a segunda de 2033.
+**Lakers recebem:** Lopez (**US$ 9,2 milhões**, contrato que termina em 2026-27).
+
+Lopez é pivô de espaçamento e proteção de aro, e o contrato curto não compromete o futuro. A dificuldade é o destino: o Clippers é rival de cidade e também briga no Oeste, então não tem motivo óbvio para ajudar o Lakers.
+
 ## Qual escolher
 
-As cinco são **alternativas**, não pacotes. A de Sims é a mais viável: o preço já foi dito em público, e o salário cabe no teto. A de Bitadze, com Vanderbilt, é a mais ambiciosa. A de Jalen Smith poupa as picks.
+As sete são **alternativas**, não pacotes. A de Sims é a mais viável: o preço já foi dito em público, e o salário cabe no teto. A de Bitadze, com Vanderbilt, é a mais ambiciosa. A de Jalen Smith poupa as picks. Reid é o maior reforço, mas custa três peças e contrato longo; Lopez é o nome famoso mais barato.
 
-## Bônus: cinco nomes para o mercado de dispensas
+## Bônus: cinco nomes que podem ser dispensados depois do prazo
 
 Depois do prazo, times fora da briga podem dispensar veteranos com contrato expirando. Quem for dispensado até 1º de março ainda é elegível para os playoffs e pode assinar por um **contrato mínimo**, o caminho possível para o Lakers. Os cinco abaixo têm contrato que termina em 2026-27, segundo a ShamSports. **Nenhuma dispensa foi noticiada**: são palpites nossos.
 
