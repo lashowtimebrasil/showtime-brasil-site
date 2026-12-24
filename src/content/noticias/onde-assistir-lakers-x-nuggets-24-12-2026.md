@@ -4,7 +4,7 @@ titulo: "Onde assistir Lakers x Nuggets (24/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é à meia-noite de quinta (24), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-23T17:40:03-03:00
-atualizado: 2026-12-23T18:37:55-03:00
+atualizado: 2026-12-23T22:59:46-03:00
 foto: "jogo-401910184"
 legendaFoto: "Lakers x Nuggets: quinta, 24/12, à meia-noite de Brasília"
 tags: ["Lakers","Nuggets","Onde assistir"]
@@ -28,9 +28,7 @@ Nos Estados Unidos, passa em Prime Video, Spectrum Sports Net e Spectrum Sports 
 
 ## Desfalques e dúvidas
 
-**Lakers**
-
-- **Adou Thiero**: dúvida (contusão, rosto)
+**Lakers**: nenhum jogador na lista de lesões da ESPN.
 
 **Nuggets**
 
