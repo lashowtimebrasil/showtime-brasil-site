@@ -12,10 +12,10 @@ fontes:
     url: "https://www.espn.com/nba/story/_/id/50871337/lakers-luka-doncic-injures-right-quad-nuggets"
   - nome: "Lakers Nation: Luka Doncic injury update after leaving game against Nuggets"
     url: "https://lakersnation.com/lakers-injury-update-luka-doncic-leaves-game-against-nuggets-with-right-quad-contusion/"
-  - nome: "Dr. Evan Jeffries (@GameInjuryDoc) no X: análise do lance da lesão"
+  - nome: "Vídeo do lance da lesão, captado na transmissão do jogo (post no X)"
     url: "https://x.com/GameInjuryDoc/status/2135961028710264898/video/1"
-  - nome: "Perfil de Dave McMenamin (ESPN) no X, indicado na pauta"
-    url: "https://x.com/mcten"
+  - nome: "Dave McMenamin (ESPN) no X: exames de imagem não devem ser necessários"
+    url: "https://x.com/mcten/status/2135974203509936604"
 rascunho: false
 ---
 
@@ -27,7 +27,9 @@ Com o Nuggets na frente por **88 a 70**, no meio do terceiro quarto, Doncic part
 
 Segundo a ESPN, o time descreveu o problema como um “hematoma no quadríceps direito”. O site Lakers Nation relata que Doncic mostrou muita dor na hora e chegou a cair duas vezes antes de caminhar até o banco.
 
-O lance aparece em imagens captadas na transmissão do jogo. Evan Jeffries (@GameInjuryDoc), que se apresenta como especialista em lesões da NBA, comentou o vídeo e, para ele, as imagens mostram “puro contato joelho com joelho”, e a preocupação seria mais com uma contusão no joelho do que com uma lesão ligamentar grave. É uma leitura de quem viu o vídeo, não um diagnóstico do Lakers.
+Há vídeo do lance, com imagens captadas na transmissão do jogo.
+
+Segundo Dave McMenamin, da ESPN, que ouviu uma fonte familiarizada com a lesão, Doncic **não deve precisar de exames de imagem** para a contusão no quadríceps direito.
 
 Até sair, ele tinha **24 pontos, 2 rebotes e 8 assistências**. Os números finais do jogo não estavam fechados quando esta matéria foi escrita.
 
