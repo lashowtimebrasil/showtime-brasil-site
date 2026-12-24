@@ -4,6 +4,7 @@ titulo: "Luka Doncic sai com contusão no quadríceps contra o Nuggets; Natal vi
 autor: "Showtime Brasil"
 linhaFina: "O esloveno levou uma joelhada de Rui Hachimura no terceiro quarto e não voltou. O Lakers não divulgou prazo, e o jogo de Natal contra LeBron e o 76ers está em aberto."
 data: 2026-12-24T03:07:08-03:00
+manchete: 2026-12-24T03:09:57-03:00
 foto: "ajuste-8022683138-foto-1"
 legendaFoto: "Doncic caído na quadra, com a mão na perna direita, após o lance no terceiro quarto; o placar mostra Nuggets 88"
 tags: ["Lakers", "Luka Doncic", "Lesões", "Nuggets"]
