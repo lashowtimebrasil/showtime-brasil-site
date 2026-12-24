@@ -4,8 +4,8 @@ titulo: "Reaves e Ziaire Williams comentam a derrota; Redick só confirma a cont
 autor: "Showtime Brasil"
 linhaFina: "Após o 132 a 110 do Nuggets, o Lakers falou pouco: o técnico não deu detalhes da lesão de Luka, e os jogadores falaram em preocupação, bom humor do esloveno e “energia” que sumiu."
 data: 2026-12-24T03:43:00-03:00
-foto: "crypto-com-arena-interior-2024"
-legendaFoto: "Interior da Crypto.com Arena, onde o Lakers perdeu para o Nuggets por 132 a 110"
+foto: "ajuste-8023936605-foto-1"
+legendaFoto: "O técnico JJ Redick na entrevista coletiva após a derrota do Lakers para o Nuggets, na quarta-feira (23)."
 tags: ["Lakers", "Nuggets", "Luka Doncic", "Austin Reaves", "JJ Redick"]
 fontes:
   - nome: "Yahoo Sports (AP): Luka Doncic leaves Lakers' loss with quad contusion"
