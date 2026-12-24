@@ -109,6 +109,28 @@
     "fonte": "",
     "baixadaEm": "2026-12-24"
   },
+  "ajuste-8023587279-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8023587279-foto-1.jpg",
+    "largura": 625,
+    "altura": 320,
+    "credito": "Reprodução / Spectrum Sportsnet",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-24"
+  },
+  "ajuste-8023632767-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8023632767-foto-1.jpg",
+    "largura": 1200,
+    "altura": 628,
+    "credito": "Reprodução / Spectrum Sportsnet",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-24"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -495,5 +517,16 @@
     "licencaUrl": "",
     "fonte": "https://x.com/thebenroyer/status/2135083779165417904",
     "baixadaEm": "2026-12-21"
+  },
+  "tribunal-federal-los-angeles": {
+    "nome": "Edward R. Roybal Federal Building and Courthouse, Los Angeles",
+    "arquivo": "/fotos/tribunal-federal-los-angeles.jpg",
+    "largura": 1200,
+    "altura": 1600,
+    "credito": "Alexis Doine / Wikimedia Commons",
+    "licenca": "CC0",
+    "licencaUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Edward_R._Roybal_Federal_Building_and_United_States_Courthouse_(Los_Angeles).JPG",
+    "baixadaEm": "2026-12-24"
   }
 }
