@@ -1,11 +1,11 @@
 ---
 id: 1061
-titulo: "Contrato da TV do Lakers: US$ 2,6 milhões por jogo e regras para os narradores"
+titulo: "Contrato de TV do Lakers expõe bastidores das transmissões e regras para narradores"
 autor: "Showtime Brasil"
 linhaFina: "O acordo de 2011 com a Time Warner Cable, anexado ao processo da Charter, mostra quanto o Lakers recebe por jogo, quando pode rescindir e até o que os narradores não podem falar."
 data: 2026-12-24T14:25:00-03:00
-foto: "ajuste-8041060473-foto-1"
-legendaFoto: "Luka Doncic, com a camisa do Lakers, é entrevistado no set do programa “Backstage: Lakers”, da Spectrum SportsNet."
+foto: "ajuste-8041135711-foto-1"
+legendaFoto: "Luka Doncic, de camisa amarela do Lakers, sorri durante entrevista no set do programa “Backstage: Lakers”, da Spectrum SportsNet."
 tags: ["TV e direitos", "Bastidores", "Lakers"]
 fontes:
   - nome: "ESPN (Baxter Holmes): Charter e Spectrum SportsNet processam o Lakers por direitos de TV"
