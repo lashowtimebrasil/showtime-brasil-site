@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T03:50:26.606Z",
+  "atualizado": "2026-12-24T04:53:31.678Z",
   "temporada": "2026-27",
   "recorde": "23-6",
   "time": {
@@ -1850,9 +1850,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "8:09",
-      "detalheEn": "8:09 - 2nd",
+      "periodo": 3,
+      "relogio": "2:52",
+      "detalheEn": "2:52 - 3rd",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1867,20 +1867,20 @@
         "lideres": [
           {
             "categoria": "points",
-            "valor": "16",
+            "valor": "24",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "8",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
-            "jogador": "A. Reaves",
+            "valor": "4",
+            "jogador": "W. Kessler",
             "foto": null
           }
         ]

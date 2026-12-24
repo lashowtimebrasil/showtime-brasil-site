@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T03:50:26.656Z",
+  "atualizado": "2026-12-24T04:53:31.721Z",
   "oeste": [
     {
       "id": "24",
@@ -169,12 +169,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
       "semente": 11,
       "v": 15,
-      "d": 14,
-      "pct": ".517",
-      "atras": "9.5",
-      "sequencia": "W5",
+      "d": 15,
+      "pct": ".500",
+      "atras": "10",
+      "sequencia": "L1",
       "ultimos10": "6-4",
-      "casa": "7-8",
+      "casa": "7-9",
       "fora": "8-6"
     },
     {
@@ -394,14 +394,14 @@
       "nomeCompleto": "Indiana Pacers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
       "semente": 10,
-      "v": 12,
+      "v": 13,
       "d": 17,
-      "pct": ".414",
-      "atras": "9.5",
-      "sequencia": "L1",
-      "ultimos10": "6-4",
+      "pct": ".433",
+      "atras": "9",
+      "sequencia": "W1",
+      "ultimos10": "7-3",
       "casa": "6-7",
-      "fora": "6-9"
+      "fora": "7-9"
     },
     {
       "id": "28",
