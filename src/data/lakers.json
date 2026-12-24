@@ -1,7 +1,7 @@
 {
-  "atualizado": "2026-12-24T04:53:31.678Z",
+  "atualizado": "2026-12-24T05:50:22.986Z",
   "temporada": "2026-27",
-  "recorde": "23-6",
+  "recorde": "23-7",
   "time": {
     "id": "13",
     "sigla": "LAL",
@@ -1847,12 +1847,12 @@
     {
       "id": "401910184",
       "data": "2026-12-24T03:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "2:52",
-      "detalheEn": "2:52 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1860,8 +1860,8 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
-        "venceu": null,
+        "placar": 110,
+        "venceu": false,
         "parciais": [],
         "recorde": null,
         "lideres": [
@@ -1879,8 +1879,8 @@
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
-            "jogador": "W. Kessler",
+            "valor": "6",
+            "jogador": "S. Mamukelashvili",
             "foto": null
           }
         ]
@@ -1892,8 +1892,8 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
         "lado": "away",
-        "placar": null,
-        "venceu": null,
+        "placar": 132,
+        "venceu": true,
         "parciais": [],
         "recorde": null,
         "lideres": []
