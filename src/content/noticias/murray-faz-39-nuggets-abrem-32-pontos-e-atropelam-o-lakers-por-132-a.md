@@ -4,8 +4,8 @@ titulo: "Luka Doncic se machuca e Lakers é atropelado pelo Nuggets por 132 a 11
 autor: "Showtime Brasil"
 linhaFina: "Doncic saiu com contusão no quadríceps no terceiro quarto, e Denver, com 39 de Jamal Murray, abriu 32 pontos. O Lakers está em 23-7, e o Natal contra o 76ers é dúvida."
 data: 2026-12-24T03:19:00-03:00
-foto: "jamal-murray"
-legendaFoto: "Jamal Murray, do Nuggets, na linha do lance livre (foto de arquivo)"
+foto: "ajuste-8023402795-foto-1"
+legendaFoto: "Luka Doncic, com a camisa 77 do Lakers, deitado no banco e olhando para cima após se machucar, cercado por companheiros"
 tags: ["Lakers", "Resultado", "Nuggets", "Luka Doncic"]
 fontes:
   - nome: "ESPN: box score Nuggets 132 x 110 Lakers"
