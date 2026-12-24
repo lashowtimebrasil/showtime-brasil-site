@@ -87,6 +87,17 @@
     "fonte": "",
     "baixadaEm": "2026-12-23"
   },
+  "ajuste-8022683138-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8022683138-foto-1.jpg",
+    "largura": 1100,
+    "altura": 892,
+    "credito": "Reprodução / Prime Video",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-24"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -352,6 +363,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Deandre_Hunter_Donovan_Mitchell_Cavaliers_Jan_2026.jpg",
     "baixadaEm": "2026-12-21"
+  },
+  "luka-doncic-3": {
+    "nome": "Luka Dončić",
+    "arquivo": "/fotos/luka-doncic-3.jpg",
+    "largura": 1200,
+    "altura": 1855,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Luka_Doncic_Lakers_Jarrett_Allen_Donovan_Mitchell_Cavaliers_Jan_2026_(cropped).jpg",
+    "baixadaEm": "2026-12-24"
   },
   "mcmenamin-lakers-nuggets-reaves": {
     "nome": "Austin Reaves no jogo contra o Nuggets",
