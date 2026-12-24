@@ -1,8 +1,8 @@
 ---
 id: 1053
-titulo: "Murray faz 39, Nuggets abrem 32 pontos e atropelam o Lakers por 132 a 110"
+titulo: "Luka Doncic se machuca e Lakers é atropelado pelo Nuggets por 132 a 110"
 autor: "Showtime Brasil"
-linhaFina: "Sem Doncic na segunda etapa, o Lakers acertou 40% dos arremessos, perdeu 16 bolas e levou 22 bolas de três. Agora são 23-7 na temporada, e o Natal vem aí contra o 76ers."
+linhaFina: "Doncic saiu com contusão no quadríceps no terceiro quarto, e Denver, com 39 de Jamal Murray, abriu 32 pontos. O Lakers está em 23-7, e o Natal contra o 76ers é dúvida."
 data: 2026-12-24T03:19:00-03:00
 foto: "jamal-murray"
 legendaFoto: "Jamal Murray, do Nuggets, na linha do lance livre (foto de arquivo)"
@@ -17,7 +17,7 @@ fontes:
 rascunho: false
 ---
 
-O Lakers perdeu para o Denver Nuggets por **132 a 110**, na noite de quarta-feira (23), na Crypto.com Arena, e viu a campanha ir a **23-7**. Jamal Murray fez **39 pontos**, e o time de Denver chegou a abrir **32 pontos** de vantagem.
+Luka Doncic se machucou no meio do terceiro quarto, e o Lakers foi atropelado pelo Denver Nuggets por **132 a 110**, na noite de quarta-feira (23), na Crypto.com Arena. A campanha foi a **23-7**. Jamal Murray fez **39 pontos**, e Denver chegou a abrir **32 pontos** de vantagem.
 
 ## O jogo escapou antes do intervalo
 
