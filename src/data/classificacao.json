@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T05:50:23.010Z",
+  "atualizado": "2026-12-24T06:59:33.197Z",
   "oeste": [
     {
       "id": "24",
@@ -153,13 +153,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
       "semente": 10,
       "v": 15,
-      "d": 14,
-      "pct": ".517",
-      "atras": "9.5",
-      "sequencia": "L1",
-      "ultimos10": "5-5",
+      "d": 15,
+      "pct": ".500",
+      "atras": "10",
+      "sequencia": "L2",
+      "ultimos10": "4-6",
       "casa": "10-3",
-      "fora": "5-11"
+      "fora": "5-12"
     },
     {
       "id": "21",
@@ -216,13 +216,13 @@
       "nomeCompleto": "LA Clippers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
       "semente": 14,
-      "v": 5,
+      "v": 6,
       "d": 23,
-      "pct": ".179",
-      "atras": "19",
-      "sequencia": "L8",
-      "ultimos10": "1-9",
-      "casa": "4-9",
+      "pct": ".207",
+      "atras": "18.5",
+      "sequencia": "W1",
+      "ultimos10": "2-8",
+      "casa": "5-9",
       "fora": "1-14"
     },
     {

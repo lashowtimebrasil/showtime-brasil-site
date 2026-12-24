@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-24T05:50:23.037Z",
+  "atualizado": "2026-12-24T06:59:33.221Z",
   "dia": "2026-12-23",
   "jogos": [
     {
@@ -1441,12 +1441,12 @@
     {
       "id": "401910186",
       "data": "2026-12-24T03:30Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "3:27",
-      "detalheEn": "3:27 - 4th",
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "12",
         "sigla": "LAC",
@@ -1454,21 +1454,21 @@
         "nomeCompleto": "LA Clippers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "lado": "home",
-        "placar": 104,
-        "venceu": null,
+        "placar": 114,
+        "venceu": true,
         "parciais": [
           30,
           28,
           31,
-          15
+          25
         ],
-        "recorde": "5-23",
+        "recorde": "6-23",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "18",
-            "jogador": "M. Strus",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
+            "valor": "19",
+            "jogador": "A. Gordon",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
           },
           {
             "categoria": "rebounds",
@@ -1497,19 +1497,19 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "away",
-        "placar": 97,
-        "venceu": null,
+        "placar": 109,
+        "venceu": false,
         "parciais": [
           22,
           24,
           26,
-          25
+          37
         ],
-        "recorde": "15-14",
+        "recorde": "15-15",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "25",
+            "valor": "32",
             "jogador": "S. Curry",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
           },
@@ -1521,13 +1521,13 @@
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "8",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "25 PTS, 10 REB",
+            "valor": "32 PTS, 10 REB",
             "jogador": "S. Curry",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
           }
