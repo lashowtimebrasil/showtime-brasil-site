@@ -4,14 +4,16 @@ titulo: "Luka Doncic sai com contusão no quadríceps contra o Nuggets; Natal vi
 autor: "Showtime Brasil"
 linhaFina: "O esloveno levou uma joelhada de Rui Hachimura no terceiro quarto e não voltou. O Lakers não divulgou prazo, e o jogo de Natal contra LeBron e o 76ers está em aberto."
 data: 2026-12-24T02:51:00-03:00
-foto: "luka-doncic-3"
-legendaFoto: "Luka Doncic com a camisa do Lakers (foto de arquivo)"
+foto: "ajuste-8022683138-foto-1"
+legendaFoto: "Doncic caído na quadra, com a mão na perna direita, após o lance no terceiro quarto; o placar mostra Nuggets 88"
 tags: ["Lakers", "Luka Doncic", "Lesões", "Nuggets"]
 fontes:
   - nome: "ESPN (Ben Golliver): Lakers' Luka Doncic injures right quad against Nuggets"
     url: "https://www.espn.com/nba/story/_/id/50871337/lakers-luka-doncic-injures-right-quad-nuggets"
   - nome: "Lakers Nation: Luka Doncic injury update after leaving game against Nuggets"
     url: "https://lakersnation.com/lakers-injury-update-luka-doncic-leaves-game-against-nuggets-with-right-quad-contusion/"
+  - nome: "Dr. Evan Jeffries (@GameInjuryDoc) no X: vídeo do lance da lesão"
+    url: "https://x.com/GameInjuryDoc/status/2135961028710264898/video/1"
   - nome: "Perfil de Dave McMenamin (ESPN) no X, indicado na pauta"
     url: "https://x.com/mcten"
 rascunho: false
@@ -24,6 +26,8 @@ Luka Doncic saiu de quadra com uma **contusão no quadríceps direito** no terce
 Com o Nuggets na frente por **88 a 70**, no meio do terceiro quarto, Doncic partiu para a cesta e levou uma joelhada de Rui Hachimura, ex-Lakers, na perna direita. Ele caiu, recebeu dois lances livres, converteu os dois e foi para o vestiário. Pouco depois, o Lakers confirmou que ele não voltaria à partida.
 
 Segundo a ESPN, o time descreveu o problema como um “hematoma no quadríceps direito”. O site Lakers Nation relata que Doncic mostrou muita dor na hora e chegou a cair duas vezes antes de caminhar até o banco.
+
+O lance foi registrado em vídeo pelo perfil @GameInjuryDoc, do fisioterapeuta Evan Jeffries, que se apresenta como especialista em lesões da NBA. Para ele, as imagens mostram “puro contato joelho com joelho”, e a preocupação seria mais com uma contusão no joelho do que com uma lesão ligamentar grave. É uma leitura de quem viu o vídeo, não um diagnóstico do Lakers.
 
 Até sair, ele tinha **24 pontos, 2 rebotes e 8 assistências**. Os números finais do jogo não estavam fechados quando esta matéria foi escrita.
 
