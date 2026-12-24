@@ -4,8 +4,8 @@ titulo: "Spectrum SportsNet processa o Lakers para sair do contrato de US$ 200 m
 autor: "Showtime Brasil"
 linhaFina: "Em ação preventiva na Justiça federal, o canal pede que o juiz declare que não pode ser obrigado a operar depois desta temporada e que o Lakers não tem direito de cobrar a Charter."
 data: 2026-12-24T03:29:00-03:00
-foto: "ajuste-8023587279-foto-1"
-legendaFoto: "Apresentadores no estúdio do Access SportsNet Lakers, programa da Spectrum SportsNet, em frente à bancada com o logo do canal."
+foto: "ajuste-8023632767-foto-1"
+legendaFoto: "Estúdio do Access SportsNet, com o logo do Lakers na bancada e o da Spectrum SportsNet no telão."
 tags: ["TV e direitos", "Bastidores", "Lakers"]
 postX: "A Spectrum SportsNet processou o Lakers. O canal pede à Justiça federal que declare que não pode ser obrigado a operar depois desta temporada e que o time não tem direito de cobrar a Charter. O que se sabe:"
 fontes:
