@@ -4,8 +4,8 @@ titulo: "LeBron dá indireta na torcida do Lakers: “Senti falta desse tipo de 
 autor: "Showtime Brasil"
 linhaFina: "Em perfil da New Yorker, divulgado no dia do reencontro, o astro do 76ers compara a Filadélfia a L.A., onde “todo mundo é legal demais”, e soa como recado à Lakernation."
 data: 2026-12-25T16:03:00-03:00
-foto: "lebron-james-2"
-legendaFoto: "LeBron James com a camisa do Lakers, em foto de arquivo"
+foto: "ajuste-8074287806-foto-1"
+legendaFoto: "LeBron James, de costas e com a camisa 23 do Lakers, joga pó de magnésio para o alto diante da torcida."
 tags: ["Lakers", "LeBron James", "76ers", "Natal"]
 postX: "LeBron ao New Yorker, no dia de voltar a L.A.: “Eu senti falta desse tipo de torcida. Faz oito anos, cara.”"
 fontes:
