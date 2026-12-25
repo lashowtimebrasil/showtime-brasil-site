@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T00:57:04.848Z",
+  "atualizado": "2026-12-25T01:59:09.295Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -209,9 +209,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "36.0",
-            "jogador": "L. Doncic",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+            "valor": "25.1",
+            "jogador": "A. Reaves",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -221,15 +221,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "7.8",
-            "jogador": "L. Doncic",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+            "valor": "5.2",
+            "jogador": "A. Reaves",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           },
           {
             "categoria": "rating",
-            "valor": "36.0 PPG, 6.5 RPG, 7.8 APG, 1.7 SPG, 0.5 BPG",
-            "jogador": "L. Doncic",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
+            "valor": "25.1 PPG, 4.0 RPG, 5.2 APG, 1.0 SPG, 0.2 BPG",
+            "jogador": "A. Reaves",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           }
         ]
       },
