@@ -1,8 +1,8 @@
 ---
 id: 1067
-titulo: "LeBron diz ao New Yorker que sentiu falta de uma torcida como a da Filadélfia"
+titulo: "LeBron dá indireta na torcida do Lakers: “Senti falta desse tipo de torcida”"
 autor: "Showtime Brasil"
-linhaFina: "Em perfil da revista, divulgado no dia do reencontro com o Lakers, o astro do 76ers diz que L.A. “é diferente” e que lá todo mundo é “legal demais”."
+linhaFina: "Em perfil da New Yorker, divulgado no dia do reencontro, o astro do 76ers compara a Filadélfia a L.A., onde “todo mundo é legal demais”, e soa como recado à Lakernation."
 data: 2026-12-25T16:03:00-03:00
 foto: "lebron-james-2"
 legendaFoto: "LeBron James com a camisa do Lakers, em foto de arquivo"
@@ -16,9 +16,9 @@ fontes:
 rascunho: false
 ---
 
-LeBron James disse à revista The New Yorker que sentiu falta de uma torcida como a do 76ers durante os anos em Los Angeles. Os trechos do perfil, escrito por Reeves Wiedeman, foram divulgados no X por Michael Luo, editor-executivo da revista, na sexta, 25 de dezembro, dia em que LeBron volta a Los Angeles para enfrentar o Lakers.
+LeBron James deu uma indireta na torcida do Lakers ao falar com a revista The New Yorker: disse que sentiu falta de uma torcida como a do 76ers durante os anos em Los Angeles. Ele não cita o Lakers pelo nome, mas a comparação com L.A. é clara. Os trechos do perfil, escrito por Reeves Wiedeman, foram divulgados no X por Michael Luo, editor-executivo da revista, na sexta, 25 de dezembro, dia em que LeBron volta a Los Angeles para enfrentar o Lakers.
 
-## “Eu senti falta desse tipo de torcida”
+## A indireta: “Eu senti falta desse tipo de torcida”
 
 Segundo o perfil, o repórter encontrou LeBron num corredor do ginásio, depois de um jogo, com amigos, o agente Rich Paul e uma equipe de filmagem que o acompanha para um documentário ainda não revelado.
 
@@ -26,9 +26,9 @@ Segundo o perfil, o repórter encontrou LeBron num corredor do ginásio, depois 
 >
 > — LeBron James
 
-A revista lê a fala como uma referência ao tempo em que ele jogou diante de uma plateia de Hollywood “muitas vezes sonolenta”. A descrição é do repórter, não de LeBron.
+A revista lê a fala como uma referência ao tempo em que ele jogou diante de uma plateia de Hollywood “muitas vezes sonolenta”. A descrição é do repórter, não de LeBron. Ler a fala como recado ao torcedor do Lakers é interpretação: ele não acusa ninguém.
 
-## “Foi divertido em L.A., mas é diferente”
+## “Foi divertido em L.A., mas é diferente”: o tom do recado
 
 Rich Paul disse que o jogo confirmou as conversas que os dois tiveram no verão sobre onde LeBron jogaria depois. Segundo o agente, quando falavam de Filadélfia, havia uma só palavra: “appreciation”, algo como “apreço”. LeBron disse que ia falar justamente isso.
 
