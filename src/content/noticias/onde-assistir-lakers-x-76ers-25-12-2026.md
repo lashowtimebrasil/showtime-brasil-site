@@ -4,6 +4,7 @@ titulo: "Onde assistir Lakers x 76ers (25/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é às 19h de sexta (25), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-25T08:00:56-03:00
+atualizado: 2026-12-25T13:42:36-03:00
 foto: "jogo-401909099"
 legendaFoto: "Lakers x 76ers: sexta, 25/12, às 19h de Brasília"
 tags: ["Lakers","76ers","Onde assistir"]
@@ -33,9 +34,9 @@ Nos Estados Unidos, passa em ABC e ESPN.
 
 **76ers**
 
+- **Joel Embiid**: fora (entorse, tornozelo)
 - **Adem Bona**: dúvida (dores, posterior da coxa)
 - **LeBron James**: dúvida (costas)
-- **Joel Embiid**: fora (entorse, tornozelo)
 - **Ariel Hukporti**: fora (cirurgia, tendão de Aquiles)
 
 A lista pode mudar até perto da bola ao alto.
