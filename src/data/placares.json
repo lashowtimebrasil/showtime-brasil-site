@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T20:38:10.533Z",
+  "atualizado": "2026-12-25T21:37:08.138Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -9,7 +9,7 @@
       "status": "STATUS_FINAL",
       "concluido": true,
       "periodo": 4,
-      "relogio": "0.0",
+      "relogio": "12:00",
       "detalheEn": "Final",
       "casa": {
         "id": "18",
@@ -110,9 +110,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "4:13",
-      "detalheEn": "4:13 - 2nd",
+      "periodo": 4,
+      "relogio": "11:51",
+      "detalheEn": "11:51 - 4th",
       "casa": {
         "id": "2",
         "sigla": "BOS",
@@ -120,35 +120,37 @@
         "nomeCompleto": "Boston Celtics",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
         "lado": "home",
-        "placar": 51,
+        "placar": 93,
         "venceu": null,
         "parciais": [
           33,
-          18
+          27,
+          33,
+          0
         ],
         "recorde": "22-8",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "13",
+            "valor": "30",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
-            "jogador": "J. Tatum",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+            "valor": "9",
+            "jogador": "N. Queta",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "9",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
             "categoria": "rating",
-            "valor": "13 PTS",
+            "valor": "30 PTS, 9 AST, 3 STL",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           }
@@ -161,35 +163,37 @@
         "nomeCompleto": "Miami Heat",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "lado": "away",
-        "placar": 38,
+        "placar": 59,
         "venceu": null,
         "parciais": [
           24,
-          14
+          17,
+          18,
+          0
         ],
         "recorde": "20-10",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "10",
+            "valor": "21",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
-            "jogador": "B. Adebayo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+            "valor": "7",
+            "jogador": "G. Antetokounmpo",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           },
           {
             "categoria": "assists",
-            "valor": "3",
+            "valor": "4",
             "jogador": "R. Conwell",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png"
           },
           {
             "categoria": "rating",
-            "valor": "10 PTS",
+            "valor": "21 PTS, 7 REB",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           }
