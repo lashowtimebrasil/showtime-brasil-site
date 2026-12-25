@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T22:39:39.003Z",
+  "atualizado": "2026-12-25T23:34:36.903Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -210,11 +210,11 @@
       "id": "401909099",
       "data": "2026-12-25T22:00Z",
       "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_HALFTIME",
       "concluido": false,
-      "periodo": 1,
-      "relogio": "2:43",
-      "detalheEn": "2:43 - 1st",
+      "periodo": 2,
+      "relogio": "0.0",
+      "detalheEn": "Halftime",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -222,34 +222,35 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
         "lado": "home",
-        "placar": 32,
+        "placar": 61,
         "venceu": null,
         "parciais": [
-          32
+          39,
+          22
         ],
         "recorde": "23-7",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "13",
+            "valor": "16",
             "jogador": "Q. Grimes",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
+            "valor": "13",
             "jogador": "W. Kessler",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
           },
           {
             "categoria": "assists",
-            "valor": "3",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+            "valor": "4",
+            "jogador": "Q. Grimes",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
           },
           {
             "categoria": "rating",
-            "valor": "13 PTS",
+            "valor": "16 PTS",
             "jogador": "Q. Grimes",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
           }
@@ -262,36 +263,37 @@
         "nomeCompleto": "Philadelphia 76ers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
         "lado": "away",
-        "placar": 18,
+        "placar": 63,
         "venceu": null,
         "parciais": [
-          18
+          26,
+          37
         ],
         "recorde": "19-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "8",
+            "valor": "19",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
+            "valor": "5",
             "jogador": "L. James",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
           },
           {
             "categoria": "assists",
-            "valor": "1",
-            "jogador": "J. Brown",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png"
+            "valor": "4",
+            "jogador": "L. James",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
           },
           {
             "categoria": "rating",
-            "valor": "8 PTS",
-            "jogador": "T. Maxey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
+            "valor": "14 PTS",
+            "jogador": "L. James",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
           }
         ]
       },
