@@ -175,6 +175,28 @@
     "fonte": "",
     "baixadaEm": "2026-12-25"
   },
+  "ajuste-8074287806-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8074287806-foto-1.jpg",
+    "largura": 640,
+    "altura": 427,
+    "credito": "Reprodução / NBA.com",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-25"
+  },
+  "ajuste-8074446285-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8074446285-foto-1.jpg",
+    "largura": 640,
+    "altura": 427,
+    "credito": "Reprodução / NBA.com",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-25"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -406,6 +428,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:LeBron_James_(51959977144)_(cropped2).jpg",
     "baixadaEm": "2026-12-20"
+  },
+  "lebron-james-2": {
+    "nome": "LeBron James",
+    "arquivo": "/fotos/lebron-james-2.jpg",
+    "largura": 657,
+    "altura": 724,
+    "credito": "All-Pro Reels / Wikimedia Commons",
+    "licenca": "CC BY-SA 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:LeBron_James_Lakers_(cropped).jpg",
+    "baixadaEm": "2026-12-25"
   },
   "luka-6-purple": {
     "nome": "Jordan Luka 6 “Purple”",
