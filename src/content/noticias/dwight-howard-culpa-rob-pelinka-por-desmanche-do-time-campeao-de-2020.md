@@ -31,7 +31,7 @@ A resposta veio com risadas, mas o recado ficou claro: para o pivô, a responsab
 
 O Lakers de 2020 foi campeão na bolha de Orlando e conquistou o 17º título da franquia. O time fechou a série final com vitória por **106 a 93** no Jogo 6, em 11 de outubro de 2020. Antes da paralisação de março, a campanha era de **49 vitórias e 14 derrotas**.
 
-Na offseason seguinte, o grupo mudou bastante. Segundo o Lakers On SI, o time trocou Danny Green e JaVale McGee e perdeu Howard, Rajon Rondo e Avery Bradley na agência livre.
+Na offseason seguinte, o grupo mudou bastante. O time trocou Danny Green e JaVale McGee e perdeu Howard, Rajon Rondo e Avery Bradley na agência livre.
 
 ## O papel dos pivôs
 
