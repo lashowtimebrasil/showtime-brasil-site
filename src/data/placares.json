@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T21:37:08.138Z",
+  "atualizado": "2026-12-25T22:39:39.003Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -107,12 +107,12 @@
     {
       "id": "401909098",
       "data": "2026-12-25T19:30Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "11:51",
-      "detalheEn": "11:51 - 4th",
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "2",
         "sigla": "BOS",
@@ -120,15 +120,15 @@
         "nomeCompleto": "Boston Celtics",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
         "lado": "home",
-        "placar": 93,
-        "venceu": null,
+        "placar": 131,
+        "venceu": true,
         "parciais": [
           33,
           27,
           33,
-          0
+          38
         ],
-        "recorde": "22-8",
+        "recorde": "23-8",
         "lideres": [
           {
             "categoria": "points",
@@ -150,7 +150,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "30 PTS, 9 AST, 3 STL",
+            "valor": "30 PTS, 9 AST, 4 STL",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           }
@@ -163,15 +163,15 @@
         "nomeCompleto": "Miami Heat",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "lado": "away",
-        "placar": 59,
-        "venceu": null,
+        "placar": 85,
+        "venceu": false,
         "parciais": [
           24,
           17,
           18,
-          0
+          26
         ],
-        "recorde": "20-10",
+        "recorde": "20-11",
         "lideres": [
           {
             "categoria": "points",
@@ -188,8 +188,8 @@
           {
             "categoria": "assists",
             "valor": "4",
-            "jogador": "R. Conwell",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png"
+            "jogador": "D. Smith",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066993.png"
           },
           {
             "categoria": "rating",
@@ -209,12 +209,12 @@
     {
       "id": "401909099",
       "data": "2026-12-25T22:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/25 - 5:00 PM EST",
+      "periodo": 1,
+      "relogio": "2:43",
+      "detalheEn": "2:43 - 1st",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -222,34 +222,36 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 32,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          32
+        ],
         "recorde": "23-7",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "25.1",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+            "categoria": "points",
+            "valor": "13",
+            "jogador": "Q. Grimes",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "11.2",
+            "categoria": "rebounds",
+            "valor": "3",
             "jogador": "W. Kessler",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.2",
+            "categoria": "assists",
+            "valor": "3",
             "jogador": "A. Reaves",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           },
           {
             "categoria": "rating",
-            "valor": "25.1 PPG, 4.0 RPG, 5.2 APG, 1.0 SPG, 0.2 BPG",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
+            "valor": "13 PTS",
+            "jogador": "Q. Grimes",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397014.png"
           }
         ]
       },
@@ -260,32 +262,34 @@
         "nomeCompleto": "Philadelphia 76ers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 18,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          18
+        ],
         "recorde": "19-11",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "24.0",
+            "categoria": "points",
+            "valor": "8",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "6.4",
+            "categoria": "rebounds",
+            "valor": "3",
             "jogador": "L. James",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.5",
-            "jogador": "L. James",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "J. Brown",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png"
           },
           {
             "categoria": "rating",
-            "valor": "24.0 PPG, 3.3 RPG, 5.1 APG, 1.1 SPG, 0.6 BPG",
+            "valor": "8 PTS",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           }
