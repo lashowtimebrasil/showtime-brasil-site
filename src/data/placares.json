@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-25T19:41:52.860Z",
+  "atualizado": "2026-12-25T20:38:10.533Z",
   "dia": "2026-12-25",
   "jogos": [
     {
       "id": "401909097",
       "data": "2026-12-25T17:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "23.6",
-      "detalheEn": "23.6 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "18",
         "sigla": "NY",
@@ -18,19 +18,19 @@
         "nomeCompleto": "New York Knicks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
         "lado": "home",
-        "placar": 84,
-        "venceu": null,
+        "placar": 91,
+        "venceu": false,
         "parciais": [
           18,
           24,
           19,
-          23
+          30
         ],
-        "recorde": "15-15",
+        "recorde": "15-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "28",
+            "valor": "32",
             "jogador": "J. Brunson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
           },
@@ -48,7 +48,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "28 PTS, 7 REB",
+            "valor": "32 PTS, 7 REB",
             "jogador": "J. Brunson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
           }
@@ -61,25 +61,25 @@
         "nomeCompleto": "San Antonio Spurs",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "lado": "away",
-        "placar": 89,
-        "venceu": null,
+        "placar": 93,
+        "venceu": true,
         "parciais": [
           21,
           33,
           14,
-          21
+          25
         ],
-        "recorde": "26-6",
+        "recorde": "27-6",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "39",
+            "valor": "41",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "12",
+            "valor": "13",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
@@ -91,7 +91,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "39 PTS, 12 REB",
+            "valor": "41 PTS, 13 REB",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           }
@@ -107,12 +107,12 @@
     {
       "id": "401909098",
       "data": "2026-12-25T19:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/25 - 2:30 PM EST",
+      "periodo": 2,
+      "relogio": "4:13",
+      "detalheEn": "4:13 - 2nd",
       "casa": {
         "id": "2",
         "sigla": "BOS",
@@ -120,32 +120,35 @@
         "nomeCompleto": "Boston Celtics",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 51,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          33,
+          18
+        ],
         "recorde": "22-8",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "27.7",
+            "categoria": "points",
+            "valor": "13",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.6",
-            "jogador": "N. Queta",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png"
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "J. Tatum",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.8",
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
             "categoria": "rating",
-            "valor": "27.7 PPG, 7.1 RPG, 6.8 APG, 1.0 SPG, 0.6 BPG",
+            "valor": "13 PTS",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           }
@@ -158,32 +161,35 @@
         "nomeCompleto": "Miami Heat",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 38,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24,
+          14
+        ],
         "recorde": "20-10",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "27.4",
+            "categoria": "points",
+            "valor": "10",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "12.6",
-            "jogador": "G. Antetokounmpo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "B. Adebayo",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "8.9",
-            "jogador": "D. Mitchell",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png"
+            "categoria": "assists",
+            "valor": "3",
+            "jogador": "R. Conwell",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107157.png"
           },
           {
             "categoria": "rating",
-            "valor": "27.4 PPG, 12.6 RPG, 5.2 APG, 1.0 SPG, 1.4 BPG",
+            "valor": "10 PTS",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           }
