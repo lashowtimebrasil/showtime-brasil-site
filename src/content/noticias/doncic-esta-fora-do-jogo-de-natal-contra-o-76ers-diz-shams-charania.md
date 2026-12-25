@@ -4,8 +4,8 @@ titulo: "Doncic está fora do jogo de Natal contra o 76ers, diz Shams Charania"
 autor: "Showtime Brasil"
 linhaFina: "Segundo o insider da ESPN, a contusão no quadríceps direito tira o esloveno da partida desta sexta (25), às 19h, que marca o reencontro com LeBron James."
 data: 2026-12-24T22:21:00-03:00
-foto: "luka-doncic-4"
-legendaFoto: "Luka Doncic com a camisa do Lakers, em jogo contra o Cavaliers, em janeiro de 2026"
+foto: "ajuste-8052097948-foto-1"
+legendaFoto: "Luka Doncic, com a camisa amarela do Lakers, domina a bola e olha para a quadra durante a partida"
 tags: ["Lakers", "Luka Doncic", "Lesões", "76ers"]
 fontes:
   - nome: "Shams Charania (ESPN) no X: Doncic fora no Natal"
