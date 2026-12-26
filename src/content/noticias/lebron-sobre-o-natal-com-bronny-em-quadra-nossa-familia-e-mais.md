@@ -1,46 +1,40 @@
 ---
 id: 1073
-titulo: "LeBron sobre o Natal com Bronny em quadra: “Nossa família é mais importante”"
+titulo: "Redick após duas derrotas seguidas: “Claramente, temos que melhorar em algumas áreas”"
 autor: "Showtime Brasil"
-linhaFina: "Após marcar Bronny na vitória do 76ers por 126 a 104, LeBron disse que o jogo “é o jogo”, mas que a família vale mais. Redick já havia dito que a saída dele foi sem atrito."
+linhaFina: "Depois de perder por 126 a 104 para o 76ers no Natal, o técnico do Lakers pediu autocrítica ao elenco, falou em “ajustes” e disse que a comissão técnica fará o mesmo."
 data: 2026-12-25T22:39:00-03:00
-foto: "lebron-james-2"
-legendaFoto: "LeBron James com a camisa do Lakers, em foto de arquivo. Na noite de Natal, voltou a Los Angeles pelo 76ers."
-tags: ["Lakers", "LeBron James", "Bronny James", "76ers", "Pós-jogo"]
+foto: "ajuste-8081649369-foto-1"
+legendaFoto: "Posts do repórter Benjamin Royer com as falas de JJ Redick após a segunda derrota seguida do Lakers."
+tags: ["Lakers", "JJ Redick", "76ers", "Pós-jogo"]
 fontes:
-  - nome: "ClutchPoints: LeBron James’ message for Bronny immediately after 76ers-Lakers Christmas game"
-    url: "https://clutchpoints.com/nba/philadelphia-76ers/76ers-news-lebron-james-message-bronny-immediately-christmas-game"
-  - nome: "ESPN/AP: LeBron James leads 76ers past Lakers 126-104"
-    url: "https://www.espn.com/nba/game/_/gameId/401909099"
-  - nome: "Yahoo Sports: JJ Redick opens up about LeBron James’ exit"
-    url: "https://sports.yahoo.com/nba/articles/jj-redick-opens-lebron-james-223055963.html"
+  - nome: "Benjamin Royer (@thebenroyer) no X: falas de JJ Redick após as derrotas seguidas"
+    url: "https://x.com/thebenroyer"
 rascunho: false
 ---
 
-Depois de marcar o filho Bronny nos minutos finais da vitória do 76ers por **126 a 104** sobre o Lakers, na noite de Natal, LeBron James falou da família e não do jogo. Foi o primeiro confronto de pai e filho em quadra na história da NBA.
+Depois da segunda derrota seguida, a de **126 a 104** para o 76ers na noite de Natal, o técnico JJ Redick disse que o Lakers precisa melhorar e que ele e a comissão técnica vão fazer a parte deles. As falas foram publicadas no X pelo repórter Benjamin Royer.
 
-## O que LeBron disse
+## O que Redick disse
 
-A fala é reproduzida pelo ClutchPoints, de Matty Breisch. LeBron começou pelo momento, sem achar a palavra certa:
+Royer perguntou ao técnico sobre o caminho daqui para frente depois das derrotas em dias seguidos. Redick respondeu que já há tendências visíveis no elenco:
 
-> Não quero nem dizer que é um sonho que se realizou. Mas ver meu filho jogando o jogo que ama no mais alto nível, e a gente dividindo a quadra de novo num dia tão especial, com a mãe, a avó, o irmão e a irmã dele... Estamos todos aqui. A gente passa o Natal junto.
+> Sinto que, na maior parte do tempo, todo mundo teve oportunidades. Dá para ver algumas tendências agora, de quem está jogando bem, de quem não está jogando bem, e talvez a gente tenha que fazer alguns ajustes aí.
 >
-> — LeBron James
+> — JJ Redick
 
-Ele fechou com uma frase que resume o tom:
+## “Vamos todos nos perguntar”
 
-> O jogo é o jogo, mas nossa família é mais importante do que qualquer coisa que a gente possa fazer nesta quadra. Estamos muito orgulhosos dele. E foi ótimo.
+Em outro post, Royer reproduziu a parte em que Redick fala de autocrítica. O técnico disse que cobra isso dos jogadores e que vai aplicar a si mesmo:
+
+> Todos nós vamos nos perguntar: “o que a gente precisa fazer melhor?”. É isso que eu peço aos caras. Minha comissão técnica e eu vamos fazer o mesmo.
 >
-> — LeBron James
+> — JJ Redick
 
-## O lance em quadra
+E completou: “Claramente, temos que melhorar em algumas áreas.”
 
-Segundo a AP, LeBron voltou à quadra, com o jogo decidido, para pegar algumas posses contra Bronny, e pai e filho chegaram a se marcar, para a alegria da torcida. Bronny teve **seis minutos** e fez **7 pontos**, com 3 de 3 nos arremessos. LeBron terminou com **24 pontos e 12 rebotes**, no seu 21º jogo de Natal, um recorde.
+## O que vem pela frente
 
-## A recepção e o clima antes do jogo
-
-LeBron foi recebido com aplausos misturados a algumas vaias desde o aquecimento, e o Lakers exibiu um vídeo de homenagem antes da bola subir. Antes do jogo, JJ Redick disse que não houve “nada de amargo” na saída de LeBron, em declaração publicada pelo Yahoo Sports.
-
-O Lakers, sem Luka Doncic, perdeu a segunda partida seguida pela primeira vez na temporada. O time volta à quadra no domingo, 27 de dezembro, às 23h de Brasília, contra o Memphis Grizzlies.
+Redick não citou nomes, mas falou em “ajustes” ligados a quem rende e a quem não rende. O Lakers jogou sem Luka Doncic na derrota de Natal e volta à quadra no domingo, 27 de dezembro, às 23h de Brasília, contra o Memphis Grizzlies.
 
 Para o resumo do jogo, veja [a matéria sobre a derrota de 22 pontos](/n/1071/).
