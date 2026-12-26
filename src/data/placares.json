@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T04:46:11.761Z",
+  "atualizado": "2026-12-26T06:52:11.868Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -413,12 +413,12 @@
     {
       "id": "401909101",
       "data": "2026-12-26T03:30Z",
-      "estado": "in",
-      "status": "STATUS_HALFTIME",
-      "concluido": false,
-      "periodo": 2,
-      "relogio": "0.0",
-      "detalheEn": "Halftime",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -426,35 +426,37 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 59,
-        "venceu": null,
+        "placar": 108,
+        "venceu": false,
         "parciais": [
           30,
-          29
+          29,
+          25,
+          24
         ],
-        "recorde": "15-15",
+        "recorde": "15-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "11",
-            "jogador": "B. Podziemski",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
+            "valor": "23",
+            "jogador": "S. Curry",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
-            "jogador": "A. Horford",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3213.png"
+            "valor": "7",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "8",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "7 PTS",
+            "valor": "15 PTS, 7 REB, 8 AST",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
@@ -467,35 +469,37 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "away",
-        "placar": 55,
-        "venceu": null,
+        "placar": 116,
+        "venceu": true,
         "parciais": [
           24,
-          31
+          31,
+          37,
+          24
         ],
-        "recorde": "16-12",
+        "recorde": "17-12",
         "lideres": [
           {
             "categoria": "points",
+            "valor": "27",
+            "jogador": "J. Murray",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
+          },
+          {
+            "categoria": "rebounds",
             "valor": "14",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "6",
-            "jogador": "N. Jokic",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
-          },
-          {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "14",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS, 6 REB",
+            "valor": "22 PTS, 14 REB, 14 AST, 3 STL",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           }
