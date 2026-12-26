@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T21:31:33.711Z",
+  "atualizado": "2026-12-26T22:33:25.621Z",
   "dia": "2026-12-26",
   "jogos": [
     {
@@ -111,9 +111,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "10.9",
-      "detalheEn": "10.9 - 2nd",
+      "periodo": 4,
+      "relogio": "5:40",
+      "detalheEn": "5:40 - 4th",
       "casa": {
         "id": "1",
         "sigla": "ATL",
@@ -121,37 +121,39 @@
         "nomeCompleto": "Atlanta Hawks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
         "lado": "home",
-        "placar": 66,
+        "placar": 103,
         "venceu": null,
         "parciais": [
           37,
-          29
+          29,
+          23,
+          14
         ],
         "recorde": "18-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "15",
-            "jogador": "D. Daniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+            "valor": "27",
+            "jogador": "O. Okongwu",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "8",
+            "valor": "11",
             "jogador": "D. Daniels",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "8",
             "jogador": "K. Flemings",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
           },
           {
             "categoria": "rating",
-            "valor": "15 PTS, 8 REB",
-            "jogador": "D. Daniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+            "valor": "27 PTS, 7 REB",
+            "jogador": "O. Okongwu",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
           }
         ]
       },
@@ -162,37 +164,39 @@
         "nomeCompleto": "Charlotte Hornets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
         "lado": "away",
-        "placar": 62,
+        "placar": 100,
         "venceu": null,
         "parciais": [
           36,
-          26
+          26,
+          30,
+          8
         ],
         "recorde": "11-18",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "14",
-            "jogador": "D. Schroder",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "5",
-            "jogador": "H. Steinbach",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5281370.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "3",
+            "valor": "23",
             "jogador": "N. Reid",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
           },
           {
+            "categoria": "rebounds",
+            "valor": "7",
+            "jogador": "N. Reid",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "B. Miller",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
+          },
+          {
             "categoria": "rating",
-            "valor": "14 PTS",
-            "jogador": "D. Schroder",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
+            "valor": "23 PTS, 7 REB",
+            "jogador": "N. Reid",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
           }
         ]
       },
@@ -206,12 +210,12 @@
     {
       "id": "401910189",
       "data": "2026-12-26T22:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/26 - 5:00 PM EST",
+      "periodo": 1,
+      "relogio": "2:28",
+      "detalheEn": "2:28 - 1st",
       "casa": {
         "id": "26",
         "sigla": "UTAH",
@@ -219,34 +223,36 @@
         "nomeCompleto": "Utah Jazz",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 11,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          11
+        ],
         "recorde": "8-23",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "20.3",
-            "jogador": "K. George",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+            "categoria": "points",
+            "valor": "3",
+            "jogador": "J. Okogie",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065663.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "6.3",
-            "jogador": "J. Hayes",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397077.png"
+            "categoria": "rebounds",
+            "valor": "2",
+            "jogador": "A. Bailey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.0",
-            "jogador": "K. George",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "A. Bailey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
           },
           {
             "categoria": "rating",
-            "valor": "20.3 PPG, 3.8 RPG, 7.0 APG, 1.1 SPG, 0.2 BPG",
-            "jogador": "K. George",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
+            "valor": "2 PTS",
+            "jogador": "A. Bailey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4873138.png"
           }
         ]
       },
@@ -257,34 +263,36 @@
         "nomeCompleto": "Indiana Pacers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 24,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24
+        ],
         "recorde": "13-17",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "21.9",
-            "jogador": "P. Siakam",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+            "categoria": "points",
+            "valor": "6",
+            "jogador": "J. Furphy",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5157066.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "10.2",
+            "categoria": "rebounds",
+            "valor": "5",
             "jogador": "I. Zubac",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.6",
+            "categoria": "assists",
+            "valor": "2",
             "jogador": "A. Nembhard",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
           },
           {
             "categoria": "rating",
-            "valor": "21.9 PPG, 5.4 RPG, 3.3 APG, 0.8 SPG, 0.3 BPG",
-            "jogador": "P. Siakam",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+            "valor": "6 PTS",
+            "jogador": "J. Furphy",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5157066.png"
           }
         ]
       },
