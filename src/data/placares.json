@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T03:43:58.365Z",
+  "atualizado": "2026-12-26T04:46:11.761Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -315,7 +315,7 @@
       "status": "STATUS_FINAL",
       "concluido": true,
       "periodo": 4,
-      "relogio": "0.0",
+      "relogio": "12:00",
       "detalheEn": "Final",
       "casa": {
         "id": "16",
@@ -413,12 +413,12 @@
     {
       "id": "401909101",
       "data": "2026-12-26T03:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_HALFTIME",
       "concluido": false,
-      "periodo": 0,
+      "periodo": 2,
       "relogio": "0.0",
-      "detalheEn": "12/25 - 10:30 PM EST",
+      "detalheEn": "Halftime",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -426,34 +426,37 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 59,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          30,
+          29
+        ],
         "recorde": "15-15",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "18.3",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "categoria": "points",
+            "valor": "11",
+            "jogador": "B. Podziemski",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4709138.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.2",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "categoria": "rebounds",
+            "valor": "5",
+            "jogador": "A. Horford",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3213.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.0",
-            "jogador": "D. Green",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png"
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "29.1 PPG, 3.9 RPG, 4.1 APG, 0.8 SPG, 0.2 BPG",
-            "jogador": "S. Curry",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+            "valor": "7 PTS",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
         ]
       },
@@ -464,32 +467,35 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 55,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24,
+          31
+        ],
         "recorde": "16-12",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "26.1",
-            "jogador": "J. Murray",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
-          },
-          {
-            "categoria": "reboundsPerGame",
-            "valor": "10.0",
+            "categoria": "points",
+            "valor": "14",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "8.9",
+            "categoria": "rebounds",
+            "valor": "6",
+            "jogador": "N. Jokic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "rating",
-            "valor": "23.3 PPG, 10.0 RPG, 8.9 APG, 1.5 SPG, 0.8 BPG",
+            "valor": "14 PTS, 6 REB",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           }
