@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-26T17:31:06.605Z",
+  "atualizado": "2026-12-26T19:36:37.638Z",
   "dia": "2026-12-26",
   "jogos": [
     {
       "id": "401910187",
       "data": "2026-12-26T18:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/26 - 1:00 PM EST",
+      "periodo": 3,
+      "relogio": "10:12",
+      "detalheEn": "10:12 - 3rd",
       "casa": {
         "id": "27",
         "sigla": "WSH",
@@ -18,34 +18,38 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 72,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          36,
+          28,
+          8
+        ],
         "recorde": "11-20",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "17.3",
-            "jogador": "T. Young",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+            "categoria": "points",
+            "valor": "22",
+            "jogador": "A. Sarr",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.3",
-            "jogador": "A. Dybantsa",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+            "categoria": "rebounds",
+            "valor": "7",
+            "jogador": "A. Sarr",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "8.9",
+            "categoria": "assists",
+            "valor": "7",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "17.3 PPG, 2.6 RPG, 8.9 APG, 1.1 SPG, 0.2 BPG",
-            "jogador": "T. Young",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
+            "valor": "22 PTS, 7 REB",
+            "jogador": "A. Sarr",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
           }
         ]
       },
@@ -56,34 +60,38 @@
         "nomeCompleto": "Portland Trail Blazers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 60,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          22,
+          34,
+          4
+        ],
         "recorde": "17-13",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "23.4",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "categoria": "points",
+            "valor": "17",
+            "jogador": "J. Morant",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "10.7",
+            "categoria": "rebounds",
+            "valor": "7",
             "jogador": "D. Clingan",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.4",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "categoria": "assists",
+            "valor": "5",
+            "jogador": "J. Morant",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           },
           {
             "categoria": "rating",
-            "valor": "23.4 PPG, 7.5 RPG, 6.4 APG, 1.1 SPG, 0.5 BPG",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "valor": "17 PTS",
+            "jogador": "J. Morant",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           }
         ]
       },
