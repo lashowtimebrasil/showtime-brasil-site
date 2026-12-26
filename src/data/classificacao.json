@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-25T22:39:38.926Z",
+  "atualizado": "2026-12-26T00:56:22.708Z",
   "oeste": [
     {
       "id": "24",
@@ -25,12 +25,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
       "semente": 2,
       "v": 23,
-      "d": 7,
-      "pct": ".767",
-      "atras": "2.5",
-      "sequencia": "L1",
+      "d": 8,
+      "pct": ".742",
+      "atras": "3",
+      "sequencia": "L2",
       "ultimos10": "7-3",
-      "casa": "10-4",
+      "casa": "10-5",
       "fora": "13-3"
     },
     {
@@ -260,12 +260,28 @@
       "fora": "10-6"
     },
     {
+      "id": "20",
+      "sigla": "PHI",
+      "nome": "76ers",
+      "nomeCompleto": "Philadelphia 76ers",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+      "semente": 2,
+      "v": 20,
+      "d": 11,
+      "pct": ".645",
+      "atras": "3",
+      "sequencia": "W1",
+      "ultimos10": "4-6",
+      "casa": "11-6",
+      "fora": "9-5"
+    },
+    {
       "id": "14",
       "sigla": "MIA",
       "nome": "Heat",
       "nomeCompleto": "Miami Heat",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
-      "semente": 2,
+      "semente": 3,
       "v": 20,
       "d": 11,
       "pct": ".645",
@@ -274,22 +290,6 @@
       "ultimos10": "6-4",
       "casa": "13-4",
       "fora": "7-7"
-    },
-    {
-      "id": "20",
-      "sigla": "PHI",
-      "nome": "76ers",
-      "nomeCompleto": "Philadelphia 76ers",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
-      "semente": 3,
-      "v": 19,
-      "d": 11,
-      "pct": ".633",
-      "atras": "3.5",
-      "sequencia": "L2",
-      "ultimos10": "3-7",
-      "casa": "11-6",
-      "fora": "8-5"
     },
     {
       "id": "1",
