@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T02:45:58.627Z",
+  "atualizado": "2026-12-26T03:43:58.365Z",
   "dia": "2026-12-25",
   "jogos": [
     {
@@ -311,12 +311,12 @@
     {
       "id": "401909100",
       "data": "2026-12-26T01:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "2:50",
-      "detalheEn": "2:50 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "16",
         "sigla": "MIN",
@@ -324,38 +324,39 @@
         "nomeCompleto": "Minnesota Timberwolves",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
         "lado": "home",
-        "placar": 72,
-        "venceu": null,
+        "placar": 107,
+        "venceu": false,
         "parciais": [
           35,
           21,
-          16
+          22,
+          29
         ],
-        "recorde": "21-10",
+        "recorde": "21-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "15",
+            "valor": "22",
             "jogador": "J. McDaniels",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "11",
+            "valor": "13",
             "jogador": "R. Gobert",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "5",
             "jogador": "R. Gobert",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           },
           {
             "categoria": "rating",
-            "valor": "12 PTS",
-            "jogador": "A. Dosunmu",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+            "valor": "22 PTS",
+            "jogador": "J. McDaniels",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           }
         ]
       },
@@ -366,36 +367,37 @@
         "nomeCompleto": "Oklahoma City Thunder",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "lado": "away",
-        "placar": 77,
-        "venceu": null,
+        "placar": 114,
+        "venceu": true,
         "parciais": [
           26,
           26,
-          25
+          28,
+          34
         ],
-        "recorde": "16-14",
+        "recorde": "17-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "27",
+            "valor": "38",
             "jogador": "S. Gilgeous-Alexander",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
+            "valor": "10",
             "jogador": "A. Mara",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "7",
             "jogador": "S. Gilgeous-Alexander",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
           },
           {
             "categoria": "rating",
-            "valor": "27 PTS, 6 AST",
+            "valor": "38 PTS, 7 AST, 3 STL, 3 BLK",
             "jogador": "S. Gilgeous-Alexander",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png"
           }
