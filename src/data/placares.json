@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T16:36:29.120Z",
+  "atualizado": "2026-12-26T17:31:06.605Z",
   "dia": "2026-12-26",
   "jogos": [
     {
@@ -25,15 +25,15 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "24.3",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "17.3",
+            "jogador": "T. Young",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "11.3",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "7.3",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           },
           {
             "categoria": "assistsPerGame",
@@ -43,9 +43,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "24.3 PPG, 11.3 RPG, 2.5 APG, 1.2 SPG, 1.6 BPG",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "17.3 PPG, 2.6 RPG, 8.9 APG, 1.1 SPG, 0.2 BPG",
+            "jogador": "T. Young",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           }
         ]
       },
