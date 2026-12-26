@@ -1,35 +1,35 @@
 ---
 id: 1073
-titulo: "Redick após duas derrotas seguidas: “Claramente, temos que melhorar em algumas áreas”"
+titulo: "Redick após 2ª derrota seguida do Lakers: “Isso cai sobre mim”; Kessler: “Estamos apanhando”"
 autor: "Showtime Brasil"
-linhaFina: "Depois de perder por 126 a 104 para o 76ers no Natal, Redick e o pivô Walker Kessler falaram em autocrítica: “isso cai sobre mim”, disse o técnico; “estamos apanhando”, disse o jogador."
+linhaFina: "Na coletiva depois da derrota por 126 a 104 para o 76ers no Natal, o técnico assumiu a culpa pela defesa de transição e o pivô disse que o time está “envergonhado”."
 data: 2026-12-25T22:39:00-03:00
 foto: "ajuste-8081649369-foto-1"
-legendaFoto: "Posts do repórter Benjamin Royer com as falas de JJ Redick após a segunda derrota seguida do Lakers."
+legendaFoto: "Falas de JJ Redick na coletiva após a segunda derrota seguida do Lakers."
 tags: ["Lakers", "JJ Redick", "Walker Kessler", "76ers", "Pós-jogo"]
 fontes:
-  - nome: "Benjamin Royer (Orange County Register) no X: falas de Redick e Kessler após as derrotas seguidas"
+  - nome: "Coletiva pós-jogo do Lakers: falas de Redick e Kessler após 76ers 126 x 104"
     url: "https://x.com/thebenroyer"
 rascunho: false
 ---
 
-Depois da segunda derrota seguida, a de **126 a 104** para o 76ers na noite de Natal, o técnico JJ Redick e o pivô Walker Kessler falaram em autocrítica. Foi a primeira vez nesta temporada que o Lakers (**23-8**) perdeu dois jogos consecutivos. As falas foram publicadas no X por Benjamin Royer, que cobre o Lakers para o Orange County Register.
+Depois de perder por **126 a 104** para o 76ers na noite de Natal, o Lakers (**23-8**) chegou à segunda derrota seguida, a primeira sequência assim na temporada. Na coletiva pós-jogo, o técnico JJ Redick e o pivô Walker Kessler falaram em autocrítica. Veja o que cada um disse.
 
 ## Redick: “Isso cai sobre mim”
 
-Royer perguntou ao técnico sobre o caminho daqui para frente depois das derrotas em dias seguidos. Redick respondeu que já há tendências visíveis no elenco:
+Sobre o caminho daqui para frente, o técnico afirmou que já dá para ver tendências no elenco:
 
 > Sinto que, na maior parte do tempo, todo mundo teve oportunidades. Dá para ver algumas tendências agora, de quem está jogando bem, de quem não está jogando bem, e talvez a gente tenha que fazer alguns ajustes aí.
 >
 > — JJ Redick
 
-Em outro post, o repórter reproduziu a parte da autocrítica. O técnico disse que cobra isso dos jogadores e que vai aplicar a si mesmo:
+Ele disse que cobra dos jogadores uma reflexão e que a comissão técnica fará o mesmo:
 
 > Todos nós vamos nos perguntar: “o que a gente precisa fazer melhor?”. É isso que eu peço aos caras. Minha comissão técnica e eu vamos fazer o mesmo.
 >
 > — JJ Redick
 
-E completou: “Claramente, temos que melhorar em algumas áreas.”
+E resumiu: “Claramente, temos que melhorar em algumas áreas.”
 
 ## Defesa de transição e minutos sem Kessler
 
@@ -39,17 +39,17 @@ Redick apontou um problema específico: a defesa na transição. Segundo ele, o 
 >
 > — JJ Redick
 
-Sobre os minutos em que Kessler está no banco, o técnico foi curto: “Sim, não foram bons ali.” Royer já tinha notado, durante o jogo, que os Sixers atacaram com facilidade nesses minutos.
+Sobre os minutos com Kessler no banco, o técnico foi curto: “Sim, não foram bons ali.”
 
 ## Kessler: “Estamos apanhando”
 
-Royer também perguntou a Kessler o que não está dando certo nos dois últimos jogos. A resposta do pivô foi direta:
+Perguntado sobre o que não está dando certo nos dois últimos jogos, o pivô foi direto:
 
 > Estamos apanhando. No fim das contas, é vergonhoso como jogamos nesses dois últimos jogos.
 >
 > — Walker Kessler
 
-Em outro post, o pivô falou sobre como virar a página. Royer perguntou sobre sentir a “dor” de duas derrotas seguidas:
+Sobre como virar a página, ele disse que o desconforto faz parte, mas precisa ser superado:
 
 > Não é bom se sentir envergonhado. Mas você tem que superar. Grandes times superam coisas assim e não deixam a situação desandar.
 >
