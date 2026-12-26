@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T06:52:11.830Z",
+  "atualizado": "2026-12-26T21:31:33.639Z",
   "oeste": [
     {
       "id": "24",
@@ -121,13 +121,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
       "semente": 8,
       "v": 17,
-      "d": 13,
-      "pct": ".567",
-      "atras": "8.5",
-      "sequencia": "L2",
+      "d": 14,
+      "pct": ".548",
+      "atras": "9",
+      "sequencia": "L3",
       "ultimos10": "3-7",
       "casa": "7-6",
-      "fora": "10-7"
+      "fora": "10-8"
     },
     {
       "id": "25",
@@ -436,12 +436,28 @@
       "fora": "3-9"
     },
     {
+      "id": "27",
+      "sigla": "WSH",
+      "nome": "Wizards",
+      "nomeCompleto": "Washington Wizards",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+      "semente": 13,
+      "v": 12,
+      "d": 20,
+      "pct": ".375",
+      "atras": "11.5",
+      "sequencia": "W1",
+      "ultimos10": "5-5",
+      "casa": "7-9",
+      "fora": "5-11"
+    },
+    {
       "id": "17",
       "sigla": "BKN",
       "nome": "Nets",
       "nomeCompleto": "Brooklyn Nets",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
-      "semente": 13,
+      "semente": 14,
       "v": 11,
       "d": 19,
       "pct": ".367",
@@ -450,22 +466,6 @@
       "ultimos10": "6-4",
       "casa": "4-11",
       "fora": "7-8"
-    },
-    {
-      "id": "27",
-      "sigla": "WSH",
-      "nome": "Wizards",
-      "nomeCompleto": "Washington Wizards",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
-      "semente": 14,
-      "v": 11,
-      "d": 20,
-      "pct": ".355",
-      "atras": "12",
-      "sequencia": "L1",
-      "ultimos10": "4-6",
-      "casa": "6-9",
-      "fora": "5-11"
     },
     {
       "id": "15",
