@@ -4,8 +4,8 @@ titulo: "Redick após 2ª derrota seguida do Lakers: “Isso cai sobre mim”; K
 autor: "Showtime Brasil"
 linhaFina: "Na coletiva depois da derrota por 126 a 104 para o 76ers no Natal, o técnico assumiu a culpa pela defesa de transição e o pivô disse que o time está “envergonhado”."
 data: 2026-12-25T22:39:00-03:00
-foto: "ajuste-8081649369-foto-1"
-legendaFoto: "Falas de JJ Redick na coletiva após a segunda derrota seguida do Lakers."
+foto: "ajuste-8081979552-foto-1"
+legendaFoto: "Walker Kessler, cabisbaixo, durante a coletiva de imprensa após a derrota do Lakers para o 76ers."
 tags: ["Lakers", "JJ Redick", "Walker Kessler", "76ers", "Pós-jogo"]
 fontes:
   - nome: "Coletiva pós-jogo do Lakers: falas de Redick e Kessler após 76ers 126 x 104"
