@@ -1,6 +1,6 @@
 ---
 id: 1071
-titulo: "Sem Doncic, Lakers perde de 22 para o 76ers no Natal após segundo tempo sem criação"
+titulo: "Lakers perde de 22 pontos para o 76ers no Natal, no retorno de LeBron James a Los Angeles"
 autor: "Showtime Brasil"
 linhaFina: "O Lakers abriu 13 pontos no primeiro quarto, mas fez só 43 pontos na etapa final, errou 18 passes e viu o 76ers correr para 126 a 104 na crypto.com Arena."
 data: 2026-12-25T22:04:00-03:00
