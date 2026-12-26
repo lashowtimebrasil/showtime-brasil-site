@@ -4,8 +4,8 @@ titulo: "Lakers perde de 22 pontos para o 76ers no Natal, no retorno de LeBron J
 autor: "Showtime Brasil"
 linhaFina: "O Lakers abriu 13 pontos no primeiro quarto, mas fez só 43 pontos na etapa final, errou 18 passes e viu o 76ers correr para 126 a 104 na crypto.com Arena."
 data: 2026-12-25T22:04:00-03:00
-foto: "austin-reaves-2"
-legendaFoto: "Austin Reaves, que fez 25 pontos mas errou seis passes na derrota do Lakers para o 76ers"
+foto: "ajuste-8081052418-foto-1"
+legendaFoto: "LeBron James, de camisa azul do 76ers, posiciona-se entre Austin Reaves (15) e outro jogador do Lakers durante o jogo de Natal."
 tags: ["Lakers", "76ers", "Austin Reaves", "Natal", "Pós-jogo"]
 fontes:
   - nome: "ESPN: boxscore de Lakers x 76ers"
@@ -51,7 +51,7 @@ Walker Kessler pegou **15 rebotes**, com 4 tocos, mas fez só 7 pontos. Matisse 
 
 Do outro lado, LeBron James fez **24 pontos e 12 rebotes** no seu 21º jogo de Natal, um recorde, e voltou a Los Angeles com a camisa do 76ers. Tyrese Maxey foi o cestinha, com **29 pontos**, e VJ Edgecombe fez 21.
 
-Segundo a ESPN, LeBron chegou a marcar Bronny James, que entrou em quadra por seis minutos e fez **7 pontos**, com 3 de 3 nos arremessos.
+LeBron chegou a marcar Bronny James, que entrou em quadra por seis minutos e fez **7 pontos**, com 3 de 3 nos arremessos.
 
 ## O que vem a seguir
 
