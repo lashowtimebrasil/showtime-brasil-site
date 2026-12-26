@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T21:31:33.639Z",
+  "atualizado": "2026-12-26T23:30:05.882Z",
   "oeste": [
     {
       "id": "24",
@@ -299,12 +299,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
       "semente": 4,
       "v": 18,
-      "d": 11,
-      "pct": ".621",
-      "atras": "4",
-      "sequencia": "W1",
+      "d": 12,
+      "pct": ".600",
+      "atras": "4.5",
+      "sequencia": "L1",
       "ultimos10": "5-5",
-      "casa": "8-6",
+      "casa": "8-7",
       "fora": "10-5"
     },
     {
@@ -426,14 +426,14 @@
       "nomeCompleto": "Charlotte Hornets",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
       "semente": 12,
-      "v": 11,
+      "v": 12,
       "d": 18,
-      "pct": ".379",
-      "atras": "11",
-      "sequencia": "W2",
-      "ultimos10": "6-4",
+      "pct": ".400",
+      "atras": "10.5",
+      "sequencia": "W3",
+      "ultimos10": "7-3",
       "casa": "8-9",
-      "fora": "3-9"
+      "fora": "4-9"
     },
     {
       "id": "27",
