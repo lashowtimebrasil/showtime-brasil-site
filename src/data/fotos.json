@@ -197,6 +197,17 @@
     "fonte": "",
     "baixadaEm": "2026-12-25"
   },
+  "ajuste-8081052418-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8081052418-foto-1.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "credito": "Reprodução / NBA.com",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-26"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -207,6 +218,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_(51959765431)_(cropped).jpg",
     "baixadaEm": "2026-12-20"
+  },
+  "austin-reaves-2": {
+    "nome": "Austin Reaves",
+    "arquivo": "/fotos/austin-reaves-2.jpg",
+    "largura": 558,
+    "altura": 816,
+    "credito": "ReaganHoang10 / Wikimedia Commons",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_2023.jpg",
+    "baixadaEm": "2026-12-26"
   },
   "austin-reaves-coast-to-coast": {
     "nome": "Austin Reaves em entrevista",
