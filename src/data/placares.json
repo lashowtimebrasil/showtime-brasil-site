@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-26T19:36:37.638Z",
+  "atualizado": "2026-12-26T20:33:28.466Z",
   "dia": "2026-12-26",
   "jogos": [
     {
       "id": "401910187",
       "data": "2026-12-26T18:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "10:12",
-      "detalheEn": "10:12 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "27",
         "sigla": "WSH",
@@ -18,36 +18,37 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "home",
-        "placar": 72,
-        "venceu": null,
+        "placar": 123,
+        "venceu": true,
         "parciais": [
           36,
           28,
-          8
+          31,
+          28
         ],
-        "recorde": "11-20",
+        "recorde": "12-20",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "22",
-            "jogador": "A. Sarr",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
+            "valor": "25",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "11",
             "jogador": "A. Sarr",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "10",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "22 PTS, 7 REB",
+            "valor": "24 PTS, 11 REB, 3 STL, 4 BLK",
             "jogador": "A. Sarr",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5160992.png"
           }
@@ -60,36 +61,37 @@
         "nomeCompleto": "Portland Trail Blazers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
         "lado": "away",
-        "placar": 60,
-        "venceu": null,
+        "placar": 113,
+        "venceu": false,
         "parciais": [
           22,
           34,
-          4
+          28,
+          29
         ],
-        "recorde": "17-13",
+        "recorde": "17-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "17",
+            "valor": "35",
             "jogador": "J. Morant",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "14",
             "jogador": "D. Clingan",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "9",
             "jogador": "J. Morant",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           },
           {
             "categoria": "rating",
-            "valor": "17 PTS",
+            "valor": "35 PTS, 7 REB, 9 AST",
             "jogador": "J. Morant",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           }
