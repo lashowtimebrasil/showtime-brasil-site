@@ -4,6 +4,7 @@ titulo: "Onde assistir Lakers x Grizzlies (27/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é às 23h de domingo (27), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-27T08:00:55-03:00
+atualizado: 2026-12-27T08:38:58-03:00
 foto: "jogo-401910206"
 legendaFoto: "Lakers x Grizzlies: domingo, 27/12, às 23h de Brasília"
 tags: ["Lakers","Grizzlies","Onde assistir"]
@@ -50,9 +51,9 @@ Nos últimos cinco jogos, o Lakers venceu 3 e o Grizzlies venceu 3.
 
 | Média por jogo | Lakers | Grizzlies |
 | --- | --- | --- |
-| Pontos | Luka Doncic (36,0) | Cedric Coward (17,9) |
+| Pontos | Luka Doncic (36,0) | Cedric Coward (17,8) |
 | Rebotes | Walker Kessler (11,3) | Cedric Coward (7,8) |
-| Assistências | Luka Doncic (7,8) | Cam Spencer (6,1) |
+| Assistências | Luka Doncic (7,8) | Cam Spencer (6,2) |
 
 No último jogo, o Lakers começou com Austin Reaves, Quentin Grimes, Matisse Thybulle, Walker Kessler e Jake LaRavia. A escalação só é confirmada perto do início da partida.
 
