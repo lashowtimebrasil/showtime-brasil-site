@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-27T18:40:40.259Z",
+  "atualizado": "2026-12-27T21:33:24.593Z",
   "dia": "2026-12-27",
   "jogos": [
     {
       "id": "401910195",
       "data": "2026-12-27T20:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/27 - 3:30 PM EST",
+      "periodo": 2,
+      "relogio": "4:17",
+      "detalheEn": "4:17 - 2nd",
       "casa": {
         "id": "10",
         "sigla": "HOU",
@@ -18,32 +18,35 @@
         "nomeCompleto": "Houston Rockets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 48,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          27,
+          21
+        ],
         "recorde": "22-8",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "22.5",
+            "categoria": "points",
+            "valor": "20",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "8.9",
+            "categoria": "rebounds",
+            "valor": "6",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.4",
-            "jogador": "A. Sengun",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "F. VanVleet",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png"
           },
           {
             "categoria": "rating",
-            "valor": "22.5 PPG, 8.9 RPG, 7.4 APG, 0.9 SPG, 0.8 BPG",
+            "valor": "20 PTS, 6 REB",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           }
@@ -56,34 +59,37 @@
         "nomeCompleto": "Oklahoma City Thunder",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 45,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          31,
+          14
+        ],
         "recorde": "17-14",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "16.0",
-            "jogador": "J. McCain",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
-          },
-          {
-            "categoria": "reboundsPerGame",
-            "valor": "7.8",
+            "categoria": "points",
+            "valor": "9",
             "jogador": "A. Mara",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "2.2",
-            "jogador": "A. Mara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
+            "categoria": "rebounds",
+            "valor": "3",
+            "jogador": "K. Williams",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "B. Stirtz",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
           },
           {
             "categoria": "rating",
-            "valor": "11.8 PPG, 7.8 RPG, 2.2 APG, 0.4 SPG, 1.7 BPG",
-            "jogador": "A. Mara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
+            "valor": "6 PTS",
+            "jogador": "B. Stirtz",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
           }
         ]
       },
@@ -801,9 +807,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "21.9",
-            "jogador": "P. Siakam",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+            "valor": "13.2",
+            "jogador": "K. Oubre Jr.",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -819,9 +825,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "21.9 PPG, 5.4 RPG, 3.5 APG, 0.8 SPG, 0.4 BPG",
-            "jogador": "P. Siakam",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png"
+            "valor": "12.0 PPG, 10.3 RPG, 1.8 APG, 0.2 SPG, 0.5 BPG",
+            "jogador": "I. Zubac",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
           }
         ]
       },
@@ -947,9 +953,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "18.9",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "13.2",
+            "jogador": "B. Lopez",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -959,15 +965,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "6.8",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "2.7",
+            "jogador": "M. Strus",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
           },
           {
             "categoria": "rating",
-            "valor": "18.9 PPG, 2.0 RPG, 6.8 APG, 0.8 SPG, 0.2 BPG",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "13.2 PPG, 4.9 RPG, 1.6 APG, 0.6 SPG, 0.9 BPG",
+            "jogador": "B. Lopez",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           }
         ]
       },
@@ -991,15 +997,15 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "6.6",
-            "jogador": "L. James",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+            "valor": "5.6",
+            "jogador": "V. Edgecombe",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png"
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "6.5",
-            "jogador": "L. James",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+            "valor": "5.0",
+            "jogador": "T. Maxey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
             "categoria": "rating",
