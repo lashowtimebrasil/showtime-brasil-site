@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T21:33:24.593Z",
+  "atualizado": "2026-12-27T22:36:44.804Z",
   "dia": "2026-12-27",
   "jogos": [
     {
@@ -8,9 +8,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "4:17",
-      "detalheEn": "4:17 - 2nd",
+      "periodo": 4,
+      "relogio": "8:45",
+      "detalheEn": "8:45 - 4th",
       "casa": {
         "id": "10",
         "sigla": "HOU",
@@ -18,35 +18,37 @@
         "nomeCompleto": "Houston Rockets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
         "lado": "home",
-        "placar": 48,
+        "placar": 82,
         "venceu": null,
         "parciais": [
           27,
-          21
+          33,
+          19,
+          3
         ],
         "recorde": "22-8",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "20",
+            "valor": "29",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
+            "valor": "16",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "5",
             "jogador": "F. VanVleet",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png"
           },
           {
             "categoria": "rating",
-            "valor": "20 PTS, 6 REB",
+            "valor": "29 PTS, 16 REB",
             "jogador": "A. Sengun",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
           }
@@ -59,35 +61,37 @@
         "nomeCompleto": "Oklahoma City Thunder",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
         "lado": "away",
-        "placar": 45,
+        "placar": 91,
         "venceu": null,
         "parciais": [
           31,
-          14
+          25,
+          32,
+          3
         ],
         "recorde": "17-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "9",
+            "valor": "20",
+            "jogador": "N. Topic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5159925.png"
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "6",
             "jogador": "A. Mara",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5174983.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "3",
-            "jogador": "K. Williams",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3133626.png"
-          },
-          {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "7",
             "jogador": "B. Stirtz",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
           },
           {
             "categoria": "rating",
-            "valor": "6 PTS",
+            "valor": "16 PTS, 7 AST",
             "jogador": "B. Stirtz",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
           }
