@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T04:49:43.712Z",
+  "atualizado": "2026-12-27T05:43:15.265Z",
   "dia": "2026-12-26",
   "jogos": [
     {
@@ -725,11 +725,11 @@
       "id": "401910194",
       "data": "2026-12-27T03:30Z",
       "estado": "in",
-      "status": "STATUS_HALFTIME",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "0.0",
-      "detalheEn": "Halftime",
+      "periodo": 4,
+      "relogio": "6:04",
+      "detalheEn": "6:04 - 4th",
       "casa": {
         "id": "12",
         "sigla": "LAC",
@@ -737,37 +737,39 @@
         "nomeCompleto": "LA Clippers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "lado": "home",
-        "placar": 47,
+        "placar": 85,
         "venceu": null,
         "parciais": [
           19,
-          28
+          28,
+          31,
+          7
         ],
         "recorde": "6-23",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "13",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+            "valor": "19",
+            "jogador": "B. Ingram",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
-            "jogador": "A. Gordon",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
+            "valor": "10",
+            "jogador": "B. Miller",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5075626.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "5",
             "jogador": "J. Pickett",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4398390.png"
           },
           {
             "categoria": "rating",
-            "valor": "13 PTS",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
+            "valor": "10 PTS, 10 REB",
+            "jogador": "B. Miller",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5075626.png"
           }
         ]
       },
@@ -778,35 +780,37 @@
         "nomeCompleto": "Memphis Grizzlies",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
         "lado": "away",
-        "placar": 68,
+        "placar": 108,
         "venceu": null,
         "parciais": [
           32,
-          36
+          36,
+          31,
+          9
         ],
         "recorde": "21-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "12",
-            "jogador": "C. Coward",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+            "valor": "20",
+            "jogador": "C. Spencer",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
+            "valor": "5",
             "jogador": "C. Coward",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "11",
             "jogador": "C. Spencer",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
           },
           {
             "categoria": "rating",
-            "valor": "12 PTS",
+            "valor": "20 PTS, 11 AST, 3 STL",
             "jogador": "C. Spencer",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
           }
