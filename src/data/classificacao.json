@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T23:30:05.882Z",
+  "atualizado": "2026-12-27T00:55:45.948Z",
   "oeste": [
     {
       "id": "24",
@@ -178,28 +178,12 @@
       "fora": "5-12"
     },
     {
-      "id": "26",
-      "sigla": "UTAH",
-      "nome": "Jazz",
-      "nomeCompleto": "Utah Jazz",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-      "semente": 12,
-      "v": 8,
-      "d": 23,
-      "pct": ".258",
-      "atras": "18",
-      "sequencia": "W1",
-      "ultimos10": "4-6",
-      "casa": "3-12",
-      "fora": "5-11"
-    },
-    {
       "id": "3",
       "sigla": "NO",
       "nome": "Pelicans",
       "nomeCompleto": "New Orleans Pelicans",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-      "semente": 13,
+      "semente": 12,
       "v": 8,
       "d": 24,
       "pct": ".250",
@@ -208,6 +192,22 @@
       "ultimos10": "1-9",
       "casa": "4-15",
       "fora": "4-9"
+    },
+    {
+      "id": "26",
+      "sigla": "UTAH",
+      "nome": "Jazz",
+      "nomeCompleto": "Utah Jazz",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+      "semente": 13,
+      "v": 8,
+      "d": 24,
+      "pct": ".250",
+      "atras": "18.5",
+      "sequencia": "L1",
+      "ultimos10": "3-7",
+      "casa": "3-13",
+      "fora": "5-11"
     },
     {
       "id": "12",
@@ -372,12 +372,28 @@
       "fora": "5-9"
     },
     {
+      "id": "11",
+      "sigla": "IND",
+      "nome": "Pacers",
+      "nomeCompleto": "Indiana Pacers",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+      "semente": 9,
+      "v": 14,
+      "d": 17,
+      "pct": ".452",
+      "atras": "9",
+      "sequencia": "W2",
+      "ultimos10": "7-3",
+      "casa": "6-7",
+      "fora": "8-9"
+    },
+    {
       "id": "4",
       "sigla": "CHI",
       "nome": "Bulls",
       "nomeCompleto": "Chicago Bulls",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
-      "semente": 9,
+      "semente": 10,
       "v": 13,
       "d": 17,
       "pct": ".433",
@@ -386,22 +402,6 @@
       "ultimos10": "5-5",
       "casa": "6-9",
       "fora": "7-8"
-    },
-    {
-      "id": "11",
-      "sigla": "IND",
-      "nome": "Pacers",
-      "nomeCompleto": "Indiana Pacers",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
-      "semente": 10,
-      "v": 13,
-      "d": 17,
-      "pct": ".433",
-      "atras": "9.5",
-      "sequencia": "W1",
-      "ultimos10": "7-3",
-      "casa": "6-7",
-      "fora": "7-9"
     },
     {
       "id": "28",
