@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T16:36:38.770Z",
+  "atualizado": "2026-12-27T18:40:40.259Z",
   "dia": "2026-12-27",
   "jogos": [
     {
@@ -254,9 +254,9 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "10.2",
-            "jogador": "M. Diabate",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
+            "valor": "5.4",
+            "jogador": "R. Kalkbrenner",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4576060.png"
           },
           {
             "categoria": "assistsPerGame",
@@ -266,9 +266,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "17.7 PPG, 8.7 RPG, 2.6 APG, 0.9 SPG, 0.6 BPG",
-            "jogador": "N. Reid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+            "valor": "19.5 PPG, 4.6 RPG, 3.1 APG, 0.9 SPG, 0.6 BPG",
+            "jogador": "B. Miller",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           }
         ]
       },
@@ -670,15 +670,15 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "31.9",
-            "jogador": "V. Wembanyama",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+            "valor": "18.8",
+            "jogador": "D. Harper",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "12.7",
-            "jogador": "V. Wembanyama",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+            "valor": "5.1",
+            "jogador": "S. Castle",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
           },
           {
             "categoria": "assistsPerGame",
@@ -688,9 +688,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "31.9 PPG, 12.7 RPG, 2.9 APG, 1.4 SPG, 3.6 BPG",
-            "jogador": "V. Wembanyama",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+            "valor": "17.4 PPG, 5.1 RPG, 6.9 APG, 1.2 SPG, 0.5 BPG",
+            "jogador": "S. Castle",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
           }
         ]
       },
