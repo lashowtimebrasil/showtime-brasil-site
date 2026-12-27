@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T06:52:00.681Z",
+  "atualizado": "2026-12-27T23:31:38.492Z",
   "oeste": [
     {
       "id": "24",
@@ -41,12 +41,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
       "semente": 3,
       "v": 22,
-      "d": 8,
-      "pct": ".733",
-      "atras": "3.5",
-      "sequencia": "W1",
-      "ultimos10": "7-3",
-      "casa": "14-2",
+      "d": 9,
+      "pct": ".710",
+      "atras": "4",
+      "sequencia": "L1",
+      "ultimos10": "6-4",
+      "casa": "14-3",
       "fora": "8-6"
     },
     {
@@ -114,12 +114,28 @@
       "fora": "11-6"
     },
     {
+      "id": "25",
+      "sigla": "OKC",
+      "nome": "Thunder",
+      "nomeCompleto": "Oklahoma City Thunder",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+      "semente": 8,
+      "v": 18,
+      "d": 14,
+      "pct": ".563",
+      "atras": "8.5",
+      "sequencia": "W3",
+      "ultimos10": "7-3",
+      "casa": "8-5",
+      "fora": "10-9"
+    },
+    {
       "id": "22",
       "sigla": "POR",
       "nome": "Trail Blazers",
       "nomeCompleto": "Portland Trail Blazers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
-      "semente": 8,
+      "semente": 9,
       "v": 17,
       "d": 14,
       "pct": ".548",
@@ -128,22 +144,6 @@
       "ultimos10": "3-7",
       "casa": "7-6",
       "fora": "10-8"
-    },
-    {
-      "id": "25",
-      "sigla": "OKC",
-      "nome": "Thunder",
-      "nomeCompleto": "Oklahoma City Thunder",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
-      "semente": 9,
-      "v": 17,
-      "d": 14,
-      "pct": ".548",
-      "atras": "9",
-      "sequencia": "W2",
-      "ultimos10": "6-4",
-      "casa": "8-5",
-      "fora": "9-9"
     },
     {
       "id": "9",
