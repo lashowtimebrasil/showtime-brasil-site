@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T00:55:45.948Z",
+  "atualizado": "2026-12-27T01:55:45.111Z",
   "oeste": [
     {
       "id": "24",
@@ -178,28 +178,12 @@
       "fora": "5-12"
     },
     {
-      "id": "3",
-      "sigla": "NO",
-      "nome": "Pelicans",
-      "nomeCompleto": "New Orleans Pelicans",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
-      "semente": 12,
-      "v": 8,
-      "d": 24,
-      "pct": ".250",
-      "atras": "18.5",
-      "sequencia": "L6",
-      "ultimos10": "1-9",
-      "casa": "4-15",
-      "fora": "4-9"
-    },
-    {
       "id": "26",
       "sigla": "UTAH",
       "nome": "Jazz",
       "nomeCompleto": "Utah Jazz",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
-      "semente": 13,
+      "semente": 12,
       "v": 8,
       "d": 24,
       "pct": ".250",
@@ -208,6 +192,22 @@
       "ultimos10": "3-7",
       "casa": "3-13",
       "fora": "5-11"
+    },
+    {
+      "id": "3",
+      "sigla": "NO",
+      "nome": "Pelicans",
+      "nomeCompleto": "New Orleans Pelicans",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+      "semente": 13,
+      "v": 8,
+      "d": 25,
+      "pct": ".242",
+      "atras": "19",
+      "sequencia": "L7",
+      "ultimos10": "1-9",
+      "casa": "4-15",
+      "fora": "4-10"
     },
     {
       "id": "12",
@@ -436,12 +436,28 @@
       "fora": "4-9"
     },
     {
+      "id": "17",
+      "sigla": "BKN",
+      "nome": "Nets",
+      "nomeCompleto": "Brooklyn Nets",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+      "semente": 13,
+      "v": 12,
+      "d": 19,
+      "pct": ".387",
+      "atras": "11",
+      "sequencia": "W1",
+      "ultimos10": "6-4",
+      "casa": "5-11",
+      "fora": "7-8"
+    },
+    {
       "id": "27",
       "sigla": "WSH",
       "nome": "Wizards",
       "nomeCompleto": "Washington Wizards",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
-      "semente": 13,
+      "semente": 14,
       "v": 12,
       "d": 20,
       "pct": ".375",
@@ -450,22 +466,6 @@
       "ultimos10": "5-5",
       "casa": "7-9",
       "fora": "5-11"
-    },
-    {
-      "id": "17",
-      "sigla": "BKN",
-      "nome": "Nets",
-      "nomeCompleto": "Brooklyn Nets",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
-      "semente": 14,
-      "v": 11,
-      "d": 19,
-      "pct": ".367",
-      "atras": "11.5",
-      "sequencia": "L1",
-      "ultimos10": "6-4",
-      "casa": "4-11",
-      "fora": "7-8"
     },
     {
       "id": "15",

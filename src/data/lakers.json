@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-26T01:55:15.172Z",
+  "atualizado": "2026-12-27T01:55:45.084Z",
   "temporada": "2026-27",
   "recorde": "23-8",
   "time": {
@@ -2142,6 +2142,7 @@
       "local": "United Center",
       "cidade": "Chicago, IL",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2185,6 +2186,7 @@
       "local": "Scotiabank Arena",
       "cidade": "Toronto, ON",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2228,6 +2230,7 @@
       "local": "Capital One Arena",
       "cidade": "Washington, DC",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +",
         "MNMT"
