@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-28T03:56:28.236Z",
+  "atualizado": "2026-12-28T05:06:47.736Z",
   "dia": "2026-12-27",
   "jogos": [
     {
@@ -827,7 +827,7 @@
       "status": "STATUS_FINAL",
       "concluido": true,
       "periodo": 4,
-      "relogio": "0.0",
+      "relogio": "12:00",
       "detalheEn": "Final",
       "casa": {
         "id": "7",
@@ -925,12 +925,12 @@
     {
       "id": "401910204",
       "data": "2026-12-28T01:30Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "25.6",
-      "detalheEn": "25.6 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -938,27 +938,27 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 103,
-        "venceu": null,
+        "placar": 105,
+        "venceu": true,
         "parciais": [
           33,
           22,
           20,
-          28
+          30
         ],
-        "recorde": "15-16",
+        "recorde": "16-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "26",
+            "valor": "28",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "10",
-            "jogador": "G. Santos",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4997536.png"
+            "valor": "11",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "assists",
@@ -968,7 +968,7 @@
           },
           {
             "categoria": "rating",
-            "valor": "26 PTS, 9 REB",
+            "valor": "28 PTS, 11 REB",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
@@ -982,14 +982,14 @@
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
         "lado": "away",
         "placar": 104,
-        "venceu": null,
+        "venceu": false,
         "parciais": [
           16,
           32,
           31,
           25
         ],
-        "recorde": "21-11",
+        "recorde": "21-12",
         "lideres": [
           {
             "categoria": "points",
@@ -999,7 +999,7 @@
           },
           {
             "categoria": "rebounds",
-            "valor": "15",
+            "valor": "14",
             "jogador": "R. Gobert",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           },
@@ -1027,12 +1027,12 @@
     {
       "id": "401910205",
       "data": "2026-12-28T02:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "7:59",
-      "detalheEn": "7:59 - 4th",
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "12",
         "sigla": "LAC",
@@ -1040,37 +1040,37 @@
         "nomeCompleto": "LA Clippers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
         "lado": "home",
-        "placar": 97,
-        "venceu": null,
+        "placar": 117,
+        "venceu": false,
         "parciais": [
           30,
           28,
           27,
-          12
+          32
         ],
-        "recorde": "6-24",
+        "recorde": "6-25",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "17",
+            "valor": "21",
             "jogador": "B. Lopez",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "9",
             "jogador": "B. Lopez",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "7",
             "jogador": "A. Gordon",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
           },
           {
             "categoria": "rating",
-            "valor": "17 PTS, 7 REB",
+            "valor": "21 PTS, 9 REB",
             "jogador": "B. Lopez",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           }
@@ -1083,37 +1083,37 @@
         "nomeCompleto": "Philadelphia 76ers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
         "lado": "away",
-        "placar": 95,
-        "venceu": null,
+        "placar": 119,
+        "venceu": true,
         "parciais": [
           34,
           27,
           28,
-          6
+          30
         ],
-        "recorde": "20-11",
+        "recorde": "21-11",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "33",
+            "valor": "39",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
-            "jogador": "J. Brown",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png"
+            "valor": "10",
+            "jogador": "J. Embiid",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "8",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
             "categoria": "rating",
-            "valor": "33 PTS, 7 AST, 3 STL",
+            "valor": "39 PTS, 8 AST, 3 STL",
             "jogador": "T. Maxey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           }
@@ -1130,12 +1130,12 @@
     {
       "id": "401910206",
       "data": "2026-12-28T02:00Z",
-      "estado": "in",
-      "status": "STATUS_END_PERIOD",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "0.1",
-      "detalheEn": "End of 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1143,36 +1143,37 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
         "lado": "home",
-        "placar": 85,
-        "venceu": null,
+        "placar": 110,
+        "venceu": true,
         "parciais": [
           25,
           24,
-          36
+          36,
+          25
         ],
-        "recorde": "23-8",
+        "recorde": "24-8",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "32",
+            "valor": "40",
             "jogador": "A. Reaves",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "8",
+            "valor": "11",
             "jogador": "W. Kessler",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
           },
           {
             "categoria": "assists",
-            "valor": "8",
+            "valor": "9",
             "jogador": "A. Reaves",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           },
           {
             "categoria": "rating",
-            "valor": "32 PTS, 8 AST",
+            "valor": "40 PTS, 9 AST",
             "jogador": "A. Reaves",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
           }
@@ -1185,14 +1186,15 @@
         "nomeCompleto": "Memphis Grizzlies",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
         "lado": "away",
-        "placar": 73,
-        "venceu": null,
+        "placar": 98,
+        "venceu": false,
         "parciais": [
           30,
           27,
-          16
+          16,
+          25
         ],
-        "recorde": "22-11",
+        "recorde": "22-12",
         "lideres": [
           {
             "categoria": "points",
@@ -1202,7 +1204,7 @@
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "11",
             "jogador": "Z. Edey",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png"
           },
@@ -1214,9 +1216,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "16 PTS",
-            "jogador": "C. Coward",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
+            "valor": "12 PTS, 11 REB, 3 BLK",
+            "jogador": "Z. Edey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png"
           }
         ]
       },
