@@ -37,6 +37,10 @@ Magic também apresenta números dos Dodgers: **13 títulos da Divisão Oeste da
 
 O texto fecha com a definição de Magic para um bom dono: compromisso com a vitória, talento ao redor, cuidado com a torcida e organizações que “signifiquem algo” para a cidade. “Esse é o tipo de liderança de que precisamos no esporte profissional”, escreveu.
 
-O post não fala de contratação, de troca nem de nenhum jogo específico, e não diz qual partida ele viu. Mas vem em um momento sensível para a franquia, que ainda tem a venda por concluir e uma briga com a dona da Spectrum SportsNet, o canal local do time. Sobre esse caso, leia [a nossa cobertura](/n/8/).
+## Um recado aos novos donos?
+
+O post não fala de contratação, de troca nem de nenhum jogo específico, e não diz qual partida ele viu. Magic também não menciona Iger e Kushner como destinatários. Mas o momento e o conteúdo permitem outra leitura: a de que o texto funciona como uma indireta aos futuros donos do Lakers. Ao descrever o que um bom dono faz (contratar bem, trazer astros, cuidar da torcida), Magic estabelece o padrão que espera deles. É uma interpretação nossa, não algo dito por ele.
+
+O texto vem em um momento sensível para a franquia, que ainda tem a venda por concluir e uma briga com a dona da Spectrum SportsNet, o canal local do time. Sobre esse caso, leia [a nossa cobertura](/n/8/).
 
 A informação é do perfil oficial de Magic Johnson no X.
