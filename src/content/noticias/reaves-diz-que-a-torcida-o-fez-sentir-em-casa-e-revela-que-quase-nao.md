@@ -4,8 +4,8 @@ titulo: "Redick, Reaves e Sexton falam após a vitória sobre o Grizzlies"
 autor: "Showtime Brasil"
 linhaFina: "Nas coletivas pós-jogo, Redick elogiou a garra de Reaves, que jogou com febre e contou o que sente pela torcida, e Sexton destacou o espírito de equipe do companheiro."
 data: 2026-12-28T02:42:00-03:00
-foto: "jj-redick"
-legendaFoto: "JJ Redick, hoje técnico do Lakers, em imagem de arquivo de 2013."
+foto: "ajuste-8140689869-foto-1"
+legendaFoto: "JJ Redick na coletiva de imprensa após a vitória do Lakers sobre o Grizzlies, em Los Angeles."
 tags: ["Lakers", "Austin Reaves", "JJ Redick", "Collin Sexton", "Declarações"]
 fontes:
   - nome: "Declarações pós-jogo de Austin Reaves, JJ Redick e Collin Sexton, compiladas na pauta enviada por Pedro Xerebeu"
