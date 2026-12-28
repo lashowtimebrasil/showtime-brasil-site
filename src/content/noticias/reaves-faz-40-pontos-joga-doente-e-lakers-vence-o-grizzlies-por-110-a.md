@@ -4,8 +4,8 @@ titulo: "Reaves faz 40 pontos, joga doente e Lakers vence o Grizzlies por 110 a 
 autor: "Showtime Brasil"
 linhaFina: "Com Luka Doncic fora pelo segundo jogo seguido, Austin Reaves marcou 40 pontos, deu 9 assistências e comandou a reação do Lakers na crypto.com Arena."
 data: 2026-12-28T01:52:00-03:00
-foto: "austin-reaves-3"
-legendaFoto: "Austin Reaves em ação: o armador foi o líder do Lakers na vitória sobre o Grizzlies."
+foto: "ajuste-8139652181-foto-1"
+legendaFoto: "Austin Reaves, com a camisa 15 do Lakers, levanta a bola para passar sob a marcação de um jogador do Grizzlies."
 tags: ["Lakers", "Grizzlies", "Austin Reaves", "Pós-jogo"]
 fontes:
   - nome: "ESPN: boxscore de Lakers x Grizzlies"
