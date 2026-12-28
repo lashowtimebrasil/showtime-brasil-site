@@ -17,13 +17,13 @@ Depois da vitória por **110 a 98** sobre o Grizzlies, o técnico JJ Redick, Aus
 
 ## JJ Redick: “uma atuação corajosa”
 
-O técnico começou pelo ala. Disse que Reaves não saiu da cama nas últimas 48 horas e que ainda teve câimbras no segundo tempo.
+O técnico começou pelo armador. Disse que Reaves não saiu da cama nas últimas 48 horas e que ainda teve câimbras no segundo tempo.
 
 > Foi uma atuação corajosa da nossa parte. Isso começa com o AR.
 >
 > — JJ Redick
 
-Redick contou que, a 5min37s do fim, perguntou a Reaves se estava bem e ouviu que sim. Cerca de três minutos depois, o ala pediu uma substituição rápida. O técnico disse a ele que estava “muito orgulhoso”, porque é difícil fazer isso quando se briga contra o próprio corpo.
+Redick contou que, a 5min37s do fim, perguntou a Reaves se estava bem e ouviu que sim. Cerca de três minutos depois, o armador pediu uma substituição rápida. O técnico disse a ele que estava “muito orgulhoso”, porque é difícil fazer isso quando se briga contra o próprio corpo.
 
 Sobre o intervalo, afirmou que o ataque fazia o que o time pedia e que faltou acertar arremessos. O Lakers voltou acertando bolas de três e, segundo ele, teve um dos seus melhores jogos em passes. Redick também explicou que juntar Sandro Mamukelashvili e Walker foi intencional, e elogiou o jogo de Mamukelashvili.
 
