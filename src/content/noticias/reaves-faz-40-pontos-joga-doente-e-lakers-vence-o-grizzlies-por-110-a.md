@@ -10,6 +10,8 @@ tags: ["Lakers", "Grizzlies", "Austin Reaves", "Pós-jogo"]
 fontes:
   - nome: "ESPN: boxscore de Lakers x Grizzlies"
     url: "https://www.espn.com/nba/boxscore/_/gameId/401910206"
+  - nome: "ESPN: dados do jogo (minutos e estatísticas de Mamukelashvili, Cooper e Vanderbilt)"
+    url: "https://www.espn.com/nba/boxscore/_/gameId/401910206"
   - nome: "ESPN/AP: Austin Reaves scores 40 points while playing through illness, leading Lakers past Grizzlies 110-98"
     url: "http://www.espn.com/nba/recap?gameId=401910206"
 rascunho: false
@@ -28,6 +30,12 @@ Foi o sexto jogo de 40 pontos da carreira dele. Com isso, ele igualou Magic John
 O Lakers chegou a perder por 10 pontos no primeiro tempo. No começo do terceiro quarto, veio uma sequência de **27 a 5**, puxada por Reaves, que chegou a 32 pontos com uma bola de 31 pés (cerca de 9 metros). O terceiro período terminou 36 a 16 para o Lakers, que foi para o último quarto com 12 pontos de vantagem.
 
 No quarto período, Reaves ainda enterrou com as duas mãos, algo raro, a 5min37s do fim.
+
+## Os ajustes de Redick no garrafão
+
+JJ Redick mexeu na rotação. Sandro Mamukelashvili, ala-pivô de origem e mais acostumado a jogar de fora, entrou na terceira rotação do time e fez **6 pontos**, **4 rebotes** e **3 assistências** em 16 minutos. Jarred Vanderbilt nem saiu do banco.
+
+A surpresa foi Carson Cooper, pivô de contrato two-way. Ele jogou **14 minutos** e pegou **5 rebotes**, e o Lakers retomou o controle da partida a partir do terceiro quarto, com ele em quadra.
 
 ## Quem mais ajudou
 
