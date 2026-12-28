@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-28T01:00:25.220Z",
+  "atualizado": "2026-12-28T02:05:15.972Z",
   "dia": "2026-12-27",
   "jogos": [
     {
@@ -107,12 +107,12 @@
     {
       "id": "401910196",
       "data": "2026-12-27T23:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "8:33",
-      "detalheEn": "8:33 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "5",
         "sigla": "CLE",
@@ -120,39 +120,39 @@
         "nomeCompleto": "Cleveland Cavaliers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
         "lado": "home",
-        "placar": 98,
-        "venceu": null,
+        "placar": 123,
+        "venceu": true,
         "parciais": [
           30,
           23,
           39,
-          6
+          31
         ],
-        "recorde": "14-17",
+        "recorde": "15-17",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "24",
-            "jogador": "J. Harden",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+            "valor": "34",
+            "jogador": "D. Mitchell",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "10",
             "jogador": "J. Allen",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "7",
             "jogador": "J. Harden",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
           },
           {
             "categoria": "rating",
-            "valor": "24 PTS, 6 AST",
-            "jogador": "J. Harden",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+            "valor": "34 PTS",
+            "jogador": "D. Mitchell",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
           }
         ]
       },
@@ -163,21 +163,21 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "away",
-        "placar": 88,
-        "venceu": null,
+        "placar": 104,
+        "venceu": false,
         "parciais": [
           29,
           23,
           20,
-          16
+          32
         ],
-        "recorde": "12-20",
+        "recorde": "12-21",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "19",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "24",
+            "jogador": "T. Young",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rebounds",
@@ -187,15 +187,15 @@
           },
           {
             "categoria": "assists",
-            "valor": "12",
+            "valor": "13",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "19 PTS, 10 REB",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
+            "valor": "24 PTS, 13 AST",
+            "jogador": "T. Young",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           }
         ]
       },
@@ -210,12 +210,12 @@
     {
       "id": "401910197",
       "data": "2026-12-27T23:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "10:51",
-      "detalheEn": "10:51 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "14",
         "sigla": "MIA",
@@ -223,37 +223,37 @@
         "nomeCompleto": "Miami Heat",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
         "lado": "home",
-        "placar": 89,
-        "venceu": null,
+        "placar": 123,
+        "venceu": false,
         "parciais": [
           38,
           30,
           19,
-          2
+          36
         ],
-        "recorde": "20-11",
+        "recorde": "20-12",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "18",
+            "valor": "27",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
+            "valor": "10",
             "jogador": "G. Antetokounmpo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
           },
           {
             "categoria": "assists",
             "valor": "6",
-            "jogador": "D. Smith",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066993.png"
+            "jogador": "B. Adebayo",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS, 6 REB",
+            "valor": "26 PTS, 10 REB, 6 AST",
             "jogador": "B. Adebayo",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
           }
@@ -266,37 +266,37 @@
         "nomeCompleto": "Charlotte Hornets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
         "lado": "away",
-        "placar": 106,
-        "venceu": null,
+        "placar": 129,
+        "venceu": true,
         "parciais": [
           27,
           37,
           38,
-          4
+          27
         ],
-        "recorde": "12-18",
+        "recorde": "13-18",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "24",
+            "valor": "33",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
-            "jogador": "G. Williams",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066218.png"
+            "valor": "7",
+            "jogador": "H. Steinbach",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5281370.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "7",
             "jogador": "D. Schroder",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
           },
           {
             "categoria": "rating",
-            "valor": "24 PTS",
+            "valor": "33 PTS",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           }
@@ -312,12 +312,12 @@
     {
       "id": "401910198",
       "data": "2026-12-27T23:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
-      "periodo": 3,
-      "relogio": "0.0",
-      "detalheEn": "0.0 - 3rd",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "18",
         "sigla": "NY",
@@ -325,36 +325,37 @@
         "nomeCompleto": "New York Knicks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
         "lado": "home",
-        "placar": 87,
-        "venceu": null,
+        "placar": 115,
+        "venceu": true,
         "parciais": [
           29,
           27,
-          31
+          31,
+          28
         ],
-        "recorde": "15-16",
+        "recorde": "16-16",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "25",
-            "jogador": "M. Bridges",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png"
+            "valor": "27",
+            "jogador": "J. Brunson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "9",
-            "jogador": "J. Hart",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png"
+            "valor": "13",
+            "jogador": "K. Towns",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
-            "jogador": "J. Hart",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3062679.png"
+            "valor": "7",
+            "jogador": "J. Brunson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
           },
           {
             "categoria": "rating",
-            "valor": "20 PTS, 6 REB",
+            "valor": "24 PTS, 13 REB",
             "jogador": "K. Towns",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
           }
@@ -367,14 +368,15 @@
         "nomeCompleto": "Brooklyn Nets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
         "lado": "away",
-        "placar": 82,
-        "venceu": null,
+        "placar": 106,
+        "venceu": false,
         "parciais": [
           36,
           24,
-          22
+          22,
+          24
         ],
-        "recorde": "12-19",
+        "recorde": "12-20",
         "lideres": [
           {
             "categoria": "points",
@@ -384,21 +386,21 @@
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
-            "jogador": "D. Wolf",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107173.png"
+            "valor": "8",
+            "jogador": "D. Sharpe",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
-            "jogador": "M. Brown Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5101761.png"
+            "valor": "6",
+            "jogador": "D. Sharpe",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
           },
           {
             "categoria": "rating",
-            "valor": "23 PTS, 6 REB",
-            "jogador": "J. Randle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+            "valor": "11 PTS, 8 REB, 6 AST",
+            "jogador": "D. Sharpe",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
           }
         ]
       },
@@ -412,12 +414,12 @@
     {
       "id": "401910199",
       "data": "2026-12-27T23:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "9:33",
-      "detalheEn": "9:33 - 4th",
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "19",
         "sigla": "ORL",
@@ -425,37 +427,37 @@
         "nomeCompleto": "Orlando Magic",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
         "lado": "home",
-        "placar": 88,
-        "venceu": null,
+        "placar": 113,
+        "venceu": true,
         "parciais": [
           31,
           23,
           34,
-          0
+          25
         ],
-        "recorde": "16-14",
+        "recorde": "17-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "21",
+            "valor": "27",
             "jogador": "K. Porter Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "7",
+            "valor": "8",
             "jogador": "K. Porter Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "6",
             "jogador": "W. Carter Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png"
           },
           {
             "categoria": "rating",
-            "valor": "21 PTS, 7 REB",
+            "valor": "27 PTS, 8 REB",
             "jogador": "K. Porter Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
           }
@@ -468,15 +470,15 @@
         "nomeCompleto": "Milwaukee Bucks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
         "lado": "away",
-        "placar": 74,
-        "venceu": null,
+        "placar": 92,
+        "venceu": false,
         "parciais": [
           24,
           23,
           19,
-          8
+          26
         ],
-        "recorde": "5-27",
+        "recorde": "5-28",
         "lideres": [
           {
             "categoria": "points",
@@ -486,19 +488,19 @@
           },
           {
             "categoria": "rebounds",
-            "valor": "10",
+            "valor": "11",
             "jogador": "K. Ware",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
+            "valor": "6",
             "jogador": "K. Jakucionis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png"
           },
           {
             "categoria": "rating",
-            "valor": "14 PTS, 5 STL",
+            "valor": "16 PTS, 6 AST, 5 STL",
             "jogador": "K. Jakucionis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png"
           }
@@ -514,12 +516,12 @@
     {
       "id": "401910200",
       "data": "2026-12-27T23:00Z",
-      "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
-      "concluido": false,
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
       "periodo": 4,
-      "relogio": "9:35",
-      "detalheEn": "9:35 - 4th",
+      "relogio": "0.0",
+      "detalheEn": "Final",
       "casa": {
         "id": "23",
         "sigla": "SAC",
@@ -527,37 +529,37 @@
         "nomeCompleto": "Sacramento Kings",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
         "lado": "home",
-        "placar": 99,
-        "venceu": null,
+        "placar": 117,
+        "venceu": false,
         "parciais": [
           26,
           34,
           33,
-          6
+          24
         ],
-        "recorde": "4-25",
+        "recorde": "4-26",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "31",
+            "valor": "37",
             "jogador": "D. Acuff Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "9",
+            "valor": "12",
             "jogador": "D. Sabonis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "7",
             "jogador": "D. Sabonis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           },
           {
             "categoria": "rating",
-            "valor": "23 PTS, 9 REB, 6 AST",
+            "valor": "25 PTS, 12 REB, 7 AST",
             "jogador": "D. Sabonis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           }
@@ -570,19 +572,19 @@
         "nomeCompleto": "Utah Jazz",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
         "lado": "away",
-        "placar": 99,
-        "venceu": null,
+        "placar": 122,
+        "venceu": true,
         "parciais": [
           39,
           36,
           22,
-          2
+          25
         ],
-        "recorde": "8-24",
+        "recorde": "9-24",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "22",
+            "valor": "25",
             "jogador": "L. Markkanen",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
           },
@@ -594,13 +596,13 @@
           },
           {
             "categoria": "assists",
-            "valor": "13",
+            "valor": "14",
             "jogador": "K. George",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
           },
           {
             "categoria": "rating",
-            "valor": "22 PTS",
+            "valor": "25 PTS",
             "jogador": "L. Markkanen",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
           }
@@ -619,9 +621,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "6:22",
-      "detalheEn": "6:22 - 2nd",
+      "periodo": 4,
+      "relogio": "10:48",
+      "detalheEn": "10:48 - 4th",
       "casa": {
         "id": "8",
         "sigla": "DET",
@@ -629,37 +631,39 @@
         "nomeCompleto": "Detroit Pistons",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
         "lado": "home",
-        "placar": 48,
+        "placar": 87,
         "venceu": null,
         "parciais": [
           34,
-          14
+          31,
+          22,
+          0
         ],
         "recorde": "18-13",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "9",
-            "jogador": "P. Reed",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
+            "valor": "15",
+            "jogador": "R. Holland II",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683771.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "6",
-            "jogador": "P. Reed",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
+            "valor": "12",
+            "jogador": "A. Thompson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
-            "jogador": "E. Okorie",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5258459.png"
+            "valor": "5",
+            "jogador": "A. Thompson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           },
           {
             "categoria": "rating",
-            "valor": "9 PTS",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+            "valor": "13 PTS, 10 REB, 3 BLK",
+            "jogador": "P. Reed",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4278562.png"
           }
         ]
       },
@@ -670,37 +674,39 @@
         "nomeCompleto": "Portland Trail Blazers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
         "lado": "away",
-        "placar": 25,
+        "placar": 69,
         "venceu": null,
         "parciais": [
           14,
-          11
+          26,
+          25,
+          4
         ],
         "recorde": "17-14",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "6",
-            "jogador": "T. Camara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
+            "valor": "15",
+            "jogador": "J. Holiday",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "valor": "10",
+            "jogador": "D. Clingan",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png"
           },
           {
             "categoria": "assists",
-            "valor": "2",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "valor": "5",
+            "jogador": "J. Morant",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
           },
           {
             "categoria": "rating",
-            "valor": "5 PTS",
-            "jogador": "D. Avdija",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683021.png"
+            "valor": "15 PTS",
+            "jogador": "J. Holiday",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3995.png"
           }
         ]
       },
@@ -717,9 +723,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "1:00",
-      "detalheEn": "1:00 - 2nd",
+      "periodo": 4,
+      "relogio": "3:24",
+      "detalheEn": "3:24 - 4th",
       "casa": {
         "id": "24",
         "sigla": "SA",
@@ -727,37 +733,39 @@
         "nomeCompleto": "San Antonio Spurs",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "lado": "home",
-        "placar": 65,
+        "placar": 121,
         "venceu": null,
         "parciais": [
           28,
-          37
+          37,
+          38,
+          18
         ],
         "recorde": "27-6",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "19",
-            "jogador": "S. Castle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+            "valor": "26",
+            "jogador": "D. Harper",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "5",
-            "jogador": "J. Champagnie",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4592479.png"
+            "valor": "9",
+            "jogador": "T. Reed Jr.",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105809.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "8",
             "jogador": "D. Harper",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           },
           {
             "categoria": "rating",
-            "valor": "19 PTS",
-            "jogador": "S. Castle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
+            "valor": "26 PTS, 8 AST, 3 STL",
+            "jogador": "D. Harper",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           }
         ]
       },
@@ -768,37 +776,39 @@
         "nomeCompleto": "Atlanta Hawks",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
         "lado": "away",
-        "placar": 39,
+        "placar": 89,
         "venceu": null,
         "parciais": [
           19,
-          20
+          22,
+          31,
+          17
         ],
         "recorde": "18-12",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "8",
+            "valor": "13",
+            "jogador": "D. Daniels",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "9",
+            "jogador": "O. Okongwu",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "K. Flemings",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "6",
-            "jogador": "D. Daniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "2",
-            "jogador": "D. Daniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
-          },
-          {
             "categoria": "rating",
-            "valor": "7 PTS, 6 REB",
-            "jogador": "D. Daniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png"
+            "valor": "12 PTS, 9 REB",
+            "jogador": "O. Okongwu",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
           }
         ]
       },
@@ -813,12 +823,12 @@
     {
       "id": "401910203",
       "data": "2026-12-28T01:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/27 - 8:00 PM EST",
+      "periodo": 2,
+      "relogio": "2:11",
+      "detalheEn": "2:11 - 2nd",
       "casa": {
         "id": "7",
         "sigla": "DEN",
@@ -826,32 +836,35 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 52,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          38,
+          14
+        ],
         "recorde": "17-12",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "26.1",
-            "jogador": "J. Murray",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
-          },
-          {
-            "categoria": "reboundsPerGame",
-            "valor": "10.1",
+            "categoria": "points",
+            "valor": "16",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "9.1",
+            "categoria": "rebounds",
+            "valor": "6",
+            "jogador": "B. Hopkins",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4565698.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "rating",
-            "valor": "23.2 PPG, 10.1 RPG, 9.1 APG, 1.6 SPG, 0.8 BPG",
+            "valor": "16 PTS, 9 AST",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           }
@@ -864,34 +877,37 @@
         "nomeCompleto": "Indiana Pacers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 42,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          23,
+          19
+        ],
         "recorde": "14-17",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "13.2",
+            "categoria": "points",
+            "valor": "13",
             "jogador": "K. Oubre Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "10.3",
+            "categoria": "rebounds",
+            "valor": "7",
             "jogador": "I. Zubac",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.6",
-            "jogador": "A. Nembhard",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
+            "categoria": "assists",
+            "valor": "5",
+            "jogador": "T.J. McConnell",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2530530.png"
           },
           {
             "categoria": "rating",
-            "valor": "12.0 PPG, 10.3 RPG, 1.8 APG, 0.2 SPG, 0.5 BPG",
-            "jogador": "I. Zubac",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
+            "valor": "13 PTS",
+            "jogador": "K. Oubre Jr.",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3133603.png"
           }
         ]
       },
@@ -905,12 +921,12 @@
     {
       "id": "401910204",
       "data": "2026-12-28T01:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/27 - 8:30 PM EST",
+      "periodo": 1,
+      "relogio": "1:33",
+      "detalheEn": "1:33 - 1st",
       "casa": {
         "id": "9",
         "sigla": "GS",
@@ -918,34 +934,36 @@
         "nomeCompleto": "Golden State Warriors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 24,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24
+        ],
         "recorde": "15-16",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "18.2",
+            "categoria": "points",
+            "valor": "7",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.2",
+            "categoria": "rebounds",
+            "valor": "4",
             "jogador": "Y. Lendeborg",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.9",
-            "jogador": "D. Green",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6589.png"
+            "categoria": "assists",
+            "valor": "2",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "28.7 PPG, 3.9 RPG, 3.9 APG, 0.8 SPG, 0.3 BPG",
-            "jogador": "S. Curry",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png"
+            "valor": "7 PTS",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
         ]
       },
@@ -956,34 +974,36 @@
         "nomeCompleto": "Minnesota Timberwolves",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 13,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          13
+        ],
         "recorde": "21-11",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "19.2",
-            "jogador": "L. Ball",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+            "categoria": "points",
+            "valor": "5",
+            "jogador": "J. McDaniels",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "10.5",
-            "jogador": "R. Gobert",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
+            "categoria": "rebounds",
+            "valor": "3",
+            "jogador": "J. McDaniels",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.4",
-            "jogador": "L. Ball",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+            "categoria": "assists",
+            "valor": "2",
+            "jogador": "A. Dosunmu",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
           },
           {
             "categoria": "rating",
-            "valor": "19.2 PPG, 4.4 RPG, 6.4 APG, 1.4 SPG, 0.2 BPG",
-            "jogador": "L. Ball",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
+            "valor": "5 PTS",
+            "jogador": "J. McDaniels",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           }
         ]
       },
@@ -1061,9 +1081,9 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "5.6",
-            "jogador": "V. Edgecombe",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5124612.png"
+            "valor": "8.8",
+            "jogador": "J. Embiid",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
           },
           {
             "categoria": "assistsPerGame",
