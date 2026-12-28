@@ -4,8 +4,8 @@ titulo: "Doncic e Cameron Carr estão fora do jogo do Lakers contra o Grizzlies"
 autor: "Showtime Brasil"
 linhaFina: "Os dois eram dúvida e foram rebaixados para “fora” pelo Lakers. Austin Reaves, com uma doença, também é dúvida para o jogo de domingo."
 data: 2026-12-27T21:44:00-03:00
-foto: "luka-doncic-hunter-2026"
-legendaFoto: "Luka Doncic com a camisa do Lakers: contusão no quadríceps direito tira o armador do jogo contra o Memphis"
+foto: "ajuste-8134699356-foto-1"
+legendaFoto: "Luka Doncic caminha de cabeça baixa na quadra, com o uniforme roxo e preto do Lakers."
 tags: ["Lakers", "Luka Doncic", "Cameron Carr", "Austin Reaves", "Grizzlies"]
 fontes:
   - nome: "Dave McMenamin (ESPN) no X: Doncic e Carr rebaixados para fora"
