@@ -5,10 +5,10 @@ autor: "Raphael Silva"
 linhaFina: "Depois de fazer 40 pontos doente contra o Grizzlies, Austin Reaves ouviu a torcida gritar “MVP”, lembrou que Luka Doncic estava no banco e contou como foi a noite."
 data: 2026-12-28T10:30:00-03:00
 foto: "reaves-entrevista-lakersonsi"
-legendaFoto: "Austin Reaves sorri durante a entrevista após a vitória do Lakers sobre o Grizzlies."
+legendaFoto: "Austin Reaves sorri durante a coletiva após a vitória do Lakers sobre o Grizzlies."
 tags: ["Lakers", "Austin Reaves", "Luka Doncic", "Declarações"]
 fontes:
-  - nome: "Lakers On SI (X): Reaves fala sobre os 40 pontos, os gritos de MVP e Doncic"
+  - nome: "Lakers On SI (X): na coletiva pós-jogo, Reaves fala sobre os 40 pontos, os gritos de MVP e Doncic"
     url: "https://x.com/LakersOnSI/status/2137436513130721696"
   - nome: "Eurohoops: Austin Reaves deflects MVP talk to Doncic"
     url: "https://www.eurohoops.net/en/nba-news/2056418/austin-reaves-talks-luka-doncic-mvp-los-angeles-lakers-nba/"
@@ -19,7 +19,7 @@ fontes:
 rascunho: false
 ---
 
-Austin Reaves ouviu a torcida do Lakers gritar “MVP” no fim da vitória sobre o Grizzlies, no domingo, 27 de dezembro, e devolveu o elogio a Luka Doncic: o MVP, disse, está fora de quadra. A entrevista pós-jogo foi divulgada pelo Lakers On SI, do Sports Illustrated.
+Austin Reaves ouviu a torcida do Lakers gritar “MVP” no fim da vitória sobre o Grizzlies, no domingo, 27 de dezembro, e devolveu o elogio a Luka Doncic: o MVP, disse, está fora de quadra. A fala foi na coletiva de imprensa pós-jogo do Lakers, registrada pelo Lakers On SI, do Sports Illustrated.
 
 ## “O MVP está de fora”
 
@@ -29,7 +29,7 @@ Reaves fez **40 pontos** na vitória por **110 a 98**, com Doncic fora por causa
 >
 > — Austin Reaves
 
-Segundo o Eurohoops, ele também disse que ouvir o grito é legal e lembrou da primeira vez em que isso aconteceu, no segundo ano dele na liga. “Essa torcida sempre me tratou muito bem, me levantando. Então isso significa muito”, afirmou.
+Na mesma coletiva, ele disse que ouvir o grito é legal e lembrou da primeira vez em que isso aconteceu, no segundo ano dele na liga. “Essa torcida sempre me tratou muito bem, me levantando. Então isso significa muito”, afirmou.
 
 ## Uma noite de 48 horas na cama
 
@@ -43,6 +43,6 @@ Mesmo assim, acertou **14 de 22** arremessos e deu **9 assistências**. Foi o se
 
 ## Doncic segue em dúvida
 
-Doncic perdeu o segundo jogo seguido e é dúvida para a próxima partida, segundo o Eurohoops. O Lakers, que está em **24 vitórias e 8 derrotas**, recebe o Houston Rockets na terça-feira, 29 de dezembro, em Los Angeles.
+Doncic perdeu o segundo jogo seguido e é dúvida para a próxima partida. O Lakers, que está em **24 vitórias e 8 derrotas**, recebe o Houston Rockets na terça-feira, 29 de dezembro, em Los Angeles.
 
 Já publicamos o [resumo do jogo](/n/1079/) e as [declarações de Redick, Reaves e Sexton](/n/1082/).
