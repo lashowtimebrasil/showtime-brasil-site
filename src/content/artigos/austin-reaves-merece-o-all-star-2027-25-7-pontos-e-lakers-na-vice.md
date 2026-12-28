@@ -4,8 +4,8 @@ titulo: "Por que Austin Reaves merece ser All-Star em 2026-27"
 autor: "Raphael Silva"
 linhaFina: "Ninguém o draftou em 2021. Hoje ele é top 10 em pontos da NBA, faz 30,9 por jogo sem Luka e puxa o Lakers de 24-8, vice-líder do Oeste."
 data: 2026-12-28T14:14:00-03:00
-foto: "austin-reaves-3"
-legendaFoto: "Austin Reaves partindo para a cesta com a camisa do Lakers (foto de arquivo)"
+foto: "ajuste-8159421259-foto-1"
+legendaFoto: "Austin Reaves, de camisa roxa do Lakers, aponta o dedo para o alto e comemora diante da torcida."
 tags: ["Austin Reaves", "All-Star 2027", "Temporada 2026-27", "Lakers"]
 fontes:
   - nome: "ESPN: agenda e resultados do Lakers"
