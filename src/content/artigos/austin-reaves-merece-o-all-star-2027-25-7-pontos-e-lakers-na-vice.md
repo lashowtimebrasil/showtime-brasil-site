@@ -1,8 +1,8 @@
 ---
 id: 1086
-titulo: "Austin Reaves merece o All-Star 2027: 25,7 pontos e Lakers na vice-liderança do Oeste"
+titulo: "Por que Austin Reaves merece ser All-Star em 2026-27"
 autor: "Raphael Silva"
-linhaFina: "De não draftado a top 10 em pontos da NBA: a evolução de seis anos, os 30,9 pontos sem Luka e o Lakers de 24-8 sustentam a candidatura de Reaves ao primeiro All-Star."
+linhaFina: "Ninguém o draftou em 2021. Hoje ele é top 10 em pontos da NBA, faz 30,9 por jogo sem Luka e puxa o Lakers de 24-8, vice-líder do Oeste."
 data: 2026-12-28T14:14:00-03:00
 foto: "austin-reaves-3"
 legendaFoto: "Austin Reaves partindo para a cesta com a camisa do Lakers (foto de arquivo)"
@@ -19,11 +19,11 @@ fontes:
 rascunho: false
 ---
 
-Há poucos anos, Austin Reaves era uma boa surpresa saída da lista de não draftados de 2021: inteligente, útil na rotação, querido pela torcida. Hoje, aos 28 anos e no primeiro ano de um contrato de cinco temporadas e US$ 180 milhões, ele joga como All-Star. A temporada 2026-27 é o ponto de virada.
+Austin Reaves entrou na NBA em 2021 sem ser draftado. Cinco anos depois, aos 28, tem um contrato de cinco temporadas e US$ 180 milhões, e uma campanha que pede o primeiro All-Star da carreira. Os números deste ano deixam pouco espaço para discussão.
 
-## Seis anos de evolução
+## O garoto que nunca parou de subir
 
-O que mais impressiona é a consistência. Desde a chegada à liga, com 7,3 pontos por jogo em 2021-22, Reaves aumentou a produção ofensiva em todas as seis temporadas: 7,3, 13,0, 15,9, 20,2, 23,3 e agora **25,7**. Os números atualizados após a vitória sobre o Memphis, em 27 de dezembro, mostram o salto de responsabilidade:
+Reaves chegou à liga com 7,3 pontos por jogo. De lá para cá, a média subiu todo ano, sem exceção: 7,3, 13,0, 15,9, 20,2, 23,3 e, agora, **25,7**. Seis temporadas, seis saltos. A tabela mostra os números até a vitória sobre o Memphis, em 27 de dezembro.
 
 | Média por jogo | 2024-25 | 2025-26 | 2026-27 (até 27/12) |
 | --- | --- | --- | --- |
@@ -43,39 +43,27 @@ O que mais impressiona é a consistência. Desde a chegada à liga, com 7,3 pont
 | Aproveitamento efetivo (eFG%) | 55,6% | 56,7% | 54,8% |
 | True Shooting (TS%) | 61,6% | 64,1% | 61,7% |
 
-## O que os números escondem e revelam
+Em 2024-25, ele passou dos 20 pontos pela primeira vez (**20,2**) e virou o principal criador secundário do time. Em 2025-26, ficou ainda mais eficiente: **23,3 pontos** e **64,1% de True Shooting**, atacando muito mais o garrafão. O All-Star não veio porque o corpo cobrou a conta. Problemas na panturrilha e um estiramento grau 2 no oblíquo esquerdo limitaram Reaves a 51 jogos.
 
-Em 2024-25, Reaves passou pela primeira vez dos 20 pontos por jogo (**20,2**) e foi o principal criador secundário do Lakers, com 5,8 assistências, em 73 partidas.
+Agora o volume explodiu e a eficiência ficou de pé. Ele arremessa **17,7 vezes por jogo**, 3,5 a mais que em 2024-25, e ainda converte 47,8% de quadra e 88,6% nos lances livres, com TS% acima de 61%. É uma marca rara para um ala-armador que carrega tanta bola. Vai à linha 7,1 vezes por noite, na base de fintas, paradas bruscas e cortes em transição. O preço aparece nos turnovers, que foram de 2,4 para 3,3. Quem fica mais tempo com a bola erra mais.
 
-Em 2025-26, deu outro salto de eficiência: **23,3 pontos**, **64,1% de True Shooting** e 49,0% de quadra. Passou a atacar muito mais o garrafão, e as tentativas de lance livre foram de 5,0 para 7,3 por jogo. O que custou a primeira ida ao All-Star foram as lesões: problemas na panturrilha e um estiramento grau 2 no oblíquo esquerdo limitaram o ala-armador a 51 partidas.
+## Cestinha de elite ao lado do cestinha da liga
 
-Em 2026-27, o volume explodiu sem derrubar a eficiência:
+Com 25,7 pontos, Reaves está no top 10 da NBA, empatado com Jalen Brunson. Na frente aparecem Luka Doncic, Victor Wembanyama, Shai Gilgeous-Alexander, Jayson Tatum, Cooper Flagg, Giannis Antetokounmpo, Devin Booker e Jamal Murray. Atrás ficam Donovan Mitchell (25,3), Tyrese Maxey (24,7), Anthony Davis (24,2), Nikola Jokic (23,3) e Kevin Durant (21,5).
 
-- **Mais volume, mesmo padrão de acerto.** Reaves arremessa **17,7 vezes por jogo**, 3,5 a mais que em 2024-25 e 2,8 a mais que em 2025-26. Tem taxa de uso de 28,3%, converte 47,8% de quadra e 88,6% nos lances livres, e mantém o TS% acima de 61%, marca rara para um ala-armador de alto volume.
-- **Mais pressão sobre a defesa.** Como em 2025-26, ele tenta 7,1 lances livres por jogo, forçando faltas com fintas, paradas bruscas e cortes em transição.
-- **O preço da bola na mão.** Os turnovers subiram de 2,4 para 3,3, algo previsível para quem concentra mais posses e muitas vezes atua como armador principal.
+E ele faz isso dividindo a quadra com o líder de pontos da NBA. Doncic marca 36,0 por jogo e tem taxa de uso de 40,2%. Reaves não está inflando estatística num time em reconstrução. É a segunda estrela de um ataque de topo e ainda passa de 25.
 
-## Os cinco pilares da candidatura
+## Quando Luka sai, Reaves assume
 
-### 1. Top 10 em pontos, ao lado do cestinha da liga
+O teste que técnicos e imprensa mais gostam é ver o que o jogador faz quando a defesa inteira só pensa nele. Nos sete jogos sem Doncic, o Lakers venceu cinco. Reaves teve médias de **30,9 pontos** e **6,4 assistências**, contra 23,8 pontos quando Luka está em quadra.
 
-Com 25,7 pontos por jogo, Reaves está entre os dez maiores cestinhas da temporada, empatado com Jalen Brunson e atrás de nomes como Luka Doncic, Victor Wembanyama, Shai Gilgeous-Alexander, Jayson Tatum, Cooper Flagg, Giannis Antetokounmpo, Devin Booker e Jamal Murray. Pontua mais que Donovan Mitchell (25,3), Tyrese Maxey (24,7), Anthony Davis (24,2), Nikola Jokic (23,3) e Kevin Durant (21,5).
-
-O contexto multiplica o peso. Ele faz quase 26 por noite ao lado de Doncic, que lidera a NBA com 36,0 pontos por jogo e tem taxa de uso de 40,2%. Reaves não infla números como única opção de um time em reconstrução: é a segunda estrela de um ataque de topo.
-
-### 2. Sem Luka, Reaves vira primeira opção de elite
-
-O teste de fogo para técnicos e imprensa é saber como o jogador rende quando é o alvo número 1 das defesas. Reaves passou. Nos sete jogos em que Doncic desfalcou o Lakers, o time venceu cinco e perdeu dois. Reaves teve médias de **30,9 pontos** e **6,4 assistências**, contra 23,8 pontos quando joga ao lado de Luka.
-
-O exemplo mais claro foi no domingo, 27 de dezembro, contra o Memphis. Doente nos dias anteriores e com cãibras no segundo tempo, ele fez **40 pontos** (14/22 nos arremessos, 4/8 de três, 8/9 nos lances livres), deu 9 assistências e teve saldo de +25 na vitória por 110 a 98. Depois do jogo, JJ Redick resumiu:
+A prova mais recente foi no domingo, 27 de dezembro, contra o Memphis. Doente nos dias anteriores e com cãibras no segundo tempo, ele fez **40 pontos** (14/22 nos arremessos, 4/8 de três, 8/9 nos lances livres), deu 9 assistências e terminou com saldo de +25 na vitória por 110 a 98. Depois do jogo, JJ Redick resumiu:
 
 > É extremamente difícil fazer 40 pontos em um jogo da NBA. Eu levei 15 anos para conseguir isso uma vez. AR realmente controlou o jogo.
 >
 > — JJ Redick
 
-### 3. Dezembro explosivo
-
-Além do recorde da temporada, os 43 pontos contra o Detroit (8 de novembro), Reaves empilhou grandes noites justamente na abertura da votação:
+Não foi um ponto fora da curva. Além dos 43 contra o Detroit, em 8 de novembro, dezembro teve uma sequência assim:
 
 - 34 pontos e 4 roubos de bola contra o Utah (10/12)
 - 31 pontos e 10 assistências contra o New Orleans (14/12)
@@ -84,9 +72,9 @@ Além do recorde da temporada, os 43 pontos contra o Detroit (8 de novembro), Re
 - 27 pontos e 8 assistências na vitória em Denver, sem Doncic (19/12)
 - 40 pontos e 9 assistências contra o Memphis (27/12)
 
-### 4. Vitórias pesam, e o Lakers está no topo do Oeste
+## O Lakers está lá em cima, e isso pesa
 
-Os reservas são escolhidos pelos técnicos, que historicamente premiam times bem colocados. Até 28 de dezembro, o Lakers é o **2º do Oeste, com 24 vitórias e 8 derrotas (75,0%)**, e soma 19-7 nos jogos com Reaves em quadra. Veja os concorrentes diretos por uma vaga:
+Os reservas do All-Star são escolhidos pelos técnicos, e técnico gosta de premiar quem ganha. Até 28 de dezembro, o Lakers é o **2º do Oeste, com 24 vitórias e 8 derrotas (75,0%)**, e tem 19-7 nos jogos com Reaves em quadra. Os concorrentes diretos por uma vaga estão bem atrás:
 
 | Time (principal concorrente) | Campanha | Posição no Oeste | Pontos por jogo do concorrente |
 | --- | --- | --- | --- |
@@ -97,16 +85,16 @@ Os reservas são escolhidos pelos técnicos, que historicamente premiam times be
 | Golden State (Stephen Curry) | 16-16 (50,0%) | 10º | — |
 | Phoenix (Devin Booker) | 15-16 (48,4%) | 11º | 26,6 |
 
-Enquanto Nuggets, Thunder, Warriors e Suns oscilam na zona de play-in ou abaixo dela, o Lakers sobra no pelotão de elite, e Reaves é o segundo motor desse desempenho. Redick já tinha dito em meados de dezembro: “Considerando a produção dele, a eficiência e a nossa campanha, não acho que exista muito debate. Ele é um All-Star.”
+Nuggets, Thunder, Warriors e Suns oscilam na zona de play-in ou abaixo dela. O Lakers está no pelotão de elite, e Reaves é o segundo motor disso. Redick já tinha dito em meados de dezembro: “Considerando a produção dele, a eficiência e a nossa campanha, não acho que exista muito debate. Ele é um All-Star.”
 
-### 5. O formato de 2027 favorece quem entrega impacto
+## A fila do Oeste é grande, mas Reaves está nela
 
 O 76º All-Star Game será em 21 de fevereiro de 2027, no Mortgage Matchup Center, em Phoenix. Volta o formato de três equipes (dois elencos dos Estados Unidos e um do Mundo, com oito jogadores cada), e a seleção segue com 24 All-Stars, 12 por conferência, sem trava de posição.
 
-A disputa no Oeste é brutal. Doncic, Wembanyama, Gilgeous-Alexander e Jokic parecem garantidos, e Flagg, Murray, Booker e Sengun são fortes candidatos. Mas o top 10 em pontos, a eficiência de elite (TS% acima de 61%), o protagonismo sem Doncic e a vice-liderança do Oeste colocam Reaves no primeiro escalão para ser escolhido como reserva, ou até para brigar bem acima do esperado no voto popular.
+Doncic, Wembanyama, Gilgeous-Alexander e Jokic parecem garantidos, e Flagg, Murray, Booker e Sengun são candidatos fortes. Mas o top 10 em pontos, a eficiência de elite, o protagonismo sem Doncic e a vice-liderança do Oeste colocam Reaves no primeiro escalão dos reservas.
 
 ## As datas da corrida
 
 A votação popular para os titulares fica aberta até **19 de janeiro de 2027**, com peso de 50% para a torcida, 25% para os jogadores e 25% para a imprensa. Os titulares saem em 24 de janeiro e os reservas, o caminho mais provável de Reaves, em 31 de janeiro. A primeira parcial de votos está prevista para amanhã, 29 de dezembro, que também é dia de voto triplo, assim como 5, 12 e 18 de janeiro.
 
-Se em 2025-26 as lesões impediram Reaves de estrear no jogo das estrelas, em 2026-27 ele não deixa margem para desculpas: os números evoluíram pelo sexto ano seguido, o rendimento sob pressão cresceu e o Lakers briga no topo. Em Phoenix, o lugar dele não é mais uma história bonita de superação. É mérito puro.
+Em 2025-26, as lesões seguraram Reaves em casa. Desta vez, os números subiram pelo sexto ano seguido, ele mostrou que aguenta o time nas costas e o Lakers briga pelo topo. Em Phoenix, o lugar dele não é mais uma história bonita de superação. É mérito.
