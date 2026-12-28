@@ -4,7 +4,7 @@ titulo: "Onde assistir Lakers x Grizzlies (27/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é às 23h de domingo (27), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-27T08:00:55-03:00
-atualizado: 2026-12-27T18:33:33-03:00
+atualizado: 2026-12-27T22:00:27-03:00
 foto: "jogo-401910206"
 legendaFoto: "Lakers x Grizzlies: domingo, 27/12, às 23h de Brasília"
 tags: ["Lakers","Grizzlies","Onde assistir"]
@@ -30,8 +30,9 @@ Nos Estados Unidos, passa em NBA TV, Spectrum Sports Net, Spectrum Sports Net + 
 
 **Lakers**
 
-- **Cameron Carr**: dúvida (contusão, quadril)
-- **Luka Doncic**: dúvida (contusão, quadríceps)
+- **Cameron Carr**: fora (contusão, quadril)
+- **Luka Doncic**: fora (contusão, quadríceps)
+- **Austin Reaves**: dúvida
 
 **Grizzlies**
 
