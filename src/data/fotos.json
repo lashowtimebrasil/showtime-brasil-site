@@ -241,6 +241,17 @@
     "fonte": "",
     "baixadaEm": "2026-12-28"
   },
+  "ajuste-8139652181-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8139652181-foto-1.jpg",
+    "largura": 1200,
+    "altura": 600,
+    "credito": "Reprodução / USA Today",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-28"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -262,6 +273,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_2023.jpg",
     "baixadaEm": "2026-12-26"
+  },
+  "austin-reaves-3": {
+    "nome": "Austin Reaves",
+    "arquivo": "/fotos/austin-reaves-3.jpg",
+    "largura": 1200,
+    "altura": 1896,
+    "credito": "Erik Drost / Wikimedia Commons",
+    "licenca": "CC BY 2.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by/2.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Austin_Reaves_drives.jpg",
+    "baixadaEm": "2026-12-28"
   },
   "austin-reaves-coast-to-coast": {
     "nome": "Austin Reaves em entrevista",
