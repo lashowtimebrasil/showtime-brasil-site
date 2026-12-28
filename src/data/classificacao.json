@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-28T02:52:59.287Z",
+  "atualizado": "2026-12-28T03:56:28.211Z",
   "oeste": [
     {
       "id": "24",
@@ -104,13 +104,13 @@
       "nomeCompleto": "Denver Nuggets",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
       "semente": 7,
-      "v": 17,
+      "v": 18,
       "d": 12,
-      "pct": ".586",
-      "atras": "8.5",
-      "sequencia": "W3",
-      "ultimos10": "6-4",
-      "casa": "5-6",
+      "pct": ".600",
+      "atras": "8",
+      "sequencia": "W4",
+      "ultimos10": "7-3",
+      "casa": "6-6",
       "fora": "11-6"
     },
     {
@@ -379,13 +379,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
       "semente": 9,
       "v": 14,
-      "d": 17,
-      "pct": ".452",
-      "atras": "9",
-      "sequencia": "W2",
-      "ultimos10": "7-3",
+      "d": 18,
+      "pct": ".438",
+      "atras": "9.5",
+      "sequencia": "L1",
+      "ultimos10": "6-4",
       "casa": "6-7",
-      "fora": "8-9"
+      "fora": "8-10"
     },
     {
       "id": "4",

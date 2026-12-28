@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-28T02:52:59.248Z",
+  "atualizado": "2026-12-28T03:56:28.186Z",
   "temporada": "2026-27",
   "recorde": "23-8",
   "time": {
@@ -1973,11 +1973,11 @@
       "id": "401910206",
       "data": "2026-12-28T02:00Z",
       "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_END_PERIOD",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "6:11",
-      "detalheEn": "6:11 - 2nd",
+      "periodo": 3,
+      "relogio": "0.1",
+      "detalheEn": "End of 3rd",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1985,26 +1985,26 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
+        "placar": 85,
         "venceu": null,
         "parciais": [],
         "recorde": null,
         "lideres": [
           {
             "categoria": "points",
-            "valor": "13",
+            "valor": "32",
             "jogador": "A. Reaves",
             "foto": null
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "8",
             "jogador": "A. Reaves",
             "foto": null
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
+            "valor": "8",
             "jogador": "W. Kessler",
             "foto": null
           }
@@ -2017,7 +2017,7 @@
         "nomeCompleto": "Memphis Grizzlies",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
         "lado": "away",
-        "placar": null,
+        "placar": 73,
         "venceu": null,
         "parciais": [],
         "recorde": null,
