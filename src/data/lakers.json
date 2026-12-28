@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-27T01:55:45.084Z",
+  "atualizado": "2026-12-28T02:52:59.248Z",
   "temporada": "2026-27",
   "recorde": "23-8",
   "time": {
@@ -1972,12 +1972,12 @@
     {
       "id": "401910206",
       "data": "2026-12-28T02:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/27 - 9:00 PM EST",
+      "periodo": 2,
+      "relogio": "6:11",
+      "detalheEn": "6:11 - 2nd",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1989,7 +1989,26 @@
         "venceu": null,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "13",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
       },
       "fora": {
         "id": "29",
