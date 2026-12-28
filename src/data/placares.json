@@ -1,834 +1,293 @@
 {
-  "atualizado": "2026-12-28T05:06:47.736Z",
-  "dia": "2026-12-27",
+  "atualizado": "2026-12-28T16:51:23.242Z",
+  "dia": "2026-12-28",
   "jogos": [
     {
-      "id": "401910195",
-      "data": "2026-12-27T20:30Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
+      "id": "401910207",
+      "data": "2026-12-29T00:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
       "relogio": "0.0",
-      "detalheEn": "Final",
+      "detalheEn": "12/28 - 7:30 PM EST",
       "casa": {
-        "id": "10",
-        "sigla": "HOU",
-        "nome": "Rockets",
-        "nomeCompleto": "Houston Rockets",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+        "id": "28",
+        "sigla": "TOR",
+        "nome": "Raptors",
+        "nomeCompleto": "Toronto Raptors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "lado": "home",
-        "placar": 102,
-        "venceu": false,
-        "parciais": [
-          27,
-          33,
-          19,
-          23
-        ],
-        "recorde": "22-9",
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
+        "recorde": "12-19",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "36",
-            "jogador": "A. Sengun",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+            "categoria": "pointsPerGame",
+            "valor": "19.7",
+            "jogador": "R. Barrett",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "18",
-            "jogador": "A. Sengun",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+            "categoria": "reboundsPerGame",
+            "valor": "7.3",
+            "jogador": "J. Poeltl",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png"
           },
           {
-            "categoria": "assists",
-            "valor": "5",
-            "jogador": "F. VanVleet",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2991230.png"
+            "categoria": "assistsPerGame",
+            "valor": "7.0",
+            "jogador": "I. Quickley",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           },
           {
             "categoria": "rating",
-            "valor": "36 PTS, 18 REB",
-            "jogador": "A. Sengun",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4871144.png"
+            "valor": "17.8 PPG, 3.8 RPG, 7.0 APG, 0.9 SPG, 0.0 BPG",
+            "jogador": "I. Quickley",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           }
         ]
       },
       "fora": {
-        "id": "25",
-        "sigla": "OKC",
-        "nome": "Thunder",
-        "nomeCompleto": "Oklahoma City Thunder",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+        "id": "3",
+        "sigla": "NO",
+        "nome": "Pelicans",
+        "nomeCompleto": "New Orleans Pelicans",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
         "lado": "away",
-        "placar": 119,
-        "venceu": true,
-        "parciais": [
-          31,
-          25,
-          32,
-          31
-        ],
-        "recorde": "18-14",
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
+        "recorde": "8-25",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "29",
-            "jogador": "J. McCain",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
+            "categoria": "pointsPerGame",
+            "valor": "22.7",
+            "jogador": "Z. Williamson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "7",
-            "jogador": "M. Peavy",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432185.png"
+            "categoria": "reboundsPerGame",
+            "valor": "7.5",
+            "jogador": "Y. Missi",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png"
           },
           {
-            "categoria": "assists",
-            "valor": "8",
-            "jogador": "B. Stirtz",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5241364.png"
+            "categoria": "assistsPerGame",
+            "valor": "5.2",
+            "jogador": "J. Fears",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           },
           {
             "categoria": "rating",
-            "valor": "29 PTS",
-            "jogador": "J. McCain",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4683778.png"
+            "valor": "22.7 PPG, 5.5 RPG, 3.0 APG, 1.6 SPG, 0.9 BPG",
+            "jogador": "Z. Williamson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
           }
         ]
       },
-      "local": "Toyota Center (Houston)",
-      "cidade": "Houston, TX",
+      "local": "Scotiabank Arena",
+      "cidade": "Toronto, ON",
       "tvEUA": [
-        "NBA League Pass/KSBI/Thunder App"
+        "NBA League Pass/GCSEN/Pelicans.com"
       ],
       "temporadaTipo": 2
     },
     {
-      "id": "401910196",
-      "data": "2026-12-27T23:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
+      "id": "401910208",
+      "data": "2026-12-29T01:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
       "relogio": "0.0",
-      "detalheEn": "Final",
+      "detalheEn": "12/28 - 8:00 PM EST",
       "casa": {
+        "id": "2",
+        "sigla": "BOS",
+        "nome": "Celtics",
+        "nomeCompleto": "Boston Celtics",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+        "lado": "home",
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
+        "recorde": "23-8",
+        "lideres": [
+          {
+            "categoria": "pointsPerGame",
+            "valor": "27.8",
+            "jogador": "J. Tatum",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+          },
+          {
+            "categoria": "reboundsPerGame",
+            "valor": "7.7",
+            "jogador": "N. Queta",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png"
+          },
+          {
+            "categoria": "assistsPerGame",
+            "valor": "6.9",
+            "jogador": "J. Tatum",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+          },
+          {
+            "categoria": "rating",
+            "valor": "27.8 PPG, 7.0 RPG, 6.9 APG, 1.1 SPG, 0.7 BPG",
+            "jogador": "J. Tatum",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+          }
+        ]
+      },
+      "fora": {
         "id": "5",
         "sigla": "CLE",
         "nome": "Cavaliers",
         "nomeCompleto": "Cleveland Cavaliers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
-        "lado": "home",
-        "placar": 123,
-        "venceu": true,
-        "parciais": [
-          30,
-          23,
-          39,
-          31
-        ],
+        "lado": "away",
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
         "recorde": "15-17",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "34",
+            "categoria": "pointsPerGame",
+            "valor": "25.3",
             "jogador": "D. Mitchell",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "10",
+            "categoria": "reboundsPerGame",
+            "valor": "8.4",
             "jogador": "J. Allen",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
           },
           {
-            "categoria": "assists",
-            "valor": "7",
+            "categoria": "assistsPerGame",
+            "valor": "6.7",
             "jogador": "J. Harden",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
           },
           {
             "categoria": "rating",
-            "valor": "34 PTS",
+            "valor": "25.3 PPG, 4.2 RPG, 5.2 APG, 1.6 SPG, 0.4 BPG",
             "jogador": "D. Mitchell",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
           }
         ]
       },
-      "fora": {
-        "id": "27",
-        "sigla": "WSH",
-        "nome": "Wizards",
-        "nomeCompleto": "Washington Wizards",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-        "lado": "away",
-        "placar": 104,
-        "venceu": false,
-        "parciais": [
-          29,
-          23,
-          20,
-          32
-        ],
-        "recorde": "12-21",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "24",
-            "jogador": "T. Young",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "10",
-            "jogador": "A. Davis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/6583.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "13",
-            "jogador": "T. Young",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "24 PTS, 13 AST",
-            "jogador": "T. Young",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
-          }
-        ]
-      },
-      "local": "Rocket Arena",
-      "cidade": "Cleveland, OH",
+      "local": "TD Garden",
+      "cidade": "Boston, MA",
       "tvEUA": [
-        "NBA League Pass/MNMT",
-        "DAZN CLE"
+        "NBC"
       ],
       "temporadaTipo": 2
     },
     {
-      "id": "401910197",
-      "data": "2026-12-27T23:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
+      "id": "401910209",
+      "data": "2026-12-29T02:00Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/28 - 9:00 PM EST",
       "casa": {
-        "id": "14",
-        "sigla": "MIA",
-        "nome": "Heat",
-        "nomeCompleto": "Miami Heat",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+        "id": "21",
+        "sigla": "PHX",
+        "nome": "Suns",
+        "nomeCompleto": "Phoenix Suns",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
         "lado": "home",
-        "placar": 123,
-        "venceu": false,
-        "parciais": [
-          38,
-          30,
-          19,
-          36
-        ],
-        "recorde": "20-12",
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
+        "recorde": "15-16",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "27",
-            "jogador": "G. Antetokounmpo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+            "categoria": "pointsPerGame",
+            "valor": "26.6",
+            "jogador": "D. Booker",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "10",
-            "jogador": "G. Antetokounmpo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png"
+            "categoria": "reboundsPerGame",
+            "valor": "6.5",
+            "jogador": "M. Bridges",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066383.png"
           },
           {
-            "categoria": "assists",
-            "valor": "6",
-            "jogador": "B. Adebayo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+            "categoria": "assistsPerGame",
+            "valor": "4.9",
+            "jogador": "D. Booker",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
           },
           {
             "categoria": "rating",
-            "valor": "26 PTS, 10 REB, 6 AST",
-            "jogador": "B. Adebayo",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png"
+            "valor": "26.6 PPG, 3.1 RPG, 4.9 APG, 1.0 SPG, 0.2 BPG",
+            "jogador": "D. Booker",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136193.png"
           }
         ]
       },
       "fora": {
-        "id": "30",
-        "sigla": "CHA",
-        "nome": "Hornets",
-        "nomeCompleto": "Charlotte Hornets",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+        "id": "9",
+        "sigla": "GS",
+        "nome": "Warriors",
+        "nomeCompleto": "Golden State Warriors",
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
         "lado": "away",
-        "placar": 129,
-        "venceu": true,
-        "parciais": [
-          27,
-          37,
-          38,
-          27
-        ],
-        "recorde": "13-18",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "33",
-            "jogador": "B. Miller",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "7",
-            "jogador": "H. Steinbach",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5281370.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "7",
-            "jogador": "D. Schroder",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "33 PTS",
-            "jogador": "B. Miller",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
-          }
-        ]
-      },
-      "local": "Kaseya Center",
-      "cidade": "Miami, FL",
-      "tvEUA": [
-        "NBA League Pass"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910198",
-      "data": "2026-12-27T23:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "18",
-        "sigla": "NY",
-        "nome": "Knicks",
-        "nomeCompleto": "New York Knicks",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-        "lado": "home",
-        "placar": 115,
-        "venceu": true,
-        "parciais": [
-          29,
-          27,
-          31,
-          28
-        ],
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
         "recorde": "16-16",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "27",
-            "jogador": "J. Brunson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
+            "categoria": "pointsPerGame",
+            "valor": "18.5",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "13",
-            "jogador": "K. Towns",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
+            "categoria": "reboundsPerGame",
+            "valor": "7.3",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
-            "categoria": "assists",
-            "valor": "7",
-            "jogador": "J. Brunson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "24 PTS, 13 REB",
-            "jogador": "K. Towns",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "17",
-        "sigla": "BKN",
-        "nome": "Nets",
-        "nomeCompleto": "Brooklyn Nets",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-        "lado": "away",
-        "placar": 106,
-        "venceu": false,
-        "parciais": [
-          36,
-          24,
-          22,
-          24
-        ],
-        "recorde": "12-20",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "23",
-            "jogador": "J. Randle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "8",
-            "jogador": "D. Sharpe",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "6",
-            "jogador": "D. Sharpe",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
+            "categoria": "assistsPerGame",
+            "valor": "4.3",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           },
           {
             "categoria": "rating",
-            "valor": "11 PTS, 8 REB, 6 AST",
-            "jogador": "D. Sharpe",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
+            "valor": "18.5 PPG, 7.3 RPG, 4.3 APG, 0.9 SPG, 0.8 BPG",
+            "jogador": "Y. Lendeborg",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
           }
         ]
       },
-      "local": "Madison Square Garden",
-      "cidade": "New York, NY",
-      "tvEUA": [
-        "NBA League Pass/DAZN (YES)"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910199",
-      "data": "2026-12-27T23:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "19",
-        "sigla": "ORL",
-        "nome": "Magic",
-        "nomeCompleto": "Orlando Magic",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-        "lado": "home",
-        "placar": 113,
-        "venceu": true,
-        "parciais": [
-          31,
-          23,
-          34,
-          25
-        ],
-        "recorde": "17-14",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "27",
-            "jogador": "K. Porter Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "8",
-            "jogador": "K. Porter Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "6",
-            "jogador": "W. Carter Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277847.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "27 PTS, 8 REB",
-            "jogador": "K. Porter Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397140.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "15",
-        "sigla": "MIL",
-        "nome": "Bucks",
-        "nomeCompleto": "Milwaukee Bucks",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
-        "lado": "away",
-        "placar": 92,
-        "venceu": false,
-        "parciais": [
-          24,
-          23,
-          19,
-          26
-        ],
-        "recorde": "5-28",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "16",
-            "jogador": "K. Ware",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "K. Ware",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105623.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "6",
-            "jogador": "K. Jakucionis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "16 PTS, 6 AST, 5 STL",
-            "jogador": "K. Jakucionis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5214640.png"
-          }
-        ]
-      },
-      "local": "Kia Center",
-      "cidade": "Orlando, FL",
-      "tvEUA": [
-        "NBA League Pass/MyMi/Bucks App"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910200",
-      "data": "2026-12-27T23:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "0.0",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "23",
-        "sigla": "SAC",
-        "nome": "Kings",
-        "nomeCompleto": "Sacramento Kings",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
-        "lado": "home",
-        "placar": 117,
-        "venceu": false,
-        "parciais": [
-          26,
-          34,
-          33,
-          24
-        ],
-        "recorde": "4-26",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "37",
-            "jogador": "D. Acuff Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "12",
-            "jogador": "D. Sabonis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "7",
-            "jogador": "D. Sabonis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "25 PTS, 12 REB, 7 AST",
-            "jogador": "D. Sabonis",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "26",
-        "sigla": "UTAH",
-        "nome": "Jazz",
-        "nomeCompleto": "Utah Jazz",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-        "lado": "away",
-        "placar": 122,
-        "venceu": true,
-        "parciais": [
-          39,
-          36,
-          22,
-          25
-        ],
-        "recorde": "9-24",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "25",
-            "jogador": "L. Markkanen",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "7",
-            "jogador": "J. Jackson Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277961.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "14",
-            "jogador": "K. George",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433627.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "25 PTS",
-            "jogador": "L. Markkanen",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066336.png"
-          }
-        ]
-      },
-      "local": "Golden 1 Center",
-      "cidade": "Sacramento, CA",
-      "tvEUA": [
-        "NBA League Pass/KJZZ-TV/Jazz+"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910201",
-      "data": "2026-12-28T00:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "0.0",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "8",
-        "sigla": "DET",
-        "nome": "Pistons",
-        "nomeCompleto": "Detroit Pistons",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
-        "lado": "home",
-        "placar": 104,
-        "venceu": true,
-        "parciais": [
-          34,
-          31,
-          22,
-          17
-        ],
-        "recorde": "19-13",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "19",
-            "jogador": "K. Huerter",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "15",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "9",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "19 PTS, 6 REB",
-            "jogador": "K. Huerter",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066372.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "22",
-        "sigla": "POR",
-        "nome": "Trail Blazers",
-        "nomeCompleto": "Portland Trail Blazers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-        "lado": "away",
-        "placar": 97,
-        "venceu": false,
-        "parciais": [
-          14,
-          26,
-          25,
-          32
-        ],
-        "recorde": "17-15",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "24",
-            "jogador": "T. Camara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "T. Camara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "6",
-            "jogador": "J. Morant",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4279888.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "24 PTS, 11 REB",
-            "jogador": "T. Camara",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431736.png"
-          }
-        ]
-      },
-      "local": "Little Caesars Arena",
-      "cidade": "Detroit, MI",
-      "tvEUA": [
-        "NBA League Pass/BlazerVision"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910202",
-      "data": "2026-12-28T00:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "0.0",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "24",
-        "sigla": "SA",
-        "nome": "Spurs",
-        "nomeCompleto": "San Antonio Spurs",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-        "lado": "home",
-        "placar": 132,
-        "venceu": true,
-        "parciais": [
-          28,
-          37,
-          38,
-          29
-        ],
-        "recorde": "28-6",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "26",
-            "jogador": "D. Harper",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "9",
-            "jogador": "T. Reed Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5105809.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "8",
-            "jogador": "D. Harper",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "26 PTS, 8 AST, 3 STL",
-            "jogador": "D. Harper",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "1",
-        "sigla": "ATL",
-        "nome": "Hawks",
-        "nomeCompleto": "Atlanta Hawks",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-        "lado": "away",
-        "placar": 96,
-        "venceu": false,
-        "parciais": [
-          19,
-          22,
-          31,
-          24
-        ],
-        "recorde": "18-13",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "16",
-            "jogador": "J. Wilson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431714.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "10",
-            "jogador": "Z. Ejiofor",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5106262.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "5",
-            "jogador": "K. Flemings",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5149077.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "12 PTS, 9 REB",
-            "jogador": "O. Okongwu",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431680.png"
-          }
-        ]
-      },
-      "local": "Frost Bank Center",
-      "cidade": "San Antonio, TX",
+      "local": "Mortgage Matchup Center",
+      "cidade": "Phoenix, AZ",
       "tvEUA": [
         "NBA League Pass",
-        "DAZN SAS"
+        "Arizona's Family CBS5/Suns Live/KPHE/KPHO"
       ],
       "temporadaTipo": 2
     },
     {
-      "id": "401910203",
-      "data": "2026-12-28T01:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
+      "id": "401910210",
+      "data": "2026-12-29T03:30Z",
+      "estado": "pre",
+      "status": "STATUS_SCHEDULED",
+      "concluido": false,
+      "periodo": 0,
+      "relogio": "0.0",
+      "detalheEn": "12/28 - 10:30 PM EST",
       "casa": {
         "id": "7",
         "sigla": "DEN",
@@ -836,141 +295,34 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "home",
-        "placar": 125,
-        "venceu": true,
-        "parciais": [
-          38,
-          20,
-          30,
-          37
-        ],
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
         "recorde": "18-12",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "38",
+            "categoria": "pointsPerGame",
+            "valor": "26.6",
             "jogador": "J. Murray",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "8",
-            "jogador": "K. Dunn",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2991139.png"
+            "categoria": "reboundsPerGame",
+            "valor": "10.0",
+            "jogador": "N. Jokic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
-            "categoria": "assists",
-            "valor": "12",
+            "categoria": "assistsPerGame",
+            "valor": "9.2",
             "jogador": "N. Jokic",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "rating",
-            "valor": "38 PTS",
-            "jogador": "J. Murray",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "11",
-        "sigla": "IND",
-        "nome": "Pacers",
-        "nomeCompleto": "Indiana Pacers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-        "lado": "away",
-        "placar": 102,
-        "venceu": false,
-        "parciais": [
-          23,
-          19,
-          29,
-          31
-        ],
-        "recorde": "14-18",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "21",
-            "jogador": "J. Huff",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065731.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "I. Zubac",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4017837.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "7",
-            "jogador": "A. Nembhard",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395712.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "21 PTS",
-            "jogador": "J. Huff",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065731.png"
-          }
-        ]
-      },
-      "local": "Ball Arena",
-      "cidade": "Denver, CO",
-      "tvEUA": [
-        "NBA League Pass/DAZN IND"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910204",
-      "data": "2026-12-28T01:30Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "0.0",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "9",
-        "sigla": "GS",
-        "nome": "Warriors",
-        "nomeCompleto": "Golden State Warriors",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-        "lado": "home",
-        "placar": 105,
-        "venceu": true,
-        "parciais": [
-          33,
-          22,
-          20,
-          30
-        ],
-        "recorde": "16-16",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "28",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "4",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "28 PTS, 11 REB",
-            "jogador": "Y. Lendeborg",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png"
+            "valor": "23.3 PPG, 10.0 RPG, 9.2 APG, 1.5 SPG, 0.8 BPG",
+            "jogador": "N. Jokic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           }
         ]
       },
@@ -981,253 +333,42 @@
         "nomeCompleto": "Minnesota Timberwolves",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
         "lado": "away",
-        "placar": 104,
-        "venceu": false,
-        "parciais": [
-          16,
-          32,
-          31,
-          25
-        ],
+        "placar": 0,
+        "venceu": null,
+        "parciais": [],
         "recorde": "21-12",
         "lideres": [
           {
-            "categoria": "points",
-            "valor": "22",
-            "jogador": "J. McDaniels",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
+            "categoria": "pointsPerGame",
+            "valor": "19.0",
+            "jogador": "L. Ball",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
           },
           {
-            "categoria": "rebounds",
-            "valor": "14",
+            "categoria": "reboundsPerGame",
+            "valor": "10.6",
             "jogador": "R. Gobert",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           },
           {
-            "categoria": "assists",
-            "valor": "6",
+            "categoria": "assistsPerGame",
+            "valor": "6.4",
             "jogador": "L. Ball",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
           },
           {
             "categoria": "rating",
-            "valor": "22 PTS",
+            "valor": "17.3 PPG, 6.4 RPG, 3.8 APG, 1.3 SPG, 0.8 BPG",
             "jogador": "J. McDaniels",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           }
         ]
       },
-      "local": "Chase Center",
-      "cidade": "San Francisco, CA",
+      "local": "Ball Arena",
+      "cidade": "Denver, CO",
       "tvEUA": [
-        "NBA League Pass/DAZN MIN"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910205",
-      "data": "2026-12-28T02:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "12",
-        "sigla": "LAC",
-        "nome": "Clippers",
-        "nomeCompleto": "LA Clippers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-        "lado": "home",
-        "placar": 117,
-        "venceu": false,
-        "parciais": [
-          30,
-          28,
-          27,
-          32
-        ],
-        "recorde": "6-25",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "21",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "9",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "7",
-            "jogador": "A. Gordon",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064290.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "21 PTS, 9 REB",
-            "jogador": "B. Lopez",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "20",
-        "sigla": "PHI",
-        "nome": "76ers",
-        "nomeCompleto": "Philadelphia 76ers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-        "lado": "away",
-        "placar": 119,
-        "venceu": true,
-        "parciais": [
-          34,
-          27,
-          28,
-          30
-        ],
-        "recorde": "21-11",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "39",
-            "jogador": "T. Maxey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "10",
-            "jogador": "J. Embiid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "8",
-            "jogador": "T. Maxey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "39 PTS, 8 AST, 3 STL",
-            "jogador": "T. Maxey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
-          }
-        ]
-      },
-      "local": "Intuit Dome",
-      "cidade": "Inglewood, CA",
-      "tvEUA": [
-        "NBA League Pass",
-        "ClipperVision"
-      ],
-      "temporadaTipo": 2
-    },
-    {
-      "id": "401910206",
-      "data": "2026-12-28T02:00Z",
-      "estado": "post",
-      "status": "STATUS_FINAL",
-      "concluido": true,
-      "periodo": 4,
-      "relogio": "12:00",
-      "detalheEn": "Final",
-      "casa": {
-        "id": "13",
-        "sigla": "LAL",
-        "nome": "Lakers",
-        "nomeCompleto": "Los Angeles Lakers",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-        "lado": "home",
-        "placar": 110,
-        "venceu": true,
-        "parciais": [
-          25,
-          24,
-          36,
-          25
-        ],
-        "recorde": "24-8",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "40",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "W. Kessler",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "9",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "40 PTS, 9 AST",
-            "jogador": "A. Reaves",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066457.png"
-          }
-        ]
-      },
-      "fora": {
-        "id": "29",
-        "sigla": "MEM",
-        "nome": "Grizzlies",
-        "nomeCompleto": "Memphis Grizzlies",
-        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-        "lado": "away",
-        "placar": 98,
-        "venceu": false,
-        "parciais": [
-          30,
-          27,
-          16,
-          25
-        ],
-        "recorde": "22-12",
-        "lideres": [
-          {
-            "categoria": "points",
-            "valor": "16",
-            "jogador": "C. Coward",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4903027.png"
-          },
-          {
-            "categoria": "rebounds",
-            "valor": "11",
-            "jogador": "Z. Edey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png"
-          },
-          {
-            "categoria": "assists",
-            "valor": "4",
-            "jogador": "C. Spencer",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433083.png"
-          },
-          {
-            "categoria": "rating",
-            "valor": "12 PTS, 11 REB, 3 BLK",
-            "jogador": "Z. Edey",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4600663.png"
-          }
-        ]
-      },
-      "local": "crypto.com Arena",
-      "cidade": "Los Angeles, CA",
-      "tvEUA": [
-        "NBA TV",
-        "Spectrum Sports Net/Spectrum Sports Net +",
-        "DAZN MEM"
+        "NBC",
+        "DAZN MIN"
       ],
       "temporadaTipo": 2
     }
