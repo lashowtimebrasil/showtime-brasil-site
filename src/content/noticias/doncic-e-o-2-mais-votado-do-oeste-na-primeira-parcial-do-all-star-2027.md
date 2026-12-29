@@ -23,16 +23,24 @@ Wembanyama tem **1.257.681 votos** e é o primeiro entre todos os jogadores. Don
 
 No Leste, Giannis lidera com **1.232.560 votos**. Jayson Tatum vem em segundo, com 1.086.735.
 
-Doncic é o único jogador do Lakers entre os cinco mais votados do Oeste. A divulgação da liga não traz a posição de Austin Reaves nem dos demais jogadores do time.
+## Os três favoritos do Lakers
 
-## Como funciona a votação
+Doncic é o único jogador do Lakers entre os cinco mais votados do Oeste. O comunicado da NBA traz só o top 5 de cada conferência.
+
+- **Luka Doncic:** 2º do Oeste, com 1.114.127 votos.
+- **Austin Reaves:** já aparece na lista, em 11º lugar. O Showtime Brasil [defendeu a candidatura dele ao All-Star](/n/1086/) em artigo recente.
+- **Walker Kessler:** ainda não aparece entre os mais votados.
+
+Os três são os favoritos do Lakers para disputar o All-Star Game.
+
+## Como votar
 
 Os torcedores respondem por **50%** da escolha dos titulares. Os jogadores da NBA e um painel de jornalistas valem **25% cada**. A votação não separa os candidatos por posição.
 
-A terça, 29 de dezembro, foi um “dia 3 por 1”: cada voto de torcedor contou três vezes. Os fãs podem votar todos os dias até terça, 19 de janeiro.
+A terça, 29 de dezembro, foi um “dia 3 por 1”: cada voto de torcedor contou três vezes. Os fãs votam todos os dias, com o NBA ID, pelo app da NBA ou no NBA.com, até terça, 19 de janeiro.
 
 ## O que vem a seguir
 
 A próxima atualização da votação está marcada para terça, **12 de janeiro**. O All-Star Game será no domingo, 21 de fevereiro, no Mortgage Matchup Center, em Phoenix, casa do Suns.
 
-O Lakers chega à disputa com a campanha de **24-8**, segundo lugar do Oeste, e com Reaves entre os dez maiores cestinhas da liga. O Showtime Brasil [defendeu a candidatura dele ao All-Star](/n/1086/) em artigo recente.
+O Lakers chega à disputa com a campanha de **24-8**, segundo lugar do Oeste, e com Reaves entre os dez maiores cestinhas da liga.
