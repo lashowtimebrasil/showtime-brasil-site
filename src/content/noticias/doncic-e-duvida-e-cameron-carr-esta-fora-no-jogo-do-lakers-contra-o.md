@@ -10,6 +10,8 @@ tags: ["Lakers", "Luka Doncic", "Cameron Carr", "Rockets", "Lesões"]
 fontes:
   - nome: "Jovan Buha (X): boletim de lesões do Lakers contra o Houston"
     url: "https://x.com/jovanbuha/status/2137715468568048095"
+  - nome: "BVM Sports: Doncic com contusão no quadríceps e gripe"
+    url: "https://bvmsports.com/2026/12/27/lakers-notes-doncics-flu-reaves-rise-and-rotation-changes/"
   - nome: "ESPN: calendário (dados do site)"
     url: "https://www.espn.com/nba/team/schedule/_/name/lal"
 rascunho: false
@@ -25,6 +27,10 @@ O comunicado traz dois nomes:
 - **Fora:** Cameron Carr (contusão no quadril direito).
 
 “Questionable” significa que o jogador ainda pode entrar em quadra. A decisão costuma sair perto do jogo, depois do aquecimento. Carr, ao contrário, já está descartado.
+
+## E a gripe?
+
+O boletim lista apenas a contusão no quadríceps. A gripe não aparece nele. Reportagens da imprensa americana dizem que Doncic também esteve com gripe nos últimos dias e precisou ficar afastado enquanto transmitia a doença. As datas variam de uma reportagem para outra, e o Lakers não detalhou o assunto no boletim. Doncic perdeu os dois jogos anteriores do time.
 
 ## Quando e onde é o jogo
 
