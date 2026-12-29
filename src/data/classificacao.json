@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-29T05:50:22.558Z",
+  "atualizado": "2026-12-29T07:17:10.902Z",
   "oeste": [
     {
       "id": "24",
@@ -50,12 +50,28 @@
       "fora": "8-6"
     },
     {
+      "id": "16",
+      "sigla": "MIN",
+      "nome": "Timberwolves",
+      "nomeCompleto": "Minnesota Timberwolves",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+      "semente": 4,
+      "v": 22,
+      "d": 12,
+      "pct": ".647",
+      "atras": "6",
+      "sequencia": "W1",
+      "ultimos10": "4-6",
+      "casa": "10-8",
+      "fora": "12-4"
+    },
+    {
       "id": "29",
       "sigla": "MEM",
       "nome": "Grizzlies",
       "nomeCompleto": "Memphis Grizzlies",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
-      "semente": 4,
+      "semente": 5,
       "v": 22,
       "d": 12,
       "pct": ".647",
@@ -64,22 +80,6 @@
       "ultimos10": "6-4",
       "casa": "9-8",
       "fora": "13-4"
-    },
-    {
-      "id": "16",
-      "sigla": "MIN",
-      "nome": "Timberwolves",
-      "nomeCompleto": "Minnesota Timberwolves",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
-      "semente": 5,
-      "v": 21,
-      "d": 12,
-      "pct": ".636",
-      "atras": "6.5",
-      "sequencia": "L2",
-      "ultimos10": "4-6",
-      "casa": "10-8",
-      "fora": "11-4"
     },
     {
       "id": "6",
@@ -105,12 +105,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
       "semente": 7,
       "v": 18,
-      "d": 12,
-      "pct": ".600",
-      "atras": "8",
-      "sequencia": "W4",
-      "ultimos10": "7-3",
-      "casa": "6-6",
+      "d": 13,
+      "pct": ".581",
+      "atras": "8.5",
+      "sequencia": "L1",
+      "ultimos10": "6-4",
+      "casa": "6-7",
       "fora": "11-6"
     },
     {
