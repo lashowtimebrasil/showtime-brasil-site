@@ -4,8 +4,8 @@ titulo: "Doncic é o 2º mais votado do Oeste na primeira parcial do All-Star 20
 autor: "Showtime Brasil"
 linhaFina: "Wembanyama lidera o Oeste com 1,26 milhão de votos. Luka aparece logo atrás, com 1,11 milhão, e é o único jogador do Lakers entre os cinco primeiros."
 data: 2026-12-29T16:05:00-03:00
-foto: "pauta-94-foto-1"
-legendaFoto: "Austin Reaves, de camisa amarela do Lakers e faixa na cabeça, olha para o lado durante jogo."
+foto: "ajuste-8196887920-foto-1"
+legendaFoto: "Luka Doncic, com o uniforme amarelo do All-Star Game, corre na quadra durante a partida das estrelas."
 tags: ["Lakers", "Luka Doncic", "All-Star 2027"]
 fontes:
   - nome: "NBA PR (X): primeiras parciais da votação do All-Star 2027"
