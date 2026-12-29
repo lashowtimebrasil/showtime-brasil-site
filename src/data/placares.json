@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-28T16:51:23.242Z",
+  "atualizado": "2026-12-29T01:43:54.168Z",
   "dia": "2026-12-28",
   "jogos": [
     {
       "id": "401910207",
       "data": "2026-12-29T00:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_HALFTIME",
       "concluido": false,
-      "periodo": 0,
+      "periodo": 2,
       "relogio": "0.0",
-      "detalheEn": "12/28 - 7:30 PM EST",
+      "detalheEn": "Halftime",
       "casa": {
         "id": "28",
         "sigla": "TOR",
@@ -18,34 +18,37 @@
         "nomeCompleto": "Toronto Raptors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 55,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          27,
+          28
+        ],
         "recorde": "12-19",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "19.7",
-            "jogador": "R. Barrett",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
-          },
-          {
-            "categoria": "reboundsPerGame",
-            "valor": "7.3",
+            "categoria": "points",
+            "valor": "14",
             "jogador": "J. Poeltl",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.0",
+            "categoria": "rebounds",
+            "valor": "5",
+            "jogador": "C. Murray-Boyles",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "6",
             "jogador": "I. Quickley",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
           },
           {
             "categoria": "rating",
-            "valor": "17.8 PPG, 3.8 RPG, 7.0 APG, 0.9 SPG, 0.0 BPG",
-            "jogador": "I. Quickley",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+            "valor": "14 PTS",
+            "jogador": "J. Poeltl",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png"
           }
         ]
       },
@@ -56,34 +59,37 @@
         "nomeCompleto": "New Orleans Pelicans",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 52,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          26,
+          26
+        ],
         "recorde": "8-25",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "22.7",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "categoria": "points",
+            "valor": "11",
+            "jogador": "J. Green",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.5",
-            "jogador": "Y. Missi",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png"
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "D. Queen",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.2",
+            "categoria": "assists",
+            "valor": "6",
             "jogador": "J. Fears",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           },
           {
             "categoria": "rating",
-            "valor": "22.7 PPG, 5.5 RPG, 3.0 APG, 1.6 SPG, 0.9 BPG",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "7 PTS, 6 AST",
+            "jogador": "J. Fears",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           }
         ]
       },
@@ -97,12 +103,12 @@
     {
       "id": "401910208",
       "data": "2026-12-29T01:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_END_PERIOD",
       "concluido": false,
-      "periodo": 0,
+      "periodo": 1,
       "relogio": "0.0",
-      "detalheEn": "12/28 - 8:00 PM EST",
+      "detalheEn": "End of 1st",
       "casa": {
         "id": "2",
         "sigla": "BOS",
@@ -110,34 +116,36 @@
         "nomeCompleto": "Boston Celtics",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 31,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          31
+        ],
         "recorde": "23-8",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "27.8",
-            "jogador": "J. Tatum",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+            "categoria": "points",
+            "valor": "11",
+            "jogador": "P. Pritchard",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.7",
-            "jogador": "N. Queta",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png"
+            "categoria": "rebounds",
+            "valor": "3",
+            "jogador": "P. George",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.9",
+            "categoria": "assists",
+            "valor": "5",
             "jogador": "J. Tatum",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
           },
           {
             "categoria": "rating",
-            "valor": "27.8 PPG, 7.0 RPG, 6.9 APG, 1.1 SPG, 0.7 BPG",
-            "jogador": "J. Tatum",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png"
+            "valor": "11 PTS",
+            "jogador": "P. Pritchard",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066354.png"
           }
         ]
       },
@@ -148,34 +156,36 @@
         "nomeCompleto": "Cleveland Cavaliers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 26,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          26
+        ],
         "recorde": "15-17",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "25.3",
-            "jogador": "D. Mitchell",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+            "categoria": "points",
+            "valor": "7",
+            "jogador": "P. Watson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "8.4",
+            "categoria": "rebounds",
+            "valor": "4",
             "jogador": "J. Allen",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.7",
-            "jogador": "J. Harden",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3992.png"
+            "categoria": "assists",
+            "valor": "2",
+            "jogador": "J. Allen",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png"
           },
           {
             "categoria": "rating",
-            "valor": "25.3 PPG, 4.2 RPG, 5.2 APG, 1.6 SPG, 0.4 BPG",
-            "jogador": "D. Mitchell",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3908809.png"
+            "valor": "7 PTS",
+            "jogador": "P. Watson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png"
           }
         ]
       },
