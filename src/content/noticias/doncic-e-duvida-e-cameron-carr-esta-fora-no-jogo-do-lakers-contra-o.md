@@ -4,8 +4,8 @@ titulo: "Doncic é dúvida e Cameron Carr está fora no jogo do Lakers contra o 
 autor: "Showtime Brasil"
 linhaFina: "No boletim de lesões divulgado para o jogo desta terça, Luka Doncic aparece como “questionable” por contusão no quadríceps direito. Carr está fora, com contusão no quadril."
 data: 2026-12-28T23:08:00-03:00
-foto: "luka-doncic-4"
-legendaFoto: "Luka Doncic, com a camisa 77 do Lakers, durante jogo da temporada."
+foto: "ajuste-8171479340-foto-1"
+legendaFoto: "Luka Doncic deitado na quadra, com as mãos no rosto, com o banco do Thunder ao fundo."
 tags: ["Lakers", "Luka Doncic", "Cameron Carr", "Rockets", "Lesões"]
 fontes:
   - nome: "Jovan Buha (X): boletim de lesões do Lakers contra o Houston"
