@@ -4,6 +4,7 @@ titulo: "Onde assistir Lakers x Rockets (30/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é à 0h30 de quarta (30), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-29T08:00:50-03:00
+atualizado: 2026-12-29T18:39:58-03:00
 foto: "jogo-401910219"
 legendaFoto: "Lakers x Rockets: quarta, 30/12, à 0h30 de Brasília"
 tags: ["Lakers","Rockets","Onde assistir"]
@@ -32,7 +33,9 @@ Nos Estados Unidos, passa em NBC, Spectrum Sports Net e Spectrum Sports Net +.
 - **Luka Doncic**: dúvida (contusão, quadríceps)
 - **Cameron Carr**: fora (contusão, quadril)
 
-**Rockets**: nenhum jogador na lista de lesões da ESPN.
+**Rockets**
+
+- **Tari Eason**: dúvida (coxa)
 
 A lista pode mudar até perto da bola ao alto.
 
