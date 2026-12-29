@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-29T04:01:55.995Z",
+  "atualizado": "2026-12-29T05:50:22.558Z",
   "oeste": [
     {
       "id": "24",
@@ -146,36 +146,36 @@
       "fora": "10-9"
     },
     {
-      "id": "9",
-      "sigla": "GS",
-      "nome": "Warriors",
-      "nomeCompleto": "Golden State Warriors",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+      "id": "21",
+      "sigla": "PHX",
+      "nome": "Suns",
+      "nomeCompleto": "Phoenix Suns",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
       "semente": 10,
       "v": 16,
       "d": 16,
       "pct": ".500",
       "atras": "11",
       "sequencia": "W1",
-      "ultimos10": "4-6",
-      "casa": "11-4",
-      "fora": "5-12"
+      "ultimos10": "6-4",
+      "casa": "8-9",
+      "fora": "8-7"
     },
     {
-      "id": "21",
-      "sigla": "PHX",
-      "nome": "Suns",
-      "nomeCompleto": "Phoenix Suns",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+      "id": "9",
+      "sigla": "GS",
+      "nome": "Warriors",
+      "nomeCompleto": "Golden State Warriors",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
       "semente": 11,
-      "v": 15,
-      "d": 16,
-      "pct": ".484",
+      "v": 16,
+      "d": 17,
+      "pct": ".485",
       "atras": "11.5",
-      "sequencia": "L2",
-      "ultimos10": "5-5",
-      "casa": "7-9",
-      "fora": "8-7"
+      "sequencia": "L1",
+      "ultimos10": "3-7",
+      "casa": "11-4",
+      "fora": "5-13"
     },
     {
       "id": "26",
