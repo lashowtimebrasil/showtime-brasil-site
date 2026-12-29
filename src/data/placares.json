@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-29T16:48:50.804Z",
+  "atualizado": "2026-12-29T23:35:32.770Z",
   "dia": "2026-12-29",
   "jogos": [
     {
@@ -123,9 +123,9 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "8.7",
-            "jogador": "N. Reid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+            "valor": "10.2",
+            "jogador": "M. Diabate",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
           },
           {
             "categoria": "assistsPerGame",
@@ -247,9 +247,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "18.9",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "13.5",
+            "jogador": "B. Lopez",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3448.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -259,15 +259,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "6.8",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "2.8",
+            "jogador": "M. Strus",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4065778.png"
           },
           {
             "categoria": "rating",
-            "valor": "18.9 PPG, 2.0 RPG, 6.8 APG, 0.8 SPG, 0.2 BPG",
-            "jogador": "D. Garland",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396907.png"
+            "valor": "16.1 PPG, 4.4 RPG, 3.9 APG, 0.8 SPG, 0.5 BPG",
+            "jogador": "B. Ingram",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3913176.png"
           }
         ]
       },
