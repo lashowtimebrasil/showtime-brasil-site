@@ -15,7 +15,7 @@ fontes:
 rascunho: false
 ---
 
-Luka Doncic é o segundo jogador mais votado do Oeste na primeira parcial da votação do All-Star 2027, divulgada pela NBA nesta terça, 29 de dezembro. Victor Wembanyama lidera a conferência, e Giannis Antetokounmpo comanda o Leste.
+Luka Doncic é o segundo jogador mais votado do Oeste na primeira parcial da votação do All-Star 2027, divulgada pela NBA nesta terça, 29 de dezembro. Victor Wembanyama lidera a conferência, e Giannis Antetokounmpo comanda o Leste. Hoje, dia 29, ainda dá tempo de ajudar o craque do Lakers: cada voto vale por três.
 
 ## Quem está na frente
 
@@ -35,9 +35,9 @@ Os três são os favoritos do Lakers para disputar o All-Star Game.
 
 ## Como votar
 
-Os torcedores respondem por **50%** da escolha dos titulares. Os jogadores da NBA e um painel de jornalistas valem **25% cada**. A votação não separa os candidatos por posição.
+**Hoje, terça, 29 de dezembro, é o “dia 3 por 1”: cada voto de torcedor vale por três.** É a hora de votar em Doncic, Reaves e Kessler.
 
-A terça, 29 de dezembro, foi um “dia 3 por 1”: cada voto de torcedor contou três vezes. Os fãs votam todos os dias, com o NBA ID, pelo app da NBA ou no NBA.com, até terça, 19 de janeiro.
+Os torcedores respondem por **50%** da escolha dos titulares. Os jogadores da NBA e um painel de jornalistas valem **25% cada**. A votação não separa os candidatos por posição. Os fãs votam todos os dias, com o NBA ID, pelo app da NBA ou no NBA.com, até terça, 19 de janeiro.
 
 ## O que vem a seguir
 
