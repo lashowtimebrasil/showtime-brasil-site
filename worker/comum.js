@@ -33,6 +33,17 @@ export function achaLink(texto) {
   return m ? m[0].replace(/[).,;!?]+$/, '') : '';
 }
 
+/** Sites que barram a leitura automática: só o link não basta, o robô pede o PDF ou o texto. */
+const SITES_FECHADOS = { 'nytimes.com': 'The New York Times / The Athletic', 'theathletic.com': 'The Athletic' };
+export function siteFechado(link) {
+  try {
+    const host = new URL(link).hostname;
+    return Object.entries(SITES_FECHADOS).find(([d]) => host === d || host.endsWith(`.${d}`))?.[1] || '';
+  } catch {
+    return '';
+  }
+}
+
 /** Título da issue. "resumo" é o link ou, sem link, o começo da observação ou o nome do documento. */
 export function tituloDaPauta(tipo, remetente, resumo) {
   let fonte = String(resumo || 'sem link').replace(/\s+/g, ' ').trim();
