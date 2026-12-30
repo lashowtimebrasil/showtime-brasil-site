@@ -4,8 +4,8 @@ titulo: "Doncic faz 40 pontos na volta e Lakers vence o Rockets por 131 a 113"
 autor: "Showtime Brasil"
 linhaFina: "Longe das quadras por duas partidas, o esloveno também deu 10 assistências, Quentin Grimes acertou sete bolas de três sem errar e o Lakers fechou a sequência em casa com campanha de 25 vitórias e 8 derrotas."
 data: 2026-12-30T03:37:00-03:00
-foto: "luka-doncic-cavaliers-2026"
-legendaFoto: "Luka Doncic, de camisa roxa do Lakers, em jogo de janeiro de 2026 contra o Cavaliers."
+foto: "ajuste-8213359224-foto-1"
+legendaFoto: "Luka Doncic cumprimenta Walker Kessler durante a vitória do Lakers sobre o Rockets, na crypto.com Arena."
 tags: ["Lakers", "Rockets", "Luka Doncic", "Quentin Grimes", "Pós-jogo"]
 fontes:
   - nome: "ESPN: boxscore de Rockets x Lakers"
