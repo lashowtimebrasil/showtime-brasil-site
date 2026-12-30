@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T05:52:14.935Z",
+  "atualizado": "2026-12-30T07:01:57.723Z",
   "oeste": [
     {
       "id": "24",
@@ -24,13 +24,13 @@
       "nomeCompleto": "Los Angeles Lakers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
       "semente": 2,
-      "v": 24,
+      "v": 25,
       "d": 8,
-      "pct": ".750",
-      "atras": "3.5",
-      "sequencia": "W1",
+      "pct": ".758",
+      "atras": "3",
+      "sequencia": "W2",
       "ultimos10": "7-3",
-      "casa": "11-5",
+      "casa": "12-5",
       "fora": "13-3"
     },
     {
@@ -41,13 +41,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
       "semente": 3,
       "v": 22,
-      "d": 9,
-      "pct": ".710",
-      "atras": "5",
-      "sequencia": "L1",
-      "ultimos10": "6-4",
+      "d": 10,
+      "pct": ".688",
+      "atras": "5.5",
+      "sequencia": "L2",
+      "ultimos10": "5-5",
       "casa": "14-3",
-      "fora": "8-6"
+      "fora": "8-7"
     },
     {
       "id": "16",
