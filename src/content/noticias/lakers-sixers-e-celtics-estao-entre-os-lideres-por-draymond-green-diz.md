@@ -1,0 +1,40 @@
+---
+id: 1100
+titulo: "Lakers, Sixers e Celtics estão “entre os líderes” por Draymond Green, diz Shams"
+autor: "Showtime Brasil"
+linhaFina: "Segundo Shams Charania, da ESPN, os três times lideram a disputa se o Wizards dispensarem o ala-pivô, que chegou a Washington na troca por Anthony Davis."
+data: 2026-12-29T21:04:00-03:00
+foto: "draymond-green-2"
+legendaFoto: "Draymond Green, ala-pivô de 36 anos, em jogo do Warriors"
+tags: ["Lakers", "Draymond Green", "Rumores"]
+fontes:
+  - nome: "Underdog NBA no X: resumo da informação de Shams Charania"
+    url: "https://x.com/UnderdogNBA/status/2138052062323568929"
+  - nome: "ESPN: Warriors conseguem Anthony Davis e enviam Draymond Green aos Wizards"
+    url: "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green"
+rascunho: false
+---
+
+O Lakers, o 76ers e o Celtics estão “entre os líderes” para contratar Draymond Green caso o Wizards o dispensem, segundo Shams Charania, da ESPN. A informação circulou na noite desta terça, 29 de dezembro, no perfil Underdog NBA, que resumiu o que Shams apurou.
+
+Trata-se de informação de bastidor. Green não foi dispensado, e o Lakers não fez nenhuma oferta pública.
+
+## De onde vem a pergunta
+
+Green foi para Washington na troca que levou Anthony Davis ao Warriors. O Wizards recebe o ala-pivô de 36 anos, com contrato de **US$ 27,6 milhões** que termina no fim da temporada, e o salário entra na troca para igualar valores. Ele faz **4,3 pontos por jogo**, os menores números desde a temporada de novato.
+
+A ESPN já tratava Green como candidato a um acordo de saída (buyout), e a troca ainda pode virar um negócio com mais times.
+
+## O que o Lakers precisaria resolver
+
+Nós já explicamos as regras de contratação de jogadores dispensados [nesta matéria](/n/1096/). O resumo:
+
+- O Lakers não é um time de apron, então a trava que impede esses times de assinar jogadores com salário anterior acima de US$ 15 milhões, em princípio, não vale para ele (leitura do Showtime Brasil).
+- A folha salarial está perto do primeiro apron, de US$ 209 milhões. Sobra pouco espaço, e o caminho mais provável seria um contrato mínimo de veterano.
+- Seria preciso abrir uma vaga no elenco.
+
+Green teria de aceitar ganhar uma fração do salário atual. É justamente isso que os times contenders costumam oferecer: um papel de reserva, a experiência de quatro títulos e a chance de brigar pelo anel.
+
+## O que vem a seguir
+
+Nada está decidido. O primeiro passo é saber se o Wizards vão dispensá-lo ou tentar outra troca. O Showtime Brasil acompanha e conta se houver novidade.
