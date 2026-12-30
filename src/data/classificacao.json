@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T03:53:02.567Z",
+  "atualizado": "2026-12-30T05:52:14.935Z",
   "oeste": [
     {
       "id": "24",
@@ -136,13 +136,13 @@
       "nomeCompleto": "Portland Trail Blazers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
       "semente": 9,
-      "v": 17,
+      "v": 18,
       "d": 15,
-      "pct": ".531",
-      "atras": "10.5",
-      "sequencia": "L4",
-      "ultimos10": "2-8",
-      "casa": "7-6",
+      "pct": ".545",
+      "atras": "10",
+      "sequencia": "W1",
+      "ultimos10": "3-7",
+      "casa": "8-6",
       "fora": "10-9"
     },
     {
@@ -233,12 +233,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
       "semente": 15,
       "v": 4,
-      "d": 26,
-      "pct": ".133",
-      "atras": "22.5",
-      "sequencia": "L4",
+      "d": 27,
+      "pct": ".129",
+      "atras": "23",
+      "sequencia": "L5",
       "ultimos10": "2-8",
-      "casa": "2-15",
+      "casa": "2-16",
       "fora": "2-11"
     }
   ],
@@ -266,14 +266,14 @@
       "nomeCompleto": "Philadelphia 76ers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
       "semente": 2,
-      "v": 21,
+      "v": 22,
       "d": 11,
-      "pct": ".656",
-      "atras": "3",
-      "sequencia": "W2",
+      "pct": ".667",
+      "atras": "2.5",
+      "sequencia": "W3",
       "ultimos10": "4-6",
       "casa": "11-6",
-      "fora": "10-5"
+      "fora": "11-5"
     },
     {
       "id": "14",
@@ -443,13 +443,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
       "semente": 13,
       "v": 12,
-      "d": 20,
-      "pct": ".375",
-      "atras": "12",
-      "sequencia": "L1",
-      "ultimos10": "5-5",
+      "d": 21,
+      "pct": ".364",
+      "atras": "12.5",
+      "sequencia": "L2",
+      "ultimos10": "4-6",
       "casa": "5-11",
-      "fora": "7-9"
+      "fora": "7-10"
     },
     {
       "id": "27",
