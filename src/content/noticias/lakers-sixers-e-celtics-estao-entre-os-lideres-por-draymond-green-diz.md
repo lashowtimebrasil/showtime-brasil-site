@@ -8,14 +8,14 @@ foto: "draymond-green-2"
 legendaFoto: "Draymond Green, ala-pivô de 36 anos, em jogo do Warriors"
 tags: ["Lakers", "Draymond Green", "Rumores"]
 fontes:
-  - nome: "Underdog NBA no X: resumo da informação de Shams Charania"
-    url: "https://x.com/UnderdogNBA/status/2138052062323568929"
+  - nome: "Shams Charania no X: vídeo do SportsCenter, da ESPN, com a informação"
+    url: "https://x.com/ShamsCharania/status/2138050890254745941/video/1"
   - nome: "ESPN: Warriors conseguem Anthony Davis e enviam Draymond Green aos Wizards"
     url: "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green"
 rascunho: false
 ---
 
-O Lakers, o 76ers e o Celtics estão “entre os líderes” para contratar Draymond Green caso o Wizards o dispensem, segundo Shams Charania, da ESPN. A informação circulou na noite desta terça, 29 de dezembro, no perfil Underdog NBA, que resumiu o que Shams apurou.
+O Lakers, o 76ers e o Celtics estão “entre os líderes” para contratar Draymond Green caso o Wizards o dispensem, segundo Shams Charania, da ESPN. Shams deu a notícia no SportsCenter, da ESPN dos Estados Unidos, na noite desta terça, 29 de dezembro. [Veja o vídeo](https://x.com/ShamsCharania/status/2138050890254745941/video/1).
 
 Trata-se de informação de bastidor. Green não foi dispensado, e o Lakers não fez nenhuma oferta pública.
 
