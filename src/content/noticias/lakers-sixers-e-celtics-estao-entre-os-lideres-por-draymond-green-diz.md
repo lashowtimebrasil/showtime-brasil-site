@@ -4,8 +4,8 @@ titulo: "Lakers, Sixers e Celtics estão “entre os líderes” por Draymond Gr
 autor: "Showtime Brasil"
 linhaFina: "Segundo Shams Charania, da ESPN, os três times lideram a disputa se o Wizards dispensarem o ala-pivô, que chegou a Washington na troca por Anthony Davis."
 data: 2026-12-29T21:04:00-03:00
-foto: "draymond-green-2"
-legendaFoto: "Draymond Green, ala-pivô de 36 anos, em jogo do Warriors"
+foto: "ajuste-8204358097-foto-1"
+legendaFoto: "Shams Charania no SportsCenter, ao dar a notícia da troca de Anthony Davis e Draymond Green."
 tags: ["Lakers", "Draymond Green", "Rumores"]
 fontes:
   - nome: "Shams Charania no X: vídeo do SportsCenter, da ESPN, com a informação"
