@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T20:42:56.022Z",
+  "atualizado": "2026-12-30T23:36:41.844Z",
   "dia": "2026-12-30",
   "jogos": [
     {
@@ -129,15 +129,15 @@
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "7.1",
-            "jogador": "I. Quickley",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+            "valor": "5.8",
+            "jogador": "J. Shead",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png"
           },
           {
             "categoria": "rating",
-            "valor": "18.0 PPG, 3.8 RPG, 7.1 APG, 0.9 SPG, 0.0 BPG",
-            "jogador": "I. Quickley",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395724.png"
+            "valor": "20.0 PPG, 6.0 RPG, 4.2 APG, 0.5 SPG, 0.3 BPG",
+            "jogador": "R. Barrett",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
           }
         ]
       },
