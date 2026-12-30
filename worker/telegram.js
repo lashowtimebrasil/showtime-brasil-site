@@ -7,7 +7,7 @@
 // Segredos no Cloudflare: TELEGRAM_BOT_TOKEN (do @BotFather), CODIGO_PAUTA, GITHUB_TOKEN.
 // Áudio vira texto pelo Workers AI (Whisper), grátis até ~200 minutos por dia.
 
-import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLink, corpoDaPauta, espera, json, marcaDocs, marcaFontes, sha256hex, tituloDaPauta } from './comum.js';
+import { AUTORES, EDITOR, REMETENTES, REPO, SITE, TIPOS, achaFonteDaFoto, achaLink, corpoDaPauta, espera, json, marcaDocs, marcaFontes, sha256hex, siteFechado, tituloDaPauta } from './comum.js';
 import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 import { materiaNoAr, textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
@@ -91,6 +91,8 @@ function painel(r) {
   for (const d of r.docs || []) linhas.push(`📄 ${esc(d.nome)}`);
   if (r.fotos.length) linhas.push(`📸 ${r.fotos.length} foto${r.fotos.length > 1 ? 's' : ''} para a manchete`);
   for (const o of r.obs) linhas.push(`• ${esc(o.length > 300 ? o.slice(0, 300) + '…' : o)}`);
+  const fechado = siteFechado(r.link);
+  if (fechado && !(r.docs || []).length) linhas.push('', `⚠️ O site ${esc(fechado)} não deixa robô ler a matéria. Mande também o <b>PDF</b> da página ou cole o <b>texto</b> aqui, antes de escolher o tipo.`);
   if (r.tipo) linhas.push(`Tipo: <b>${esc(r.tipo)}</b>`);
   linhas.push('', r.tipo ? 'Quem assina a matéria?' : 'Pode mandar áudio, foto ou texto. Quando terminar, escolha o tipo:');
   return linhas.join('\n');
@@ -262,7 +264,8 @@ async function tratar(update, env) {
   if (link && !r.link) {
     r.link = link;
     resto = resto.replace(link, '').replace(/\s+([.,;:!?]+)(\s|$)/g, '$2').trim();
-    avisos.push('🔗 Link anotado.');
+    const fechado = siteFechado(link);
+    avisos.push(fechado && !doc && !r.docs.length ? `🔗 Link anotado.\n⚠️ O site ${esc(fechado)} não deixa robô ler a matéria. Mande também o <b>PDF</b> da página ou cole o <b>texto</b> aqui.` : '🔗 Link anotado.');
   }
   if (resto) {
     r.obs.push(resto);

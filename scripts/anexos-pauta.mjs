@@ -4,12 +4,13 @@
 // Precisa de: GH_TOKEN (GitHub) e CHAVE_ROBO (o mesmo TELEGRAM_BOT_TOKEN do Cloudflare).
 // Fotos: anexos/foto-1.jpg, foto-2.jpg..., já registradas no banco de fotos (chave pauta-N-foto-1 ou ajuste-ID-foto-1);
 // no ajuste, a foto 1 já vira a manchete. Documentos: anexos/doc-1-<nome>; Word e PDF ganham também um .txt com o texto.
+// PDF sem texto dentro (feito com "Imprimir em PDF" ou escaneado) vira imagens: anexos/doc-1-<nome>-paginas/pagina-01.jpg...
 // O resumo do que foi feito fica em anexos/LEIA.txt.
 // A pasta anexos/ não vai para o repositório.
 
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fotoExterna } from './foto.mjs';
 
 const [modo, numero] = process.argv.slice(2);
@@ -74,6 +75,21 @@ function textoDoWord(arquivo) {
     .trim();
 }
 
+const PAGINAS_MAX = 20;
+/** Tira o texto do PDF. Se quase não houver texto, transforma as páginas em imagens para o Claude ler. Precisa do poppler-utils. */
+async function lerPdf(arquivo) {
+  const paginas = Number(execFileSync('pdfinfo', [arquivo]).toString().match(/^Pages:\s+(\d+)/m)?.[1]) || 1;
+  execFileSync('pdftotext', ['-layout', arquivo, `${arquivo}.txt`]);
+  const letras = (await readFile(`${arquivo}.txt`, 'utf8')).replace(/\s/g, '').length;
+  if (letras / paginas >= 100) return `${arquivo}: o texto está em ${arquivo}.txt.`;
+  await rm(`${arquivo}.txt`); // vazio ou quase: só confundiria
+  const pasta = `${arquivo}-paginas`;
+  await mkdir(pasta, { recursive: true });
+  execFileSync('pdftoppm', ['-jpeg', '-r', '110', '-l', String(PAGINAS_MAX), arquivo, `${pasta}/pagina`]);
+  const n = (await readdir(pasta)).length;
+  return `${arquivo}: este PDF não tem texto dentro, só a imagem das páginas. Leia com a ferramenta Read, uma por uma, as ${n} imagens da pasta ${pasta}/${paginas > n ? ` (o PDF tem ${paginas} páginas; só as ${n} primeiras viraram imagem)` : ''}. Trecho coberto ou ilegível: não adivinhe, deixe de fora e avise em "O que conferir".`;
+}
+
 await mkdir('anexos', { recursive: true });
 const leia = [];
 let n = 0;
@@ -120,7 +136,6 @@ if (modo === 'comentario' && leia.length) {
     console.log(`Manchete trocada em ${f}`);
   }
 }
-if (leia.length) await writeFile('anexos/LEIA.txt', leia.join('\n') + '\n');
 let d = 0;
 for (const doc of docs) {
   const b = await baixar(doc.id);
@@ -135,10 +150,11 @@ for (const doc of docs) {
       await writeFile(`${arquivo}.txt`, textoDoWord(arquivo));
       console.log(`Texto do Word: ${arquivo}.txt`);
     } else if (/\.pdf$/i.test(nome)) {
-      execFileSync('pdftotext', ['-layout', arquivo, `${arquivo}.txt`]);
-      console.log(`Texto do PDF: ${arquivo}.txt`);
+      leia.push(await lerPdf(arquivo));
+      console.log(leia.at(-1));
     }
   } catch (e) {
     console.log(`Não consegui tirar o texto de ${arquivo} (${e.message.split('\n')[0]}). O Claude lê o original.`);
   }
 }
+if (leia.length) await writeFile('anexos/LEIA.txt', leia.join('\n') + '\n');
