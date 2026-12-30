@@ -8,6 +8,7 @@ import Compartilhar from './Compartilhar.astro';
 import ProximosJogos from './ProximosJogos.astro';
 import CardNoticia from './CardNoticia.astro';
 import { urlCurta, urlNoticia, dataExtenso, fotoDe, tipoDe, materiasPublicadas, type Materia } from '../lib/dados';
+import { fotoGoogle } from '../lib/foto-google';
 import { SITE } from '../config';
 import { destacarCitacoes } from '../lib/citacoes';
 import Avatar from './Avatar.astro';
@@ -29,6 +30,7 @@ const { Content } = await render(materia);
 // HTML da matéria com as citações entre aspas destacadas em dourado (src/lib/citacoes.ts).
 const htmlMateria = materia.rendered?.html ? destacarCitacoes(materia.rendered.html) : '';
 const foto = fotoDe(d.foto);
+const capa = fotoGoogle(materia); // versão horizontal, para o Google e a prévia do link
 const curta = urlCurta(materia);
 const canonica = `${SITE.url}${urlNoticia(materia)}`;
 // Regra do Pedro (21/12): cada matéria com uma imagem diferente, para o leitor não achar que é a mesma notícia.
@@ -55,6 +57,7 @@ const ld = [
     inLanguage: 'pt-BR',
     mainEntityOfPage: canonica,
     image: [
+      ...(capa.nova ? [{ '@type': 'ImageObject', url: new URL(capa.arquivo, SITE.url).toString(), width: capa.largura, height: capa.altura, creditText: foto.credito }] : []),
       {
         '@type': 'ImageObject',
         url: new URL(foto.arquivo, SITE.url).toString(),
@@ -85,7 +88,7 @@ const ld = [
 ];
 ---
 
-<Base titulo={d.titulo} descricao={d.linhaFina} imagem={foto.arquivo} imagemLargura={foto.largura} imagemAltura={foto.altura} imagemAlt={d.legendaFoto || foto.nome} tipo="article" jsonLd={ld} publicado={d.data} modificado={d.atualizado}>
+<Base titulo={d.titulo} descricao={d.linhaFina} imagem={capa.arquivo} imagemLargura={capa.largura} imagemAltura={capa.altura} imagemInteira={foto.arquivo} imagemAlt={d.legendaFoto || foto.nome} tipo="article" jsonLd={ld} publicado={d.data} modificado={d.atualizado}>
   <div class="container grade com-lateral secao">
     <article>
       <nav class="trilha pequeno" aria-label="Você está em"><a href="/">Início</a> / <a href={secao.url}>{secao.nome}</a></nav>

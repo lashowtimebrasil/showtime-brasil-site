@@ -40,13 +40,13 @@ const ld = proximos.slice(0, 10).map((j) => ({
 ---
 
 <Base
-  titulo="Jogos do Lakers em horário de Brasília"
-  descricao={`Agenda completa do Los Angeles Lakers na temporada ${lakers.temporada} em horário de Brasília, onde assistir no Brasil, resultados e classificação.`}
+  titulo="Programação do Lakers: próximos jogos, horários e TV"
+  descricao={`Programação de jogos do Lakers na temporada ${lakers.temporada}: datas, horários de Brasília, onde assistir no Brasil, resultados e classificação.`}
   jsonLd={ld}
 >
   <div class="container secao">
     <span class="chapeu">Temporada {lakers.temporada} · campanha {lakers.recorde}</span>
-    <h1>Jogos do Lakers</h1>
+    <h1>Programação de jogos do Lakers</h1>
     <p class="suave">
       Todos os horários são de Brasília. A transmissão no Brasil é confirmada jogo a jogo; sem confirmação, vale o NBA League Pass. Agenda e resultados se atualizam
       sozinhos (última atualização: {carimbo(lakers.atualizado)}).

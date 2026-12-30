@@ -137,7 +137,7 @@ export async function materiaNoAr(env, pagina) {
   if (r.status !== 200) return null;
   const html = await r.text();
   const meta = (prop) => html.match(new RegExp(`<meta property="${prop}" content="([^"]*)"`))?.[1];
-  const imagem = meta('og:image');
+  const imagem = meta('showtime:foto') || meta('og:image'); // a foto inteira; a og:image é o recorte horizontal do Google
   if (!imagem) return null;
   return {
     imagem: desfazHtml(imagem),

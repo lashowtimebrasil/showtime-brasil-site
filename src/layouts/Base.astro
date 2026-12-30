@@ -16,6 +16,7 @@ interface Props {
   imagemLargura?: number;
   imagemAltura?: number;
   imagemAlt?: string;
+  imagemInteira?: string; // foto sem recorte da matéria: é a que o robô posta no X (worker/x.js)
   tipo?: 'website' | 'article';
   jsonLd?: object | object[];
   semIndex?: boolean;
@@ -32,6 +33,7 @@ const {
   imagemLargura,
   imagemAltura,
   imagemAlt,
+  imagemInteira,
   tipo = 'website',
   jsonLd,
   semIndex = false,
@@ -118,6 +120,7 @@ const blocosLd = [caminho === '/' ? ldSite : null, ...(Array.isArray(jsonLd) ? j
     {(imagemLargura || imagem === '/og-padrao.jpg') && <meta property="og:image:width" content={String(imagemLargura ?? 1200)} />}
     {(imagemAltura || imagem === '/og-padrao.jpg') && <meta property="og:image:height" content={String(imagemAltura ?? 630)} />}
     <meta property="og:image:alt" content={imagemAlt || titulo || tituloCompleto} />
+    {imagemInteira && <meta property="showtime:foto" content={new URL(imagemInteira, SITE.url).toString()} />}
     {publicado && <meta property="article:published_time" content={publicado.toISOString()} />}
     {modificado && <meta property="article:modified_time" content={modificado.toISOString()} />}
     <meta name="twitter:card" content="summary_large_image" />

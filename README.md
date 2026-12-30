@@ -227,6 +227,10 @@ No GitHub: aba **Actions → Dados e publicação → Run workflow**. Deve termi
 
 O GitHub desliga Actions agendadas de repositórios sem nenhuma atividade por 60 dias. Os próprios commits de dados contam como atividade, mas, se um dia a aba Actions mostrar o aviso, é só clicar em **Enable workflow**.
 
+### Fotos e o Google Discover
+
+O Discover não tem cadastro: o Google escolhe. Ele recomenda foto na horizontal (16:9) com 1.200 px de largura ou mais. O site cuida disso sozinho: cada matéria ganha uma versão 1200x675 em `/og/<número>.jpg` (`src/lib/foto-google.ts`), usada no Google e na prévia do link. O post do X continua com a foto inteira. Foto que não rende um recorte de pelo menos 960 px de largura fica como está, porque esticada sairia borrada: nesse caso, só uma foto maior resolve.
+
 ### 5. Google Search Console
 
 1. Entre em https://search.google.com/search-console e adicione a propriedade do tipo **Domínio**: `showtimebrasil.com`.

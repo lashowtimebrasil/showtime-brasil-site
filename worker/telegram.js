@@ -212,7 +212,9 @@ async function tratar(update, env) {
   const avisoFotoPequena =
     maior && Math.max(maior.width || 0, maior.height || 0) < 1000
       ? `\n⚠️ Essa foto é pequena (${maior.width} x ${maior.height} px) e vai ficar borrada na manchete. Se tiver uma maior, mande também: dica, no Google abra a imagem e salve a original, ou mande pelo clipe como <b>Arquivo</b>, que não perde qualidade.`
-      : '';
+      : maior && (maior.width || 0) < 1200
+        ? `\n💡 A foto serve, mas tem ${maior.width} px de largura. Para aparecer grande no Google, o ideal é foto <b>na horizontal, com 1.200 px ou mais</b>. Se tiver uma assim, mande também.`
+        : '';
   if (doc && (m.document.file_size || 0) > 20e6) {
     return enviar(env, chat, 'Esse arquivo passa de 20 MB, o limite do Telegram para robôs. Mande um PDF menor ou cole o texto aqui.');
   }
