@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T18:48:08.576Z",
+  "atualizado": "2026-12-30T20:42:56.022Z",
   "dia": "2026-12-30",
   "jogos": [
     {
@@ -346,15 +346,15 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "9.0",
-            "jogador": "J. Embiid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3059318.png"
+            "valor": "5.6",
+            "jogador": "J. Brown",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3917376.png"
           },
           {
             "categoria": "assistsPerGame",
-            "valor": "6.7",
-            "jogador": "L. James",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png"
+            "valor": "5.2",
+            "jogador": "T. Maxey",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431678.png"
           },
           {
             "categoria": "rating",
