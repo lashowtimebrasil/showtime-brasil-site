@@ -4,20 +4,14 @@ titulo: "Doncic, Redick e LaRavia falam da vitória sobre o Rockets: “Todos to
 autor: "Showtime Brasil"
 linhaFina: "Depois do 131 a 113, Doncic contou como foi perder o jogo de Natal, Redick elogiou a defesa de Walker Kessler e LaRavia disse que o time “está super conectado”."
 data: 2026-12-30T04:40:00-03:00
-foto: "laravia-pos-jogo-rockets"
-legendaFoto: "Jake LaRavia, que fez 15 pontos, em entrevista na quadra depois da vitória do Lakers sobre o Rockets."
+foto: "ajuste-8214013712-foto-1"
+legendaFoto: "Luka Doncic na entrevista depois da vitória sobre o Rockets, com o placar de 131 a 113 e os 40 pontos na tela."
 tags: ["Lakers", "Rockets", "Luka Doncic", "JJ Redick", "Jake LaRavia", "Austin Reaves", "Pós-jogo"]
-fontes:
-  - nome: "PurpGoldLakers (X): declarações de Jake LaRavia depois do jogo"
-    url: "https://x.com/PurpGoldLakers/status/2138157170999038239"
-  - nome: "PurpGoldLakers (X): declarações de JJ Redick"
-    url: "https://x.com/PurpGoldLakers/status/2138160936569729175"
-  - nome: "PurpGoldLakers (X): declarações de Luka Doncic"
-    url: "https://x.com/PurpGoldLakers/status/2138170270221467912"
+fontes: []
 rascunho: false
 ---
 
-Depois da vitória por **131 a 113** sobre o Houston Rockets, Luka Doncic, JJ Redick, Jake LaRavia e Austin Reaves falaram à imprensa. O tema central foi o clima do grupo. As declarações foram reunidas pelo perfil PurpGoldLakers, no X.
+Depois da vitória por **131 a 113** sobre o Houston Rockets, Luka Doncic, JJ Redick, Jake LaRavia e Austin Reaves falaram à imprensa. O tema central foi o clima do grupo. As falas são deles mesmos, na coletiva e nas entrevistas pós-jogo.
 
 O jogo em si, com os 40 pontos de Doncic na volta, está na [matéria do pós-jogo](/n/1103/).
 
