@@ -1,12 +1,12 @@
 ---
 id: 1107
-titulo: "LaRavia, Redick e Doncic falam da vitória sobre o Rockets: “Todos torcem um pelo outro”"
+titulo: "Doncic, Redick e LaRavia falam da vitória sobre o Rockets: “Todos torcem um pelo outro”"
 autor: "Showtime Brasil"
-linhaFina: "Depois do 131 a 113, o ala disse que o time “está super conectado”, o técnico elogiou a defesa de Walker Kessler e Doncic contou como foi perder o jogo de Natal."
+linhaFina: "Depois do 131 a 113, Doncic contou como foi perder o jogo de Natal, Redick elogiou a defesa de Walker Kessler e LaRavia disse que o time “está super conectado”."
 data: 2026-12-30T04:40:00-03:00
 foto: "laravia-pos-jogo-rockets"
 legendaFoto: "Jake LaRavia, que fez 15 pontos, em entrevista na quadra depois da vitória do Lakers sobre o Rockets."
-tags: ["Lakers", "Rockets", "Jake LaRavia", "JJ Redick", "Luka Doncic", "Austin Reaves", "Pós-jogo"]
+tags: ["Lakers", "Rockets", "Luka Doncic", "JJ Redick", "Jake LaRavia", "Austin Reaves", "Pós-jogo"]
 fontes:
   - nome: "PurpGoldLakers (X): declarações de Jake LaRavia depois do jogo"
     url: "https://x.com/PurpGoldLakers/status/2138157170999038239"
@@ -17,9 +17,35 @@ fontes:
 rascunho: false
 ---
 
-Depois da vitória por **131 a 113** sobre o Houston Rockets, Jake LaRavia, JJ Redick, Austin Reaves e Luka Doncic falaram à imprensa. O tema central foi o clima do grupo. As declarações foram reunidas pelo perfil PurpGoldLakers, no X.
+Depois da vitória por **131 a 113** sobre o Houston Rockets, Luka Doncic, JJ Redick, Jake LaRavia e Austin Reaves falaram à imprensa. O tema central foi o clima do grupo. As declarações foram reunidas pelo perfil PurpGoldLakers, no X.
 
 O jogo em si, com os 40 pontos de Doncic na volta, está na [matéria do pós-jogo](/n/1103/).
+
+## Doncic: a tristeza de perder o Natal
+
+Doncic voltou depois de perder o jogo de Natal, contra o 76ers. Ele disse que doeu ficar de fora.
+
+> Fiquei muito triste de perder o Natal. Quando criança, você sonha em jogar nesses dias. Todo mundo está assistindo, todos os bons times jogam. Mas eu não conseguia me mexer. Provavelmente fiquei dias sem me mexer.
+>
+> — Luka Doncic
+
+O esloveno também comentou o gesto para a câmera da quadra, que ele copiou de Reaves: “Nunca tinha feito. Eu vi o AR fazer e não sabia que a câmera funcionava. Foi um momento feliz”.
+
+Doncic elogiou Kessler (“incrível” contra Sengun, “especialmente no segundo tempo”) e dividiu os holofotes: “Às vezes é a noite de uma pessoa, às vezes de outra”, disse, citando LaRavia e Quentin Grimes, que acertou 7 de 7 nas bolas de três. Reaves, por sua vez, afirmou que Doncic “acha o ritmo mais rápido que a maioria” e que voltar de ausência e render como se nada tivesse acontecido “é impressionante”.
+
+## Redick: a defesa decidiu
+
+O técnico elogiou o ataque contra uma boa defesa, mas apontou outro momento como virada do jogo.
+
+> O que virou o jogo para nós foi o começo defensivo do terceiro quarto. Desafiei o Walker no intervalo, sem nada de dramático. Só disse: “Você vai ter um grande segundo tempo”.
+>
+> — JJ Redick
+
+Segundo Redick, Walker Kessler foi de novo “o líder da defesa” e esteve muito ativo na segunda etapa. Kessler terminou com 14 rebotes e 3 tocos.
+
+O técnico também elogiou o calouro Carson Cooper por ter marcado Alperen Sengun: “Não é tarefa fácil, ainda mais para um calouro. Fez um trabalho fantástico nos minutos que jogou”. De Sandro Mamukelashvili, disse que teve “um bom jogo de quadra”, cumpriu o plano defensivo e fez boas leituras nas infiltrações e nos passes.
+
+Sobre LaRavia, Redick destacou a decisão rápida: tudo começa em estar “pronto para o arremesso”. O time queria tocar na área pintada, já que o Rockets fecha muito o garrafão, para gerar bolas de três livres e ataques contra a defesa que corre para marcar.
 
 ## LaRavia: “Estamos super conectados”
 
@@ -38,32 +64,6 @@ Ele falou do ambiente do elenco: “Temos um grupo ótimo. Todo mundo torce um p
 Sobre o que vem pela frente, ele citou a sequência fora de casa: “Dá embalo para essa viagem. Temos quatro times do Leste para enfrentar e vencer, então precisamos estar prontos”.
 
 Reaves se disse “tão chocado quanto qualquer um no ginásio” com a enterrada: “Muito feliz, mas muito chocado ao mesmo tempo. Queria pular tão alto”.
-
-## Redick: a defesa decidiu
-
-O técnico elogiou o ataque contra uma boa defesa, mas apontou outro momento como virada do jogo.
-
-> O que virou o jogo para nós foi o começo defensivo do terceiro quarto. Desafiei o Walker no intervalo, sem nada de dramático. Só disse: “Você vai ter um grande segundo tempo”.
->
-> — JJ Redick
-
-Segundo Redick, Walker Kessler foi de novo “o líder da defesa” e esteve muito ativo na segunda etapa. Kessler terminou com 14 rebotes e 3 tocos.
-
-O técnico também elogiou o calouro Carson Cooper por ter marcado Alperen Sengun: “Não é tarefa fácil, ainda mais para um calouro. Fez um trabalho fantástico nos minutos que jogou”. De Sandro Mamukelashvili, disse que teve “um bom jogo de quadra”, cumpriu o plano defensivo e fez boas leituras nas infiltrações e nos passes.
-
-Sobre LaRavia, Redick destacou a decisão rápida: tudo começa em estar “pronto para o arremesso”. O time queria tocar na área pintada, já que o Rockets fecha muito o garrafão, para gerar bolas de três livres e ataques contra a defesa que corre para marcar.
-
-## Doncic: a tristeza de perder o Natal
-
-Doncic voltou depois de perder o jogo de Natal, contra o 76ers. Ele disse que doeu ficar de fora.
-
-> Fiquei muito triste de perder o Natal. Quando criança, você sonha em jogar nesses dias. Todo mundo está assistindo, todos os bons times jogam. Mas eu não conseguia me mexer. Provavelmente fiquei dias sem me mexer.
->
-> — Luka Doncic
-
-O esloveno também comentou o gesto para a câmera da quadra, que ele copiou de Reaves: “Nunca tinha feito. Eu vi o AR fazer e não sabia que a câmera funcionava. Foi um momento feliz”.
-
-Doncic elogiou Kessler (“incrível” contra Sengun, “especialmente no segundo tempo”) e dividiu os holofotes: “Às vezes é a noite de uma pessoa, às vezes de outra”, disse, citando LaRavia e Quentin Grimes, que acertou 7 de 7 nas bolas de três. Reaves, por sua vez, afirmou que Doncic “acha o ritmo mais rápido que a maioria” e que voltar de ausência e render como se nada tivesse acontecido “é impressionante”.
 
 ## O próximo jogo
 
