@@ -1,7 +1,7 @@
 {
-  "atualizado": "2026-12-23T16:48:58.905Z",
+  "atualizado": "2026-12-28T05:06:47.698Z",
   "temporada": "2026-27",
-  "recorde": "23-6",
+  "recorde": "24-8",
   "time": {
     "id": "13",
     "sigla": "LAL",
@@ -1847,12 +1847,12 @@
     {
       "id": "401910184",
       "data": "2026-12-24T03:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
-      "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/23 - 10:00 PM EST",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1860,11 +1860,30 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
-        "venceu": null,
+        "placar": 110,
+        "venceu": false,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "24",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "8",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "6",
+            "jogador": "S. Mamukelashvili",
+            "foto": null
+          }
+        ]
       },
       "fora": {
         "id": "7",
@@ -1873,8 +1892,8 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
         "lado": "away",
-        "placar": null,
-        "venceu": null,
+        "placar": 132,
+        "venceu": true,
         "parciais": [],
         "recorde": null,
         "lideres": []
@@ -1891,12 +1910,12 @@
     {
       "id": "401909099",
       "data": "2026-12-25T22:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
-      "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/25 - 5:00 PM EST",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1904,11 +1923,30 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
-        "venceu": null,
+        "placar": 104,
+        "venceu": false,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "25",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "6",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "15",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
       },
       "fora": {
         "id": "20",
@@ -1917,8 +1955,8 @@
         "nomeCompleto": "Philadelphia 76ers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
         "lado": "away",
-        "placar": null,
-        "venceu": null,
+        "placar": 126,
+        "venceu": true,
         "parciais": [],
         "recorde": null,
         "lideres": []
@@ -1934,12 +1972,12 @@
     {
       "id": "401910206",
       "data": "2026-12-28T02:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
-      "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/27 - 9:00 PM EST",
+      "estado": "post",
+      "status": "STATUS_FINAL",
+      "concluido": true,
+      "periodo": 4,
+      "relogio": "12:00",
+      "detalheEn": "Final",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -1947,11 +1985,30 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
-        "venceu": null,
+        "placar": 110,
+        "venceu": true,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "40",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "9",
+            "jogador": "A. Reaves",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "11",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
       },
       "fora": {
         "id": "29",
@@ -1960,8 +2017,8 @@
         "nomeCompleto": "Memphis Grizzlies",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
         "lado": "away",
-        "placar": null,
-        "venceu": null,
+        "placar": 98,
+        "venceu": false,
         "parciais": [],
         "recorde": null,
         "lideres": []
@@ -2104,6 +2161,7 @@
       "local": "United Center",
       "cidade": "Chicago, IL",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2147,6 +2205,7 @@
       "local": "Scotiabank Arena",
       "cidade": "Toronto, ON",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +"
       ],
@@ -2190,6 +2249,7 @@
       "local": "Capital One Arena",
       "cidade": "Washington, DC",
       "tvEUA": [
+        "NBA League Pass",
         "Spectrum Sports Net",
         "Spectrum Sports Net +",
         "MNMT"
