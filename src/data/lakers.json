@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-28T05:06:47.698Z",
+  "atualizado": "2026-12-30T03:53:02.525Z",
   "temporada": "2026-27",
   "recorde": "24-8",
   "time": {
@@ -2036,12 +2036,12 @@
     {
       "id": "401910219",
       "data": "2026-12-30T03:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/29 - 10:30 PM EST",
+      "periodo": 1,
+      "relogio": "7:19",
+      "detalheEn": "7:19 - 1st",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -2053,7 +2053,26 @@
         "venceu": null,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "3",
+            "jogador": "W. Kessler",
+            "foto": null
+          }
+        ]
       },
       "fora": {
         "id": "10",
