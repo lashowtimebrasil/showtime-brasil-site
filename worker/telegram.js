@@ -12,6 +12,7 @@ import { criarIssue, gh, publicarPedido, mudarManchete } from './github.js';
 import { estado } from './estado.js';
 import { materiaNoAr, textoDoPost, tituloNasRedes, vaiProInstagram } from './x.js';
 import { jogosParaRefazer, lerRedes } from './jogos.js';
+import { mudarTitulo } from './github.js';
 
 const API = (env) => env.TELEGRAM_API || 'https://api.telegram.org';
 
@@ -162,6 +163,7 @@ export async function ligar(request, env) {
       { command: 'ajuda', description: 'Como mandar pauta' },
       { command: 'cancelar', description: 'Desistir da pauta em montagem' },
       { command: 'manchete', description: 'Pedro: pôr ou tirar matéria das Manchetes' },
+      { command: 'titulo', description: 'Pedro: trocar o título de uma matéria publicada' },
       { command: 'instagram', description: 'Pedro: mandar uma matéria do site para o Instagram' },
       { command: 'jogos', description: 'Pedro: ligar ou desligar os cards dos jogos nas redes' },
       { command: 'entrar', description: 'Entrar com o código da diretoria' },
@@ -194,6 +196,7 @@ async function tratar(update, env) {
   if (!usuario) return enviar(env, chat, 'Para usar o robô, mande: <code>/entrar CÓDIGO</code> (o código da diretoria).');
   if (/^\/ajuda\b/.test(texto)) return enviar(env, chat, AJUDA);
   if (/^\/manchete\b/.test(texto)) return comandoManchete(env, db, uid, chat, texto);
+  if (/^\/titulo\b|^\/título/i.test(texto)) return comandoTitulo(env, db, uid, chat, texto);
   if (/^\/jogos\b/.test(texto)) return comandoJogos(env, db, uid, chat, texto);
   if (/^\/instagram\b/.test(texto)) return comandoInstagram(env, db, uid, chat, texto);
   if (/^\/cancelar\b/.test(texto)) {
@@ -383,6 +386,31 @@ async function comandoManchete(env, db, uid, chat, texto) {
   );
 }
 
+// ---------- Título de matéria publicada ----------
+
+/** /titulo <link> <título novo>: mostra o antes e o depois e só troca quando o Pedro confirma no botão. */
+async function comandoTitulo(env, db, uid, chat, texto) {
+  const editor = await db.ler('editor');
+  if (!editor || editor.uid !== uid) return enviar(env, chat, 'Só o Pedro troca o título das matérias.');
+  const link = achaLink(texto);
+  if (!link) {
+    return enviar(env, chat, '<b>Trocar o título de uma matéria publicada</b> (só o Pedro)\nMande o link e o título novo, tudo na mesma mensagem:\n<code>/titulo https://www.showtimebrasil.com/n/1006/ Título novo aqui</code>\n\nSe mandar só o link, eu mostro o título de hoje para você copiar e editar.');
+  }
+  const caminho = await arquivoDoLink(env, link);
+  if (!caminho) return enviar(env, chat, 'Não achei matéria nesse link. Mande o link do site (pode ser o curto, /n/…).');
+  const novo = texto.replace(/^\/t[ií]tulo(@\w+)?/i, '').replace(link, '').replace(/\s+/g, ' ').trim().replace(/^"(.*)"$/, '$1').trim();
+  const atual = await mudarTitulo(env, caminho); // sem título novo: só lê
+  if (!atual.ok) return enviar(env, chat, `⚠️ Não consegui: ${esc(atual.erro)}. Tente de novo em um minuto.`);
+  if (!novo) return enviar(env, chat, `O título de hoje é:\n<b>${esc(atual.titulo)}</b>\n\nToque para copiar, cole aqui, mude o que quiser e mande:\n<code>/titulo ${esc(link)} ${esc(atual.titulo)}</code>`);
+  if (novo === atual.titulo) return enviar(env, chat, 'Esse já é o título da matéria.');
+  if (novo.length < 10 || novo.length > 160) return enviar(env, chat, `O título precisa ter entre 10 e 160 letras. Esse tem ${novo.length}.`);
+  const em = Date.now();
+  await db.gravar(`titulo:${uid}`, { caminho, link, novo, em });
+  return enviar(env, chat, `✏️ <b>Trocar o título?</b>\n\nAntes: ${esc(atual.titulo)}\n\nDepois: <b>${esc(novo)}</b>${novo.length > 90 ? `\n\n⚠️ São ${novo.length} letras: no Google, o fim do título pode ser cortado.` : ''}`, {
+    reply_markup: teclado([[{ text: '✅ Sim, trocar', callback_data: `titsim:${em}` }], [{ text: '❌ Deixar como está', callback_data: `titnao:${em}` }]]),
+  });
+}
+
 // ---------- Cards de dia de jogo e de pós-jogo ----------
 
 /** /jogos mostra se está ligado e o que vem aí; /jogos ligar e /jogos desligar mudam. */
@@ -514,6 +542,24 @@ async function botao(q, env, db) {
   // Daqui para baixo, só o editor.
   const editor = await db.ler('editor');
   if (!editor || editor.uid !== uid) return responder('Só o Pedro aprova as matérias.');
+  if (acao === 'titsim' || acao === 'titnao') {
+    const t = await db.ler(`titulo:${uid}`);
+    // O número no botão é a hora do pedido: botão de um pedido velho não troca o título de outro.
+    if (!t || String(t.em) !== arg) {
+      await responder('Esse pedido já foi resolvido.');
+      return tirarBotoes();
+    }
+    if (acao === 'titnao') {
+      await responder();
+      await db.apagar(`titulo:${uid}`);
+      return editar('Ok, o título ficou como estava.');
+    }
+    await responder('Trocando...');
+    const r = await mudarTitulo(env, t.caminho, t.novo);
+    if (!r.ok) return enviar(env, chat, `⚠️ Não consegui trocar: ${esc(r.erro)}. Toque no botão de novo em um minuto.`);
+    await db.apagar(`titulo:${uid}`);
+    return editar(`✅ <b>Título trocado!</b> Em uns 2 minutos está no ar:\n<b>${esc(t.novo)}</b>\n${esc(t.link)}\n\nO endereço da página não muda, e o que já saiu no X e no Instagram continua com o título antigo.`);
+  }
   if (acao === 'refaz') {
     await responder('Postando de novo...');
     await tirarBotoes();

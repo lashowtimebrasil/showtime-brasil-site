@@ -76,6 +76,34 @@ export async function mudarManchete(env, caminho, por) {
   return r.ok ? { ok: true, titulo } : { ok: false, erro: `o GitHub não aceitou (${r.status})` };
 }
 
+/**
+ * Troca o título de uma matéria que já está no ar. Sem "novo", só lê o título atual.
+ * O nome do arquivo (e o endereço da página) não muda, para os links compartilhados continuarem valendo.
+ */
+export async function mudarTitulo(env, caminho, novo = null) {
+  if (!ehMateria(caminho)) return { ok: false, erro: 'esse link não é de uma matéria' };
+  const atual = await gh(env, `/repos/${REPO}/contents/${caminho}?ref=main`);
+  if (!atual.ok) return { ok: false, erro: atual.status === 404 ? 'não achei essa matéria no site' : `o GitHub não respondeu (${atual.status})` };
+  const texto = b64ParaTexto(atual.dados.content);
+  const cru = texto.match(/^titulo:[ \t]*(.*)$/m)?.[1].trim();
+  if (!cru) return { ok: false, erro: 'não achei o título no arquivo da matéria' };
+  let titulo = cru.replace(/^["']|["']$/g, '');
+  try {
+    if (cru.startsWith('"')) titulo = JSON.parse(cru); // aspas de dentro vêm escapadas
+  } catch {}
+  if (!novo || novo === titulo) return { ok: true, titulo };
+  const r = await gh(env, `/repos/${REPO}/contents/${caminho}`, {
+    method: 'PUT',
+    body: {
+      message: `Título: ${novo}\n\nAntes: ${titulo}\nPedido pelo robô do Telegram.`,
+      content: textoParaB64(texto.replace(/^titulo:.*$/m, () => `titulo: ${JSON.stringify(novo)}`)),
+      sha: atual.dados.sha,
+      branch: 'main',
+    },
+  });
+  return r.ok ? { ok: true, titulo: novo } : { ok: false, erro: `o GitHub não aceitou (${r.status})` };
+}
+
 export async function publicarPedido(env, pr, { manchete = false } = {}) {
   const p = await gh(env, `/repos/${REPO}/pulls/${pr}`);
   if (!p.ok) return { ok: false, erro: `não achei o pedido (${p.status})` };
