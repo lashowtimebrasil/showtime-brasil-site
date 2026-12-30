@@ -19,7 +19,7 @@ O Lakers, o 76ers e o Celtics estão “entre os líderes” para contratar Dray
 
 Trata-se de informação de bastidor. Green não foi dispensado, e o Lakers não fez nenhuma oferta pública.
 
-## De onde vem a pergunta
+## Como Green foi parar em Washington
 
 Green foi para Washington na troca que levou Anthony Davis ao Warriors. O Wizards recebe o ala-pivô de 36 anos, com contrato de **US$ 27,6 milhões** que termina no fim da temporada, e o salário entra na troca para igualar valores. Ele faz **4,3 pontos por jogo**, os menores números desde a temporada de novato.
 
