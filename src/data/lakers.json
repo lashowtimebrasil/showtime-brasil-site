@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T03:53:02.525Z",
+  "atualizado": "2026-12-30T04:54:55.693Z",
   "temporada": "2026-27",
   "recorde": "24-8",
   "time": {
@@ -2037,11 +2037,11 @@
       "id": "401910219",
       "data": "2026-12-30T03:30Z",
       "estado": "in",
-      "status": "STATUS_IN_PROGRESS",
+      "status": "STATUS_HALFTIME",
       "concluido": false,
-      "periodo": 1,
-      "relogio": "7:19",
-      "detalheEn": "7:19 - 1st",
+      "periodo": 2,
+      "relogio": "0.0",
+      "detalheEn": "Halftime",
       "casa": {
         "id": "13",
         "sigla": "LAL",
@@ -2049,26 +2049,26 @@
         "nomeCompleto": "Los Angeles Lakers",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
         "lado": "home",
-        "placar": null,
+        "placar": 60,
         "venceu": null,
         "parciais": [],
         "recorde": null,
         "lideres": [
           {
             "categoria": "points",
-            "valor": "7",
+            "valor": "22",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "assists",
-            "valor": "1",
+            "valor": "4",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
+            "valor": "6",
             "jogador": "W. Kessler",
             "foto": null
           }
@@ -2081,7 +2081,7 @@
         "nomeCompleto": "Houston Rockets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
         "lado": "away",
-        "placar": null,
+        "placar": 59,
         "venceu": null,
         "parciais": [],
         "recorde": null,
