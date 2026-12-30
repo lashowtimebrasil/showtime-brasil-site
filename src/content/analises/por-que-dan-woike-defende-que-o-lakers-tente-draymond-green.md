@@ -1,6 +1,6 @@
 ---
 id: 1114
-titulo: "Por que Dan Woike defende que o Lakers tente Draymond Green"
+titulo: "Por que o Lakers precisa trazer Draymond Green, segundo Dan Woike"
 autor: "Showtime Brasil"
 linhaFina: "Setorista do The Athletic diz que o veterano cobre as duas carências do elenco, experiência de playoffs e dureza, e que o risco compensa. Ele também lista o que pode dar errado."
 data: 2026-12-30T19:39:00-03:00
