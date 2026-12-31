@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T07:01:57.723Z",
+  "atualizado": "2026-12-31T02:50:20.219Z",
   "oeste": [
     {
       "id": "24",
@@ -201,13 +201,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
       "semente": 13,
       "v": 8,
-      "d": 26,
-      "pct": ".235",
-      "atras": "20.5",
-      "sequencia": "L8",
+      "d": 27,
+      "pct": ".229",
+      "atras": "21",
+      "sequencia": "L9",
       "ultimos10": "1-9",
       "casa": "4-15",
-      "fora": "4-11"
+      "fora": "4-12"
     },
     {
       "id": "12",
@@ -292,12 +292,28 @@
       "fora": "7-8"
     },
     {
+      "id": "8",
+      "sigla": "DET",
+      "nome": "Pistons",
+      "nomeCompleto": "Detroit Pistons",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+      "semente": 4,
+      "v": 20,
+      "d": 13,
+      "pct": ".606",
+      "atras": "4.5",
+      "sequencia": "W3",
+      "ultimos10": "5-5",
+      "casa": "9-7",
+      "fora": "11-6"
+    },
+    {
       "id": "1",
       "sigla": "ATL",
       "nome": "Hawks",
       "nomeCompleto": "Atlanta Hawks",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-      "semente": 4,
+      "semente": 5,
       "v": 19,
       "d": 13,
       "pct": ".594",
@@ -306,22 +322,6 @@
       "ultimos10": "5-5",
       "casa": "9-7",
       "fora": "10-6"
-    },
-    {
-      "id": "8",
-      "sigla": "DET",
-      "nome": "Pistons",
-      "nomeCompleto": "Detroit Pistons",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
-      "semente": 5,
-      "v": 19,
-      "d": 13,
-      "pct": ".594",
-      "atras": "5",
-      "sequencia": "W2",
-      "ultimos10": "5-5",
-      "casa": "8-7",
-      "fora": "11-6"
     },
     {
       "id": "19",
