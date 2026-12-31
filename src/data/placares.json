@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-31T18:44:45.045Z",
+  "atualizado": "2026-12-31T19:43:45.806Z",
   "dia": "2026-12-31",
   "jogos": [
     {
@@ -8,9 +8,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "9:47",
-      "detalheEn": "9:47 - 2nd",
+      "periodo": 3,
+      "relogio": "4:49",
+      "detalheEn": "4:49 - 3rd",
       "casa": {
         "id": "30",
         "sigla": "CHA",
@@ -18,37 +18,38 @@
         "nomeCompleto": "Charlotte Hornets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
         "lado": "home",
-        "placar": 36,
+        "placar": 68,
         "venceu": null,
         "parciais": [
           29,
-          7
+          29,
+          10
         ],
         "recorde": "14-18",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "8",
+            "valor": "14",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
+            "valor": "7",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           },
           {
             "categoria": "assists",
-            "valor": "3",
-            "jogador": "N. Reid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+            "valor": "4",
+            "jogador": "M. Diabate",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
           },
           {
             "categoria": "rating",
-            "valor": "7 PTS",
-            "jogador": "N. Reid",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
+            "valor": "8 PTS",
+            "jogador": "M. Diabate",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
           }
         ]
       },
@@ -59,35 +60,36 @@
         "nomeCompleto": "San Antonio Spurs",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "lado": "away",
-        "placar": 27,
+        "placar": 66,
         "venceu": null,
         "parciais": [
           24,
-          3
+          31,
+          11
         ],
         "recorde": "29-6",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "11",
+            "valor": "22",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
+            "valor": "10",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "9",
             "jogador": "S. Castle",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
           },
           {
             "categoria": "rating",
-            "valor": "11 PTS",
+            "valor": "22 PTS, 10 REB, 3 BLK",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           }
@@ -585,9 +587,9 @@
         "lideres": [
           {
             "categoria": "pointsPerGame",
-            "valor": "22.2",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "14.9",
+            "jogador": "J. Fears",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           },
           {
             "categoria": "reboundsPerGame",
@@ -603,9 +605,9 @@
           },
           {
             "categoria": "rating",
-            "valor": "22.2 PPG, 5.4 RPG, 2.9 APG, 1.5 SPG, 0.8 BPG",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "14.9 PPG, 4.5 RPG, 5.2 APG, 1.2 SPG, 0.5 BPG",
+            "jogador": "J. Fears",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
           }
         ]
       },
