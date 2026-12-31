@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-30T23:36:41.844Z",
+  "atualizado": "2026-12-31T00:53:59.761Z",
   "dia": "2026-12-30",
   "jogos": [
     {
       "id": "401910220",
       "data": "2026-12-31T00:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/30 - 7:00 PM EST",
+      "periodo": 2,
+      "relogio": "7:49",
+      "detalheEn": "7:49 - 2nd",
       "casa": {
         "id": "8",
         "sigla": "DET",
@@ -18,32 +18,35 @@
         "nomeCompleto": "Detroit Pistons",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 36,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          31,
+          5
+        ],
         "recorde": "19-13",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "15.2",
-            "jogador": "D. Robinson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png"
+            "categoria": "points",
+            "valor": "7",
+            "jogador": "I. Joe",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "8.5",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+            "categoria": "rebounds",
+            "valor": "7",
+            "jogador": "J. Duren",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "5.8",
-            "jogador": "A. Thompson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
+            "categoria": "assists",
+            "valor": "4",
+            "jogador": "D. Jenkins",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107199.png"
           },
           {
             "categoria": "rating",
-            "valor": "11.3 PPG, 8.5 RPG, 5.8 APG, 1.5 SPG, 1.1 BPG",
+            "valor": "6 PTS",
             "jogador": "A. Thompson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4684742.png"
           }
@@ -56,34 +59,37 @@
         "nomeCompleto": "New Orleans Pelicans",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 37,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          23,
+          14
+        ],
         "recorde": "8-26",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "22.3",
+            "categoria": "points",
+            "valor": "9",
+            "jogador": "J. Green",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4437244.png"
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "3",
             "jogador": "Z. Williamson",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.3",
-            "jogador": "Y. Missi",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5061589.png"
-          },
-          {
-            "categoria": "assistsPerGame",
-            "valor": "5.3",
-            "jogador": "J. Fears",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5144091.png"
+            "categoria": "assists",
+            "valor": "3",
+            "jogador": "D. Queen",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
           },
           {
             "categoria": "rating",
-            "valor": "22.3 PPG, 5.4 RPG, 3.0 APG, 1.5 SPG, 0.9 BPG",
-            "jogador": "Z. Williamson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395628.png"
+            "valor": "8 PTS",
+            "jogador": "D. Queen",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4869780.png"
           }
         ]
       },
@@ -97,12 +103,12 @@
     {
       "id": "401910221",
       "data": "2026-12-31T00:30Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/30 - 7:30 PM EST",
+      "periodo": 1,
+      "relogio": "7:22",
+      "detalheEn": "7:22 - 1st",
       "casa": {
         "id": "28",
         "sigla": "TOR",
@@ -110,34 +116,36 @@
         "nomeCompleto": "Toronto Raptors",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 18,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          18
+        ],
         "recorde": "13-19",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "20.0",
-            "jogador": "R. Barrett",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
-          },
-          {
-            "categoria": "reboundsPerGame",
-            "valor": "7.4",
-            "jogador": "J. Poeltl",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png"
-          },
-          {
-            "categoria": "assistsPerGame",
-            "valor": "5.8",
+            "categoria": "points",
+            "valor": "11",
             "jogador": "J. Shead",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png"
           },
           {
-            "categoria": "rating",
-            "valor": "20.0 PPG, 6.0 RPG, 4.2 APG, 0.5 SPG, 0.3 BPG",
+            "categoria": "rebounds",
+            "valor": "1",
             "jogador": "R. Barrett",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+          },
+          {
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "R. Barrett",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4395625.png"
+          },
+          {
+            "categoria": "rating",
+            "valor": "11 PTS",
+            "jogador": "J. Shead",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432241.png"
           }
         ]
       },
@@ -148,32 +156,34 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 16,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          16
+        ],
         "recorde": "12-21",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "17.4",
+            "categoria": "points",
+            "valor": "6",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "7.0",
-            "jogador": "A. Dybantsa",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
+            "categoria": "rebounds",
+            "valor": "1",
+            "jogador": "T. Johnson",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5238230.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "9.1",
+            "categoria": "assists",
+            "valor": "3",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "17.4 PPG, 2.8 RPG, 9.1 APG, 1.2 SPG, 0.2 BPG",
+            "valor": "6 PTS",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           }
