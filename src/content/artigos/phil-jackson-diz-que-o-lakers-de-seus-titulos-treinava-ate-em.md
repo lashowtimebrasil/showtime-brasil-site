@@ -48,9 +48,10 @@ A comparação é saborosa, mas pede cuidado.
 - **A memória escolhe.** Jackson fala de lembranças e de conversas com o preparador, não de estatísticas. Nenhuma foi apresentada no post.
 
 Também é fato que o debate sobre os fundamentos existe. Técnicos e analistas criticam há anos o excesso de passos e de conduções no limite da regra.
+
 ## O que isso significa para o Lakers
 
-Jackson é parte da história do clube, com os cinco títulos de Kobe Bryant e Shaquille O’Neal (2000, 2001 e 2002) e depois de Kobe e Pau Gasol (2009 e 2010). Por isso a fala pesa para o torcedor.
+Jackson é parte da história do clube: os três títulos com Kobe Bryant e Shaquille O’Neal (2000, 2001 e 2002) e os dois seguintes com Kobe e Pau Gasol (2009 e 2010). Por isso a fala pesa para o torcedor.
 
 O Lakers de hoje também tem de administrar a carga de seus astros. Quando um técnico lendário diz que treinar mais não machuca, é inevitável perguntar o que a comissão técnica de hoje pensa. Mas a resposta não está no post, e este texto não vai inventá-la.
 
