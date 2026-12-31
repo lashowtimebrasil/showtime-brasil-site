@@ -4,8 +4,8 @@ titulo: "Kessler vira dúvida e Carr volta ao Lakers; Zion está fora pelo Pelic
 autor: "Showtime Brasil"
 linhaFina: "Walker Kessler, titular, passou a ser dúvida por doença para o jogo desta quinta, em Nova Orleans, mas Cameron Carr foi liberado. Do outro lado, Zion Williamson não joga."
 data: 2026-12-31T16:35:00-03:00
-foto: "smoothie-king-center"
-legendaFoto: "Vista interna do Smoothie King Center, em Nova Orleans, onde o Lakers enfrenta o Pelicans."
+foto: "ajuste-8263843393-foto-1"
+legendaFoto: "Jogador sorri durante entrevista coletiva, diante do painel do Lakers e da UCLA Health."
 tags: ["Lakers", "Walker Kessler", "Cameron Carr", "Pelicans", "Zion Williamson"]
 fontes:
   - nome: "Trevor Lane (Lakers Nation) no X: situação de Carr e Kessler, segundo o Lakers"
