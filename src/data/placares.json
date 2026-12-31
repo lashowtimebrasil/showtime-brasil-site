@@ -1,16 +1,16 @@
 {
-  "atualizado": "2026-12-31T16:47:42.000Z",
+  "atualizado": "2026-12-31T18:44:45.045Z",
   "dia": "2026-12-31",
   "jogos": [
     {
       "id": "401910226",
       "data": "2026-12-31T18:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/31 - 1:00 PM EST",
+      "periodo": 2,
+      "relogio": "9:47",
+      "detalheEn": "9:47 - 2nd",
       "casa": {
         "id": "30",
         "sigla": "CHA",
@@ -18,32 +18,35 @@
         "nomeCompleto": "Charlotte Hornets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 36,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          29,
+          7
+        ],
         "recorde": "14-18",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "19.9",
+            "categoria": "points",
+            "valor": "8",
             "jogador": "B. Miller",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "10.0",
-            "jogador": "M. Diabate",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433249.png"
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "B. Miller",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "4.2",
-            "jogador": "D. Schroder",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032979.png"
+            "categoria": "assists",
+            "valor": "3",
+            "jogador": "N. Reid",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
           },
           {
             "categoria": "rating",
-            "valor": "17.8 PPG, 8.7 RPG, 2.6 APG, 1.0 SPG, 0.7 BPG",
+            "valor": "7 PTS",
             "jogador": "N. Reid",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4396971.png"
           }
@@ -56,32 +59,35 @@
         "nomeCompleto": "San Antonio Spurs",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 27,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24,
+          3
+        ],
         "recorde": "29-6",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "31.7",
+            "categoria": "points",
+            "valor": "11",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "12.5",
+            "categoria": "rebounds",
+            "valor": "4",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "6.9",
+            "categoria": "assists",
+            "valor": "4",
             "jogador": "S. Castle",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845367.png"
           },
           {
             "categoria": "rating",
-            "valor": "31.7 PPG, 12.5 RPG, 2.9 APG, 1.3 SPG, 3.7 BPG",
+            "valor": "11 PTS",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           }
