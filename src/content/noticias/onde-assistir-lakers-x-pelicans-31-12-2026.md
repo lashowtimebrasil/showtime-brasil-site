@@ -4,7 +4,7 @@ titulo: "Onde assistir Lakers x Pelicans (31/12): horário e TV"
 autor: "Showtime Brasil"
 linhaFina: "O jogo é às 22h de quinta (31), no horário de Brasília. Veja a transmissão, os desfalques e como chegam os times."
 data: 2026-12-31T08:00:53-03:00
-atualizado: 2026-12-31T16:43:51-03:00
+atualizado: 2026-12-31T20:34:44-03:00
 foto: "jogo-401910232"
 legendaFoto: "Lakers x Pelicans: quinta, 31/12, às 22h de Brasília"
 tags: ["Lakers","Pelicans","Onde assistir"]
@@ -30,7 +30,7 @@ Nos Estados Unidos, passa em NBA League Pass, Spectrum Sports Net, Spectrum Spor
 
 **Lakers**
 
-- **Walker Kessler**: dúvida
+- **Walker Kessler**: fora
 - **Chris Manon**: dúvida (joelho)
 
 **Pelicans**

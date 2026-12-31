@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-31T22:38:07.690Z",
+  "atualizado": "2026-12-31T23:34:41.572Z",
   "dia": "2026-12-31",
   "jogos": [
     {
@@ -418,9 +418,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 3,
-      "relogio": "6:47",
-      "detalheEn": "6:47 - 3rd",
+      "periodo": 4,
+      "relogio": "18.3",
+      "detalheEn": "18.3 - 4th",
       "casa": {
         "id": "16",
         "sigla": "MIN",
@@ -428,38 +428,39 @@
         "nomeCompleto": "Minnesota Timberwolves",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
         "lado": "home",
-        "placar": 67,
+        "placar": 114,
         "venceu": null,
         "parciais": [
           25,
           28,
-          14
+          30,
+          31
         ],
         "recorde": "22-12",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "15",
-            "jogador": "A. Dosunmu",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+            "valor": "23",
+            "jogador": "L. Ball",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432816.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "9",
+            "valor": "16",
             "jogador": "R. Gobert",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "5",
             "jogador": "J. McDaniels",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4431671.png"
           },
           {
             "categoria": "rating",
-            "valor": "15 PTS, 7 REB",
-            "jogador": "A. Dosunmu",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397002.png"
+            "valor": "20 PTS, 16 REB, 4 BLK",
+            "jogador": "R. Gobert",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3032976.png"
           }
         ]
       },
@@ -470,36 +471,37 @@
         "nomeCompleto": "Denver Nuggets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
         "lado": "away",
-        "placar": 68,
+        "placar": 122,
         "venceu": null,
         "parciais": [
           32,
           21,
-          15
+          38,
+          30
         ],
         "recorde": "18-13",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "23",
+            "valor": "32",
             "jogador": "J. Murray",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
-            "jogador": "C. Johnson",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3138196.png"
+            "valor": "9",
+            "jogador": "N. Jokic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png"
           },
           {
             "categoria": "assists",
-            "valor": "5",
-            "jogador": "K. Dunn",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/2991139.png"
+            "valor": "8",
+            "jogador": "J. Murray",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
           },
           {
             "categoria": "rating",
-            "valor": "23 PTS",
+            "valor": "32 PTS, 8 AST",
             "jogador": "J. Murray",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3936299.png"
           }
@@ -515,12 +517,12 @@
     {
       "id": "401910231",
       "data": "2026-12-31T23:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/31 - 6:00 PM EST",
+      "periodo": 1,
+      "relogio": "35.2",
+      "detalheEn": "35.2 - 1st",
       "casa": {
         "id": "23",
         "sigla": "SAC",
@@ -528,34 +530,36 @@
         "nomeCompleto": "Sacramento Kings",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
         "lado": "home",
-        "placar": 0,
+        "placar": 29,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          29
+        ],
         "recorde": "4-27",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "24.6",
+            "categoria": "points",
+            "valor": "7",
             "jogador": "D. Acuff Jr.",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "12.6",
+            "categoria": "rebounds",
+            "valor": "4",
             "jogador": "D. Sabonis",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "7.1",
-            "jogador": "D. Acuff Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+            "categoria": "assists",
+            "valor": "3",
+            "jogador": "D. Sabonis",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           },
           {
             "categoria": "rating",
-            "valor": "24.6 PPG, 3.5 RPG, 7.1 APG, 0.8 SPG, 0.3 BPG",
-            "jogador": "D. Acuff Jr.",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142620.png"
+            "valor": "6 PTS",
+            "jogador": "D. Sabonis",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png"
           }
         ]
       },
@@ -566,34 +570,36 @@
         "nomeCompleto": "Brooklyn Nets",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
         "lado": "away",
-        "placar": 0,
+        "placar": 24,
         "venceu": null,
-        "parciais": [],
+        "parciais": [
+          24
+        ],
         "recorde": "12-21",
         "lideres": [
           {
-            "categoria": "pointsPerGame",
-            "valor": "22.6",
-            "jogador": "J. Randle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+            "categoria": "points",
+            "valor": "8",
+            "jogador": "T. Murphy III",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
           },
           {
-            "categoria": "reboundsPerGame",
-            "valor": "8.0",
-            "jogador": "D. Sharpe",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4432194.png"
+            "categoria": "rebounds",
+            "valor": "2",
+            "jogador": "D. Wolf",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5107173.png"
           },
           {
-            "categoria": "assistsPerGame",
-            "valor": "4.2",
-            "jogador": "J. Randle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+            "categoria": "assists",
+            "valor": "1",
+            "jogador": "T. Murphy III",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
           },
           {
             "categoria": "rating",
-            "valor": "22.6 PPG, 6.7 RPG, 4.2 APG, 1.0 SPG, 0.1 BPG",
-            "jogador": "J. Randle",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png"
+            "valor": "8 PTS",
+            "jogador": "T. Murphy III",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4397688.png"
           }
         ]
       },
@@ -671,9 +677,9 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "11.4",
-            "jogador": "W. Kessler",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png"
+            "valor": "6.3",
+            "jogador": "L. Doncic",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png"
           },
           {
             "categoria": "assistsPerGame",
