@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T02:03:55.401Z",
+  "atualizado": "2027-01-01T02:53:19.700Z",
   "temporada": "2026-27",
   "recorde": "25-8",
   "time": {
@@ -2102,9 +2102,9 @@
       "estado": "in",
       "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 2,
-      "relogio": "51.6",
-      "detalheEn": "51.6 - 2nd",
+      "periodo": 4,
+      "relogio": "11:57",
+      "detalheEn": "11:57 - 4th",
       "casa": {
         "id": "3",
         "sigla": "NO",
@@ -2132,20 +2132,20 @@
         "lideres": [
           {
             "categoria": "points",
-            "valor": "21",
+            "valor": "30",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "assists",
-            "valor": "7",
+            "valor": "9",
             "jogador": "L. Doncic",
             "foto": null
           },
           {
             "categoria": "rebounds",
-            "valor": "4",
-            "jogador": "L. Doncic",
+            "valor": "6",
+            "jogador": "C. Cooper",
             "foto": null
           }
         ]
