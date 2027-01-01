@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T04:58:09.185Z",
+  "atualizado": "2027-01-01T15:47:08.534Z",
   "dia": "2026-12-31",
   "jogos": [
     {
@@ -290,7 +290,7 @@
           },
           {
             "categoria": "assists",
-            "valor": "6",
+            "valor": "5",
             "jogador": "K. Wagler",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5254165.png"
           },
