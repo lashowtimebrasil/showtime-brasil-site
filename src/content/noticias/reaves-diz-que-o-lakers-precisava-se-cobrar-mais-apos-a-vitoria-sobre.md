@@ -4,8 +4,8 @@ titulo: "Reaves diz que o Lakers precisava se cobrar mais após a vitória sobre
 autor: "Showtime Brasil"
 linhaFina: "Após o 116 a 111, Austin admitiu que a defesa ficou abaixo do padrão, disse que Redick “provavelmente estava certo” e pediu que todos se cobrem, da comissão técnica a Luka."
 data: 2027-01-01T04:31:00-03:00
-foto: "reaves-apos-pelicans-purpgold"
-legendaFoto: "Austin Reaves na entrevista coletiva após a vitória do Lakers por 116 a 111 sobre os Pelicans, em que fez 33 pontos"
+foto: "ajuste-8276008476-foto-1"
+legendaFoto: "Austin Reaves durante a entrevista coletiva após a vitória do Lakers por 116 a 111 sobre os Pelicans"
 tags: ["Lakers", "Austin Reaves", "JJ Redick", "Carson Cooper", "Pelicans"]
 postX: "Reaves admite que o Lakers não teve a defesa que queria contra os Pelicans, diz que JJ Redick “provavelmente estava certo” e pede que todos se cobrem. Vitória por 116 a 111 💜💛"
 fontes:
