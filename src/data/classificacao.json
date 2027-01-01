@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-01T03:54:37.751Z",
+  "atualizado": "2027-01-01T04:58:09.124Z",
   "oeste": [
     {
       "id": "24",
@@ -152,13 +152,13 @@
       "nomeCompleto": "Phoenix Suns",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
       "semente": 10,
-      "v": 17,
+      "v": 18,
       "d": 16,
-      "pct": ".515",
-      "atras": "11.5",
-      "sequencia": "W2",
-      "ultimos10": "7-3",
-      "casa": "9-9",
+      "pct": ".529",
+      "atras": "11",
+      "sequencia": "W3",
+      "ultimos10": "8-2",
+      "casa": "10-9",
       "fora": "8-7"
     },
     {
@@ -347,13 +347,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
       "semente": 7,
       "v": 17,
-      "d": 16,
-      "pct": ".515",
-      "atras": "8",
-      "sequencia": "W2",
-      "ultimos10": "5-5",
+      "d": 17,
+      "pct": ".500",
+      "atras": "8.5",
+      "sequencia": "L1",
+      "ultimos10": "4-6",
       "casa": "8-8",
-      "fora": "9-8"
+      "fora": "9-9"
     },
     {
       "id": "5",
