@@ -4,8 +4,8 @@ titulo: "Lakers fecha dezembro em 10-3 com Luka histórico e 6-0 fora de casa"
 autor: "Showtime Brasil"
 linhaFina: "Balanço do mês: terceira melhor campanha da NBA, 36,9 pontos e 8,8 assistências de Luka, Reaves no Top 6 de pontos, e Kessler e Thybulle na vice-liderança de tocos e roubos."
 data: 2027-01-01T16:30:00-03:00
-foto: "luka-doncic-hunter-2026"
-legendaFoto: "Luka Doncic com a camisa do Lakers em jogo contra o Cavaliers, em janeiro de 2026"
+foto: "ajuste-8289703716-foto-1"
+legendaFoto: "Luka Doncic com a camisa roxa do Lakers, apontando para um companheiro durante jogo da temporada"
 tags: ["Lakers", "Luka Doncic", "Austin Reaves", "Walker Kessler", "Matisse Thybulle", "Quentin Grimes"]
 postX: "Lakers em dezembro: 10-3, terceira melhor campanha da NBA, e 6-0 fora de casa. Luka fez 36,9 pontos e 8,8 assistências de média, marca inédita para um Laker em um mês. 💜💛"
 fontes:
