@@ -9,18 +9,12 @@ legendaFoto: "JJ Redick na entrevista coletiva após a vitória do Lakers por 11
 tags: ["Lakers", "JJ Redick", "Carson Cooper", "Pelicans"]
 postX: "Mesmo com a vitória sobre os Pelicans, JJ Redick não poupou a defesa do Lakers: “Foi uma piada”. Os Pelicans fizeram 68 pontos no garrafão 💜💛"
 fontes:
-  - nome: "PurpGold (X): Redick sobre a falta de atenção e esforço na defesa"
-    url: "https://x.com/PurpGoldLakers/status/2138845399033303403"
-  - nome: "PurpGold (X): Redick sobre os princípios defensivos"
-    url: "https://x.com/PurpGoldLakers/status/2138845730408411536"
-  - nome: "PurpGold (X): Redick sobre os minutos de Carson Cooper"
-    url: "https://x.com/PurpGoldLakers/status/2138845468360884277"
-  - nome: "PurpGold (X): Redick sobre os fundamentos de Cooper"
-    url: "https://x.com/PurpGoldLakers/status/2138846249847857219"
+  - nome: "Spectrum SportsNet: transmissão da entrevista coletiva de JJ Redick"
+    url: "https://www.spectrumsportsnet.com/"
 rascunho: false
 ---
 
-JJ Redick ficou longe de comemorar a vitória por **116 a 111** sobre os Pelicans, na quinta, 31 de dezembro. Na entrevista coletiva, o técnico do Lakers criticou duramente a defesa e chamou de “piada” o que o time fez sem a bola. As falas circularam no perfil PurpGold, no X.
+JJ Redick ficou longe de comemorar a vitória por **116 a 111** sobre os Pelicans, na quinta, 31 de dezembro. Na entrevista coletiva, o técnico do Lakers criticou duramente a defesa e chamou de “piada” o que o time fez sem a bola. As falas são da transmissão da Spectrum SportsNet.
 
 ## “Nenhum esforço, nenhuma atenção ao detalhe”
 
