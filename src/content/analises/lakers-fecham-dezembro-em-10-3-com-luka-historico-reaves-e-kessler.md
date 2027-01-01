@@ -51,5 +51,3 @@ O Lakers foi o **terceiro** da NBA em roubos por jogo em dezembro (**9,7**) e o 
 O calendário também ajudou. Seis dos treze jogos foram fora de casa, e o time venceu todos. As três derrotas vieram todas na Crypto.com Arena.
 
 Com 26-8, o Lakers entra em janeiro na briga pelo topo do Oeste. O ritmo de Luka e Reaves será o principal termômetro do mês.
-
-As médias e os rankings individuais saem do levantamento de Trevor Lane. Placares, datas e campanha do Lakers foram conferidos na agenda de resultados da ESPN.
