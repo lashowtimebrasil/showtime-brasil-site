@@ -1,16 +1,16 @@
 {
-  "atualizado": "2027-01-01T22:36:24.448Z",
+  "atualizado": "2027-01-01T23:34:00.740Z",
   "dia": "2027-01-01",
   "jogos": [
     {
       "id": "401910235",
       "data": "2027-01-01T22:00Z",
       "estado": "in",
-      "status": "STATUS_END_PERIOD",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 1,
-      "relogio": "0.1",
-      "detalheEn": "End of 1st",
+      "periodo": 3,
+      "relogio": "6:07",
+      "detalheEn": "6:07 - 3rd",
       "casa": {
         "id": "27",
         "sigla": "WSH",
@@ -18,36 +18,38 @@
         "nomeCompleto": "Washington Wizards",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
         "lado": "home",
-        "placar": 31,
+        "placar": 62,
         "venceu": null,
         "parciais": [
-          31
+          31,
+          22,
+          9
         ],
         "recorde": "12-22",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "9",
-            "jogador": "B. Coulibaly",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104155.png"
+            "valor": "18",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "3",
-            "jogador": "B. Carrington",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4845374.png"
+            "valor": "5",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "6",
             "jogador": "T. Young",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png"
           },
           {
             "categoria": "rating",
-            "valor": "9 PTS",
-            "jogador": "B. Coulibaly",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104155.png"
+            "valor": "18 PTS",
+            "jogador": "A. Dybantsa",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5142718.png"
           }
         ]
       },
@@ -58,36 +60,38 @@
         "nomeCompleto": "San Antonio Spurs",
         "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
         "lado": "away",
-        "placar": 38,
+        "placar": 81,
         "venceu": null,
         "parciais": [
-          38
+          38,
+          24,
+          19
         ],
         "recorde": "30-6",
         "lideres": [
           {
             "categoria": "points",
-            "valor": "10",
+            "valor": "17",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
             "categoria": "rebounds",
-            "valor": "2",
+            "valor": "5",
             "jogador": "V. Wembanyama",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
           },
           {
             "categoria": "assists",
-            "valor": "4",
+            "valor": "9",
             "jogador": "D. Harper",
             "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           },
           {
             "categoria": "rating",
-            "valor": "10 PTS",
-            "jogador": "V. Wembanyama",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png"
+            "valor": "15 PTS, 9 AST",
+            "jogador": "D. Harper",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5037871.png"
           }
         ]
       },
@@ -219,9 +223,9 @@
           },
           {
             "categoria": "reboundsPerGame",
-            "valor": "7.4",
-            "jogador": "J. Poeltl",
-            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/3134908.png"
+            "valor": "6.0",
+            "jogador": "C. Murray-Boyles",
+            "foto": "https://a.espncdn.com/i/headshots/nba/players/full/5093267.png"
           },
           {
             "categoria": "assistsPerGame",
