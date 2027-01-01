@@ -4,8 +4,8 @@ titulo: "Doncic e Reaves combinam 69 pontos e Lakers vence os Pelicans por 116 a
 autor: "Showtime Brasil"
 linhaFina: "Luka fez 36 pontos e 11 assistências, Austin acertou 13 lances livres em 13 tentativas, e o Lakers fechou 2026 com a 26ª vitória da temporada."
 data: 2027-01-01T04:17:00-03:00
-foto: "luka-doncic-3"
-legendaFoto: "Luka Doncic, do Lakers, em jogo da temporada 2025-26"
+foto: "ajuste-8275770994-foto-1"
+legendaFoto: "Luka Doncic, de camisa roxa do Lakers, protege a bola diante da marcação de um jogador dos Pelicans no Smoothie King Center."
 tags: ["Lakers", "Pelicans", "Luka Doncic", "Austin Reaves"]
 fontes:
   - nome: "ESPN: placar final e ficha do jogo Lakers x Pelicans"
@@ -13,7 +13,7 @@ fontes:
 rascunho: false
 ---
 
-O Lakers venceu o New Orleans Pelicans por **116 a 111**, na noite de quinta, 31 de dezembro, no Smoothie King Center, e chegou a **26 vitórias e 8 derrotas** na temporada. Luka Doncic fez **36 pontos, 11 assistências e 8 rebotes**, e Austin Reaves anotou **33 pontos**.
+O Lakers venceu o New Orleans Pelicans por **116 a 111**, na virada do ano, na noite de quinta, 31 de dezembro, no Smoothie King Center, e chegou a **26 vitórias e 8 derrotas** na temporada. Luka Doncic fez **36 pontos, 11 assistências e 8 rebotes**, e Austin Reaves anotou **33 pontos**.
 
 ## A dupla decidiu
 
@@ -37,4 +37,4 @@ O Lakers venceu o primeiro quarto por 32 a 28 e o segundo por 37 a 31, e foi par
 
 Os Pelicans, que ficaram com campanha de **8 vitórias e 28 derrotas**, reagiram no último período e fizeram 33 pontos, mas o Lakers respondeu com 26 e segurou a vitória por cinco.
 
-O jogo foi às 22h de quinta, no horário de Brasília. Na matéria de [onde assistir](/n/110232/), você confere como foi a transmissão e como os times chegavam.
+O jogo foi na virada do ano, às 22h de quinta, 31 de dezembro, no horário de Brasília. Na matéria de [onde assistir](/n/110232/), você confere como foi a transmissão e como os times chegavam.
