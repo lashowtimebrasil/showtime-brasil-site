@@ -52,4 +52,4 @@ O calendário também ajudou. Seis dos treze jogos foram fora de casa, e o time 
 
 Com 26-8, o Lakers entra em janeiro na briga pelo topo do Oeste. O ritmo de Luka e Reaves será o principal termômetro do mês.
 
-Os números individuais são do post de Lane. O recorde, os resultados e as datas dos jogos conferem com os dados da ESPN que o site acompanha.
+As médias e os rankings individuais saem do levantamento de Trevor Lane. Placares, datas e campanha do Lakers foram conferidos na agenda de resultados da ESPN.
