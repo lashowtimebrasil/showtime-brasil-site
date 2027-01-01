@@ -1,5 +1,5 @@
 {
-  "atualizado": "2026-12-30T07:01:57.693Z",
+  "atualizado": "2027-01-01T02:03:55.401Z",
   "temporada": "2026-27",
   "recorde": "25-8",
   "time": {
@@ -2099,12 +2099,12 @@
     {
       "id": "401910232",
       "data": "2027-01-01T01:00Z",
-      "estado": "pre",
-      "status": "STATUS_SCHEDULED",
+      "estado": "in",
+      "status": "STATUS_IN_PROGRESS",
       "concluido": false,
-      "periodo": 0,
-      "relogio": "0.0",
-      "detalheEn": "12/31 - 8:00 PM EST",
+      "periodo": 2,
+      "relogio": "51.6",
+      "detalheEn": "51.6 - 2nd",
       "casa": {
         "id": "3",
         "sigla": "NO",
@@ -2129,7 +2129,26 @@
         "venceu": null,
         "parciais": [],
         "recorde": null,
-        "lideres": []
+        "lideres": [
+          {
+            "categoria": "points",
+            "valor": "21",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "assists",
+            "valor": "7",
+            "jogador": "L. Doncic",
+            "foto": null
+          },
+          {
+            "categoria": "rebounds",
+            "valor": "4",
+            "jogador": "L. Doncic",
+            "foto": null
+          }
+        ]
       },
       "local": "Smoothie King Center",
       "cidade": "New Orleans, LA",
