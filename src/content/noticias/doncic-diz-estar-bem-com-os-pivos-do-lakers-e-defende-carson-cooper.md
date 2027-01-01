@@ -4,8 +4,8 @@ titulo: "Doncic diz estar “bem” com os pivôs do Lakers e defende Carson Coo
 autor: "Showtime Brasil"
 linhaFina: "Após a vitória por 116 a 111 sobre os Pelicans, sem Walker Kessler na ficha, Luka elogiou o titular estreante, disse que pode jogar de pivô e contou não entender a falta técnica que levou."
 data: 2027-01-01T04:25:00-03:00
-foto: "doncic-coletiva-pelicans"
-legendaFoto: "Luka Doncic responde a perguntas na entrevista coletiva depois da vitória do Lakers sobre os Pelicans."
+foto: "ajuste-8275889242-foto-1"
+legendaFoto: "Luka Doncic na entrevista coletiva após a vitória por 116 a 111 sobre os Pelicans, em que fez 36 pontos, 8 rebotes e 11 assistências"
 tags: ["Lakers", "Luka Doncic", "Carson Cooper", "Pelicans"]
 postX: "Luka Doncic diz estar “bem” com os pivôs do Lakers, defende Carson Cooper e brinca que pode jogar de pivô. A vitória sobre os Pelicans foi por 116 a 111 💜💛"
 fontes:
