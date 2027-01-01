@@ -1,6 +1,6 @@
 ---
 id: 1139
-titulo: "Lakers fecham dezembro em 10-3 com Luka histórico e 6-0 fora de casa"
+titulo: "Lakers fecha dezembro em 10-3 com Luka histórico e 6-0 fora de casa"
 autor: "Showtime Brasil"
 linhaFina: "Balanço do mês: terceira melhor campanha da NBA, 36,9 pontos e 8,8 assistências de Luka, Reaves no Top 6 de pontos, e Kessler e Thybulle na vice-liderança de tocos e roubos."
 data: 2027-01-01T16:30:00-03:00
