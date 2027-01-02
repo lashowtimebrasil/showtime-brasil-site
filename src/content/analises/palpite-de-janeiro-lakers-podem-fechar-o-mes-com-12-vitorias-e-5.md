@@ -33,7 +33,7 @@ Conferi o calendário, os horários de Brasília e os confrontos já disputados 
 
 **Celtics, casa (quinta, 7/1; 8/1, 0h em Brasília): derrota.** Espero um jogo equilibrado, decidido nos detalhes pela defesa forte de Boston.
 
-**Pistons, casa (9/1, 0h): vitória.** O Pistons já bateu o Lakers fora de casa por **121 a 116** em novembro, mas aposto que o time se recupera no dia seguinte.
+**Pistons, casa (9/1, 0h): vitória.** O Lakers já venceu o Pistons em Detroit, por **121 a 116**, em novembro, com 43 pontos de Austin Reaves e sem Luka Doncic. Aposto que o time se recupera da derrota para o Celtics no dia seguinte.
 
 **Clippers, fora (12/1, 0h30): vitória.** No clássico de Los Angeles, no Intuit Dome, aposto no Lakers. O time venceu o Clippers nos dois primeiros encontros, por **125 a 117** e **103 a 87**, e acho que o ataque mais fluido de JJ Redick faz a diferença de novo.
 
