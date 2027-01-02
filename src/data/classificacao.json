@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-02T00:54:08.583Z",
+  "atualizado": "2027-01-02T03:45:07.725Z",
   "oeste": [
     {
       "id": "24",
@@ -217,13 +217,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
       "semente": 14,
       "v": 6,
-      "d": 27,
-      "pct": ".182",
-      "atras": "23",
-      "sequencia": "L4",
+      "d": 28,
+      "pct": ".176",
+      "atras": "23.5",
+      "sequencia": "L5",
       "ultimos10": "1-9",
       "casa": "5-11",
-      "fora": "1-16"
+      "fora": "1-17"
     },
     {
       "id": "23",
@@ -266,13 +266,29 @@
       "nomeCompleto": "Philadelphia 76ers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
       "semente": 2,
-      "v": 22,
+      "v": 23,
       "d": 12,
-      "pct": ".647",
-      "atras": "3.5",
-      "sequencia": "L1",
-      "ultimos10": "4-6",
+      "pct": ".657",
+      "atras": "3",
+      "sequencia": "W1",
+      "ultimos10": "5-5",
       "casa": "11-6",
+      "fora": "12-6"
+    },
+    {
+      "id": "8",
+      "sigla": "DET",
+      "nome": "Pistons",
+      "nomeCompleto": "Detroit Pistons",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+      "semente": 3,
+      "v": 21,
+      "d": 13,
+      "pct": ".618",
+      "atras": "4.5",
+      "sequencia": "W4",
+      "ultimos10": "6-4",
+      "casa": "10-7",
       "fora": "11-6"
     },
     {
@@ -281,7 +297,7 @@
       "nome": "Hawks",
       "nomeCompleto": "Atlanta Hawks",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
-      "semente": 3,
+      "semente": 4,
       "v": 20,
       "d": 13,
       "pct": ".606",
@@ -290,22 +306,6 @@
       "ultimos10": "6-4",
       "casa": "10-7",
       "fora": "10-6"
-    },
-    {
-      "id": "8",
-      "sigla": "DET",
-      "nome": "Pistons",
-      "nomeCompleto": "Detroit Pistons",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
-      "semente": 4,
-      "v": 20,
-      "d": 13,
-      "pct": ".606",
-      "atras": "5",
-      "sequencia": "W3",
-      "ultimos10": "5-5",
-      "casa": "9-7",
-      "fora": "11-6"
     },
     {
       "id": "14",
@@ -331,13 +331,13 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
       "semente": 6,
       "v": 18,
-      "d": 15,
-      "pct": ".545",
-      "atras": "7",
-      "sequencia": "W1",
-      "ultimos10": "6-4",
+      "d": 16,
+      "pct": ".529",
+      "atras": "7.5",
+      "sequencia": "L1",
+      "ultimos10": "5-5",
       "casa": "5-9",
-      "fora": "13-6"
+      "fora": "13-7"
     },
     {
       "id": "18",
@@ -372,12 +372,28 @@
       "fora": "5-10"
     },
     {
+      "id": "28",
+      "sigla": "TOR",
+      "nome": "Raptors",
+      "nomeCompleto": "Toronto Raptors",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+      "semente": 9,
+      "v": 15,
+      "d": 19,
+      "pct": ".441",
+      "atras": "10.5",
+      "sequencia": "W3",
+      "ultimos10": "5-5",
+      "casa": "10-8",
+      "fora": "5-11"
+    },
+    {
       "id": "11",
       "sigla": "IND",
       "nome": "Pacers",
       "nomeCompleto": "Indiana Pacers",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
-      "semente": 9,
+      "semente": 10,
       "v": 15,
       "d": 19,
       "pct": ".441",
@@ -393,7 +409,7 @@
       "nome": "Hornets",
       "nomeCompleto": "Charlotte Hornets",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
-      "semente": 10,
+      "semente": 11,
       "v": 14,
       "d": 19,
       "pct": ".424",
@@ -402,22 +418,6 @@
       "ultimos10": "8-2",
       "casa": "9-10",
       "fora": "5-9"
-    },
-    {
-      "id": "28",
-      "sigla": "TOR",
-      "nome": "Raptors",
-      "nomeCompleto": "Toronto Raptors",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
-      "semente": 11,
-      "v": 14,
-      "d": 19,
-      "pct": ".424",
-      "atras": "11",
-      "sequencia": "W2",
-      "ultimos10": "4-6",
-      "casa": "9-8",
-      "fora": "5-11"
     },
     {
       "id": "4",
@@ -475,12 +475,12 @@
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
       "semente": 15,
       "v": 5,
-      "d": 30,
-      "pct": ".143",
-      "atras": "21",
-      "sequencia": "L12",
+      "d": 31,
+      "pct": ".139",
+      "atras": "21.5",
+      "sequencia": "L13",
       "ultimos10": "0-10",
-      "casa": "4-13",
+      "casa": "4-14",
       "fora": "1-17"
     }
   ]
