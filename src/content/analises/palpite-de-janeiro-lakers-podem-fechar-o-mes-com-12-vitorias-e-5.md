@@ -4,8 +4,8 @@ titulo: "Previsão: o mês de janeiro do Lakers"
 autor: "Americo Gomes"
 linhaFina: "Jogo a jogo, com horários de Brasília, eu projeto os 17 compromissos do Lakers em janeiro: onde vejo vitória com folga e onde enxergo armadilha."
 data: 2027-01-02T11:15:00-03:00
-foto: "austin-reaves-4"
-legendaFoto: "Austin Reaves, camisa 15 do Lakers, durante jogo da temporada"
+foto: "ajuste-8309087203-foto-1"
+legendaFoto: "Luka Doncic e Austin Reaves, de uniforme amarelo do Lakers, se cumprimentam em quadra, sorrindo, com o banco aplaudindo ao fundo."
 tags: ["Lakers", "Calendário", "Palpite", "Janeiro", "Austin Reaves"]
 postX: "Previsão: o mês de janeiro do Lakers. São 17 jogos, e eu comento cada palpite, de Bulls a Hornets. Celtics, Magic, Warriors, Thunder e Knicks são as armadilhas. 💜💛"
 fontes:
