@@ -4,7 +4,7 @@ titulo: "Trade machine em português é lançada: simule como melhorar o Lakers"
 autor: "Showtime Brasil"
 linhaFina: "O site Tem Troca na NBA? confere salários, contratos e regras da liga na hora, de graça. Testamos a ida de Draymond Green para Los Angeles."
 data: 2027-01-02T00:35:00-03:00
-manchete: 2027-01-02T00:35:00-03:00
+manchete: 2027-01-02T12:25:21-03:00
 foto: "tem-troca-na-nba"
 legendaFoto: "Simulação de trade entre Lakers e Wizards por Draymond Green"
 tags: ["Lakers", "Mercado", "Trade deadline"]
