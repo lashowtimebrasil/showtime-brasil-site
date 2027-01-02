@@ -1,13 +1,13 @@
 ---
 id: 1147
-titulo: "Palpite de janeiro: Lakers podem fechar o mês com 12 vitórias e 5 derrotas"
+titulo: "Previsão: o mês de janeiro do Lakers"
 autor: "Americo Gomes"
-linhaFina: "Americo Gomes projeta jogo a jogo os 17 compromissos do Lakers no mês, com horários de Brasília: cinco tropeços possíveis, entre eles Celtics, Warriors e Thunder."
+linhaFina: "Jogo a jogo, com horários de Brasília, eu projeto os 17 compromissos do Lakers em janeiro: onde vejo vitória com folga e onde enxergo armadilha."
 data: 2027-01-02T11:15:00-03:00
 foto: "austin-reaves-4"
 legendaFoto: "Austin Reaves, camisa 15 do Lakers, durante jogo da temporada"
 tags: ["Lakers", "Calendário", "Palpite", "Janeiro", "Austin Reaves"]
-postX: "Palpite de janeiro: são 17 jogos, e Americo Gomes vê o Lakers fechando o mês com 12 vitórias e 5 derrotas. Celtics, Magic, Warriors, Thunder e Knicks são as armadilhas. 💜💛"
+postX: "Previsão: o mês de janeiro do Lakers. São 17 jogos, e eu comento cada palpite, de Bulls a Hornets. Celtics, Magic, Warriors, Thunder e Knicks são as armadilhas. 💜💛"
 fontes:
   - nome: "ESPN: calendário e resultados do Lakers (dados do site)"
     url: "https://www.espn.com/nba/team/schedule/_/name/lal"
@@ -16,17 +16,55 @@ fontes:
 rascunho: false
 ---
 
-O Lakers entra em janeiro com **26 vitórias e 8 derrotas**, na 2ª posição do Oeste, atrás apenas do Spurs (31-6). O mês tem **17 jogos**, e a aposta de Americo Gomes é de **12 vitórias e 5 derrotas**, o que levaria a campanha a 38-13.
+Janeiro tem **17 jogos** do Lakers, e eu fiz o palpite de cada um. O mês abre com três partidas seguidas no Leste, em Chicago, Toronto e Washington. O primeiro jogo é hoje: [onde assistir Lakers x Bulls](/n/110246/).
 
-O palpite é dele, jogo a jogo. Conferimos o calendário, os horários de Brasília e os confrontos já disputados na temporada.
+Conferi o calendário, os horários de Brasília e os confrontos já disputados na temporada. O time chega com **26 vitórias e 8 derrotas**, na 2ª posição do Oeste, atrás apenas do Spurs (31-6), com **8 vitórias nos últimos 10 jogos** e três seguidas. Na temporada, marca **116,9 pontos por jogo** e sofre **112,4**. É no ataque que apoio a maior parte das minhas apostas de vitória.
 
-## O ponto de partida
+## Começo tranquilo pelo Leste
 
-O time chega com **8 vitórias nos últimos 10 jogos** e três seguidas. Na temporada, marca **116,9 pontos por jogo** e sofre **112,4**. É um ataque que sustenta a campanha, e é nele que Americo apoia a maior parte das apostas de vitória.
+**Bulls, fora (2/1, 22h): vitória.** Vejo um ataque muito superior controlando o ritmo do jogo.
 
-O calendário é pesado na estrada: **dez dos 17 jogos** são fora de casa, e o mês abre com três seguidos no Leste, em Chicago, Toronto e Washington. O primeiro deles é hoje: [onde assistir Lakers x Bulls](/n/110246/).
+**Raptors, fora (3/1, 21h): vitória.** O cansaço da viagem e do jogo da noite anterior pode pesar, mas o Lakers já venceu o Raptors nesta temporada, por **131 a 125**, e tem mais talento para decidir no fim.
 
-## O palpite, jogo a jogo
+**Wizards, fora (5/1, 21h): vitória.** Acho que os Wizards sofrem na defesa contra times de muito volume ofensivo. Seria um jogo em que os titulares descansam no último quarto.
+
+## Semana em Los Angeles e a primeira derrota
+
+**Celtics, casa (quinta, 7/1; 8/1, 0h em Brasília): derrota.** Espero um jogo equilibrado, decidido nos detalhes pela defesa forte de Boston.
+
+**Pistons, casa (9/1, 0h): vitória.** O Pistons já bateu o Lakers fora de casa por **121 a 116** em novembro, mas aposto que o time se recupera no dia seguinte.
+
+**Clippers, fora (12/1, 0h30): vitória.** No clássico de Los Angeles, no Intuit Dome, aposto no Lakers. O time venceu o Clippers nos dois primeiros encontros, por **125 a 117** e **103 a 87**, e acho que o ataque mais fluido de JJ Redick faz a diferença de novo.
+
+## Portland, Orlando e Milwaukee
+
+**Trail Blazers, fora (14/1, 0h): vitória.** Aposto na consistência defensiva nos momentos decisivos. O Trail Blazers venceu em Los Angeles por **136 a 129** em outubro, mas o Lakers devolveu em casa, por **124 a 118**, em novembro.
+
+**Magic, casa (15/1, 0h): derrota.** Vejo uma armadilha de calendário: um time cansado, na noite seguinte a Portland, diante de um adversário jovem e físico, com defesa capaz de travar o ritmo ofensivo.
+
+**Bucks, casa (17/1, 23h): vitória.** Depois de dois dias de descanso, o time chega inteiro. A referência é a vitória de novembro em Milwaukee, por **123 a 112**.
+
+## Kings, Warriors e Wizards
+
+**Kings, fora (20/1, 0h): vitória.** São dois jogos contra o Kings em três dias. O Lakers venceu os dois duelos anteriores, por **116 a 103** e **106 a 104**, e conto com a experiência do elenco para segurar a pressão no fim.
+
+**Warriors, fora (22/1, 0h): derrota.** Em São Francisco, espero que o ritmo acelerado e as bolas de três dos donos da casa pesem. A série da temporada está empatada: vitória do Lakers por **127 a 105** em outubro, em casa, e derrota por **112 a 95** no Chase Center.
+
+**Kings, casa (23/1, 0h): vitória.** Vejo vantagem em jogar em casa na segunda partida da série, mesmo depois de São Francisco.
+
+**Wizards, casa (24/1, 18h): vitória.** Os Wizards voltam a Los Angeles em horário mais cedo, e meu palpite é de outra vitória sem sustos.
+
+## Fim de mês: Thunder, Pacers, Knicks e Hornets
+
+**Thunder, casa (27/1, 1h): derrota.** Mesmo com a vitória em Oklahoma City por **117 a 113**, no dia 6 de dezembro, acredito que o visitante leva a melhor, por forçar muitos erros no ataque adversário.
+
+**Pacers, fora (28/1, 21h): vitória.** Lembro do **109 a 108** de dezembro, em Los Angeles. A viagem é longa, mas acho que o Lakers tem mais recursos ofensivos.
+
+**Knicks, fora (30/1, 22h30): derrota.** No Madison Square Garden, o desgaste da viagem pelo Leste cobraria o preço no último quarto.
+
+**Hornets, fora (31/1, 21h): vitória.** No dia seguinte, em Charlotte, a diferença técnica garante a vitória, mesmo em noite seguida.
+
+## A lista completa e o saldo final
 
 | Data (Brasília) | Jogo | Palpite |
 | --- | --- | --- |
@@ -48,34 +86,4 @@ O calendário é pesado na estrada: **dez dos 17 jogos** são fora de casa, e o 
 | 30/01, 22h30 | fora, Knicks | **Derrota** |
 | 31/01, 21h | fora, Hornets | Vitória |
 
-## Início tranquilo pelo Leste
-
-Para Americo, Chicago, Toronto e Washington formam um começo de mês tranquilo. No primeiro jogo, ele vê um ataque muito superior controlando o ritmo. Em Toronto, o cansaço da viagem e do jogo da noite anterior pode pesar, mas o Lakers já venceu o Raptors nesta temporada, por **131 a 125**, e tem mais talento para decidir no fim.
-
-Em Washington, a leitura é que os Wizards sofrem na defesa contra times de muito volume ofensivo. Seria um jogo em que os titulares descansam no último quarto. Os Wizards voltam a Los Angeles no dia 24, em horário mais cedo, às 18h, e o palpite é de outra vitória sem sustos.
-
-## As cinco derrotas que ele enxerga
-
-A primeira vem logo na sequência: o **Celtics**, em Los Angeles, na noite de quinta, 7. Americo espera um jogo equilibrado, decidido nos detalhes pela defesa forte de Boston. No dia seguinte, o Lakers joga em casa contra o Pistons, que já bateu fora de casa por **121 a 116** em novembro, e a ideia é que a equipe se recupere.
-
-A segunda é o **Magic**, na noite seguinte a Portland. Ele vê uma armadilha de calendário: um time cansado, diante de um adversário jovem e físico, com defesa capaz de travar o ritmo ofensivo.
-
-A terceira é em São Francisco, contra o **Warriors**, onde ele espera que o ritmo acelerado e as bolas de três dos donos da casa pesem. A série da temporada está empatada: vitória do Lakers por **127 a 105** em outubro, em casa, e derrota por **112 a 95** no Chase Center.
-
-A quarta é o **Thunder**, no dia 27, em Los Angeles. Mesmo com a vitória em Oklahoma City por **117 a 113**, no dia 6 de dezembro, ele acredita que o visitante leva a melhor, por forçar muitos erros no ataque adversário.
-
-A quinta fecha o mês: **Knicks**, no Madison Square Garden, no dia 30. O desgaste da viagem pelo Leste cobraria o preço no último quarto. No dia seguinte, em Charlotte, a diferença técnica garante a vitória, mesmo em noite seguida.
-
-## Onde ele vê vitória com folga
-
-No clássico de Los Angeles, dia 12, no Intuit Dome, a aposta é no Lakers. O time venceu o Clippers nos dois primeiros encontros, por **125 a 117** e **103 a 87**, e Americo acha que o ataque mais fluido de JJ Redick faz a diferença de novo.
-
-Contra o Kings, são dois jogos em três dias, em Sacramento (dia 20) e em casa (dia 23). O Lakers venceu os dois duelos anteriores, por **116 a 103** e **106 a 104**. Americo conta com a experiência do elenco para segurar a pressão no fim e vê vantagem em jogar em casa na segunda partida, mesmo depois de São Francisco.
-
-Contra o Bucks, no dia 17, o palpite também é de vitória: após dois dias de descanso, o time chega inteiro, e a referência é a vitória de novembro em Milwaukee, por **123 a 112**. Em Portland, ele aposta na consistência defensiva nos momentos decisivos. O Trail Blazers venceu em Los Angeles por **136 a 129** em outubro, mas o Lakers devolveu em casa, por **124 a 118**, em novembro.
-
-Em Indiana, no dia 28, a lembrança é do **109 a 108** de dezembro, em Los Angeles. A viagem é longa, mas ele acredita que o Lakers tem mais recursos ofensivos.
-
-## O que fica do palpite
-
-O recado do palpite é que janeiro pode ser um mês excelente mesmo com cinco derrotas. Se ele estiver certo, o Lakers chega a fevereiro com **38 vitórias e 13 derrotas** e segue firme na briga pelas primeiras posições do Oeste.
+Meu saldo final para janeiro é de **12 vitórias e 5 derrotas**. Somado à campanha atual, o Lakers chegaria a fevereiro com **38 vitórias e 13 derrotas**, seguindo firme na briga pelas primeiras posições do Oeste.
