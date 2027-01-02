@@ -1,0 +1,204 @@
+---
+// Banner animado do Tem Troca na NBA? na lateral (pedido do Pedro, 02/01/2027).
+// As figurinhas trocam de lugar e vem o carimbo: primeiro "tem troca", depois "não tem troca". É só CSS, sem script.
+// Fundo nas cores do Showtime, nunca verde (pedido do Pedro). Dois estilos: 'roxo' e 'mamba' (preto, com escamas, roxo e dourado).
+// Para trocar em todas as páginas, mude o padrão em `estilo`. Para tirar do ar: apague a linha <BannerTemTroca /> das páginas.
+// O link abre a máquina já com o Lakers escolhido.
+interface Props {
+  estilo?: 'roxo' | 'mamba';
+}
+const { estilo = 'mamba' } = Astro.props;
+const link = 'https://www.temtrocananba.com.br/?time=LAL';
+---
+
+<a class:list={["tt", estilo]} href={link} target="_blank" rel="noopener" aria-label="Tem Troca na NBA? Monte a trade que o Lakers deveria fazer e veja se ela passa nas regras da liga. Abre outro site.">
+  <img class="logo" src="/temtroca/logo.webp" alt="" width="480" height="102" loading="lazy" />
+  <span class="palco" aria-hidden="true">
+    <span class="fig lakers"><span class="foto"><img src="https://a.espncdn.com/i/teamlogos/nba/500/lal.png" alt="" width="84" height="84" loading="lazy" /></span><i></i><i></i></span>
+    <span class="fig quem"><span class="foto">
+      <svg viewBox="-70 -115 140 200" width="58" height="83"><path d="M-46 -66 C-46 -112 50 -116 50 -62 C50 -22 2 -24 2 14" fill="none" stroke="#1c0a30" stroke-width="32" stroke-linecap="round" /><circle cx="2" cy="58" r="19" fill="#1c0a30" /></svg>
+    </span><i></i><i></i></span>
+  </span>
+  <span class="carimbos" aria-hidden="true">
+    <img class="sim" src="/temtroca/tem-troca.webp" alt="" width="420" height="90" loading="lazy" />
+    <img class="nao" src="/temtroca/nao-tem-troca.webp" alt="" width="560" height="89" loading="lazy" />
+  </span>
+  <img class="chamada" src="/temtroca/chamada.webp" alt="" width="560" height="169" loading="lazy" />
+  <span class="bt">Montar a trade</span>
+  <span class="gratis">De graça e sem cadastro</span>
+</a>
+
+<style>
+  .tt {
+    --volta: 10s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1.4rem 1.25rem 1.2rem;
+    border-radius: var(--raio);
+    border: 2px solid #fdb927;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    overflow: hidden;
+  }
+  .tt:hover {
+    color: #fff;
+  }
+  .roxo {
+    background:
+      radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.9px) 0 0 / 18px 18px,
+      linear-gradient(170deg, #6a30a3, #552583 45%, #3c1763);
+  }
+  /* Uniforme Black Mamba: preto com escamas de cobra e um brilho roxo no alto. */
+  .mamba {
+    background:
+      radial-gradient(260px 200px at 50% 30%, rgba(122, 63, 179, 0.5), transparent 75%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='36'%3E%3Cg fill='%23141317' stroke='%232e2b35' stroke-width='1.4'%3E%3Cpath d='M14 1 27 18 14 35 1 18Z'/%3E%3Cpath d='M0-17 13 0 0 17-13 0ZM28-17 41 0 28 17 15 0ZM0 19 13 36 0 53-13 36ZM28 19 41 36 28 53 15 36Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 28px 36px,
+      #0b0a0d;
+  }
+  .tt img {
+    display: block;
+  }
+  .logo {
+    width: 190px;
+  }
+  .palco {
+    position: relative;
+    width: 250px;
+    height: 164px;
+    margin-top: 1.7rem;
+  }
+  .fig {
+    position: absolute;
+    top: 0;
+    width: 112px;
+    height: 152px;
+    padding: 7px;
+    border-radius: 9px;
+    background: linear-gradient(125deg, #fff, #cfd9d4 22%, #fbfdfb 40%, #b9c6c0 62%, #f3f7f4 78%, #c7d2cc);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    animation: var(--volta) ease-in-out infinite;
+  }
+  .foto {
+    display: grid;
+    place-items: center;
+    height: 108px;
+    border-radius: 5px;
+  }
+  .foto img {
+    width: 84px;
+    filter: drop-shadow(0 0 2px #fff);
+  }
+  .fig i {
+    display: block;
+    height: 7px;
+    width: 62%;
+    margin-top: 7px;
+    border-radius: 2px;
+    background: #14201b;
+  }
+  .fig i + i {
+    width: 40%;
+    height: 5px;
+    margin-top: 5px;
+    background: #9fb0a5;
+  }
+  .lakers {
+    left: 5px;
+    transform: rotate(-4deg);
+    animation-name: tt-vai;
+  }
+  .lakers .foto {
+    background: #552583;
+  }
+  .quem {
+    right: 5px;
+    transform: rotate(4deg);
+    animation-name: tt-vem;
+  }
+  .quem .foto {
+    background: #fdb927;
+  }
+  .carimbos {
+    display: grid;
+    place-items: center;
+    height: 54px;
+    margin-top: 0.5rem;
+  }
+  .carimbos img {
+    grid-area: 1 / 1;
+    opacity: 0;
+    animation: var(--volta) cubic-bezier(0.2, 0.9, 0.3, 1) infinite;
+  }
+  .carimbos .sim {
+    width: 196px;
+    animation-name: tt-sim;
+  }
+  .carimbos .nao {
+    width: 250px;
+    animation-name: tt-nao;
+  }
+  .chamada {
+    width: 250px;
+    margin-top: 1rem;
+  }
+  .bt {
+    margin-top: 1.1rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 8px;
+    background: #fdb927;
+    color: #1c0a30;
+    font-weight: 600;
+    font-size: 1.1rem;
+    line-height: 1.3;
+    transition: background 0.15s;
+  }
+  .tt:hover .bt {
+    background: #fff;
+  }
+  .gratis {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: #e6dcf2;
+  }
+  /* A distância entre as duas figurinhas é 250 - 112 - 5 - 5 = 128 px. Uma passa por cima e a outra por baixo. */
+  @keyframes tt-vai {
+    0%, 6% { transform: rotate(-4deg); }
+    11% { transform: translate(64px, -12px) rotate(3deg) scale(1.06); z-index: 2; }
+    16%, 56% { transform: translate(128px, 0) rotate(4deg); }
+    61% { transform: translate(64px, 8px) rotate(-3deg) scale(0.94); }
+    66%, 100% { transform: rotate(-4deg); }
+  }
+  @keyframes tt-vem {
+    0%, 6% { transform: rotate(4deg); }
+    11% { transform: translate(-64px, 8px) rotate(-3deg) scale(0.94); }
+    16%, 56% { transform: translate(-128px, 0) rotate(-4deg); }
+    61% { transform: translate(-64px, -12px) rotate(3deg) scale(1.06); z-index: 2; }
+    66%, 100% { transform: rotate(4deg); }
+  }
+  @keyframes tt-sim {
+    0%, 18% { opacity: 0; transform: scale(1.7) rotate(-2deg); }
+    21%, 50% { opacity: 1; transform: rotate(-2deg); }
+    53%, 100% { opacity: 0; transform: rotate(-2deg); }
+  }
+  @keyframes tt-nao {
+    0%, 68% { opacity: 0; transform: scale(1.5) rotate(2deg); }
+    71%, 97% { opacity: 1; transform: rotate(2deg); }
+    100% { opacity: 0; transform: rotate(2deg); }
+  }
+  /* Parado quando a pessoa passa o mouse, e para quem pede menos movimento no aparelho. */
+  .tt:is(:hover, :focus-visible) * {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fig,
+    .carimbos img {
+      animation: none;
+    }
+    .carimbos .sim {
+      opacity: 1;
+      transform: rotate(-2deg);
+    }
+  }
+</style>

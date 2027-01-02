@@ -4,6 +4,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Anuncio from './Anuncio.astro';
+import BannerTemTroca from './BannerTemTroca.astro';
 import Compartilhar from './Compartilhar.astro';
 import ProximosJogos from './ProximosJogos.astro';
 import CardNoticia from './CardNoticia.astro';
@@ -182,6 +183,7 @@ const ld = [
     </article>
     <aside class="lateral">
       <ProximosJogos />
+      <BannerTemTroca />
       <Anuncio posicao="lateral" formato="rectangle" />
       <PodcastLateral />
     </aside>

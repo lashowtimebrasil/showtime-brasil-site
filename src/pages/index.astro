@@ -6,6 +6,7 @@ import Classificacao from '../components/Classificacao.astro';
 import PodcastLateral from '../components/PodcastLateral.astro';
 import CardNoticia from '../components/CardNoticia.astro';
 import Anuncio from '../components/Anuncio.astro';
+import BannerTemTroca from '../components/BannerTemTroca.astro';
 import Vitrine from '../components/Vitrine.astro';
 import { lakers, manchetesAtuais, noticiasPublicadas, analisesPublicadas, artigosPublicados, episodiosPublicados, ultimosResultados, resultadoLakers, posicaoNoOeste, posJogoDe, urlEpisodio, NOMES_PROGRAMA } from '../lib/dados';
 import { diaBR } from '../lib/espn.js';
@@ -109,6 +110,7 @@ const almanaque = (await episodiosPublicados('almanaque')).find((e) => !e.data.r
 
       <aside class="lateral">
         <ProximosJogos />
+        <BannerTemTroca />
         <Anuncio posicao="lateral" formato="rectangle" />
         <Classificacao limite={10} />
         <PodcastLateral />
