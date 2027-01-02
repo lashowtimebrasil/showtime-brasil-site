@@ -1,5 +1,5 @@
 {
-  "atualizado": "2027-01-02T03:45:07.725Z",
+  "atualizado": "2027-01-02T04:46:25.604Z",
   "oeste": [
     {
       "id": "24",
@@ -34,36 +34,36 @@
       "fora": "14-3"
     },
     {
-      "id": "10",
-      "sigla": "HOU",
-      "nome": "Rockets",
-      "nomeCompleto": "Houston Rockets",
-      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
-      "semente": 3,
-      "v": 22,
-      "d": 11,
-      "pct": ".667",
-      "atras": "7",
-      "sequencia": "L3",
-      "ultimos10": "4-6",
-      "casa": "14-3",
-      "fora": "8-8"
-    },
-    {
       "id": "6",
       "sigla": "DAL",
       "nome": "Mavericks",
       "nomeCompleto": "Dallas Mavericks",
       "logo": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
-      "semente": 4,
-      "v": 20,
+      "semente": 3,
+      "v": 21,
       "d": 11,
-      "pct": ".645",
-      "atras": "8",
-      "sequencia": "W5",
-      "ultimos10": "8-2",
+      "pct": ".656",
+      "atras": "7.5",
+      "sequencia": "W6",
+      "ultimos10": "9-1",
       "casa": "12-5",
-      "fora": "8-6"
+      "fora": "9-6"
+    },
+    {
+      "id": "10",
+      "sigla": "HOU",
+      "nome": "Rockets",
+      "nomeCompleto": "Houston Rockets",
+      "logo": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+      "semente": 4,
+      "v": 22,
+      "d": 12,
+      "pct": ".647",
+      "atras": "7.5",
+      "sequencia": "L4",
+      "ultimos10": "3-7",
+      "casa": "14-4",
+      "fora": "8-8"
     },
     {
       "id": "16",
