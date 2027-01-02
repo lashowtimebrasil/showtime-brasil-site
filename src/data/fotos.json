@@ -351,6 +351,61 @@
     "fonte": "",
     "baixadaEm": "2026-12-30"
   },
+  "ajuste-8263843393-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8263843393-foto-1.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "credito": "Reprodução / NBA",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2026-12-31"
+  },
+  "ajuste-8275770994-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8275770994-foto-1.jpg",
+    "largura": 1200,
+    "altura": 800,
+    "credito": "Reprodução / LA Times",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2027-01-01"
+  },
+  "ajuste-8275889242-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8275889242-foto-1.jpg",
+    "largura": 755,
+    "altura": 515,
+    "credito": "Reprodução / Spectrum Sportsnet",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2027-01-01"
+  },
+  "ajuste-8276008476-foto-1": {
+    "nome": "Foto enviada pela diretoria",
+    "arquivo": "/fotos/ajuste-8276008476-foto-1.jpg",
+    "largura": 684,
+    "altura": 529,
+    "credito": "Reprodução / Spectrum SportsNet",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2027-01-01"
+  },
+  "ajuste-8289703716-foto-1": {
+    "nome": "Luka Doncic (ESPN)",
+    "arquivo": "/fotos/ajuste-8289703716-foto-1.jpg",
+    "largura": 1200,
+    "altura": 675,
+    "credito": "Reprodução / ESPN",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "",
+    "baixadaEm": "2027-01-01"
+  },
   "austin-reaves": {
     "nome": "Austin Reaves",
     "arquivo": "/fotos/austin-reaves.jpg",
@@ -418,6 +473,17 @@
     "fonte": "https://commons.wikimedia.org/wiki/File:Charter_Communications_HQ_Stamford.jpg",
     "baixadaEm": "2026-12-21"
   },
+  "cooper-entrevista-purpgold": {
+    "nome": "Carson Cooper em entrevista após a vitória sobre os Pelicans",
+    "arquivo": "/fotos/cooper-entrevista-purpgold.jpg",
+    "largura": 620,
+    "altura": 508,
+    "credito": "Reprodução / Spectrum SportsNet via PurpGold (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/PurpGoldLakers/status/2138850660368122181",
+    "baixadaEm": "2027-01-01"
+  },
   "crypto-com-arena": {
     "nome": "Crypto.com Arena",
     "arquivo": "/fotos/crypto-com-arena.jpg",
@@ -450,6 +516,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Crypto.com_Arena_interior_-_Lakers_2022.jpg",
     "baixadaEm": "2026-12-21"
+  },
+  "doncic-coletiva-pelicans": {
+    "nome": "Luka Doncic em entrevista coletiva após a vitória sobre os Pelicans",
+    "arquivo": "/fotos/doncic-coletiva-pelicans.jpg",
+    "largura": 530,
+    "altura": 440,
+    "credito": "Reprodução / PurpGold (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/PurpGoldLakers/status/2138858305263198643",
+    "baixadaEm": "2027-01-01"
   },
   "doncic-reaves-hoopswire": {
     "nome": "Luka Doncic",
@@ -593,6 +670,17 @@
     "licencaUrl": "",
     "fonte": "https://x.com/ESPNLosAngeles/status/2134820687516930432",
     "baixadaEm": "2026-12-21"
+  },
+  "lakers-comunicado-spectrum-jogo-chicago": {
+    "nome": "Comunicado do Lakers sobre a transmissão do jogo em Chicago",
+    "arquivo": "/fotos/lakers-comunicado-spectrum-jogo-chicago.jpg",
+    "largura": 1080,
+    "altura": 1080,
+    "credito": "Reprodução / Lakers (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/Lakers/status/2139172581026734338",
+    "baixadaEm": "2027-01-02"
   },
   "lakers-logo": {
     "nome": "Logo do Los Angeles Lakers",
@@ -760,6 +848,28 @@
     "fonte": "https://www.espn.com/nba/story/_/id/50835675/shorthanded-lakers-rely-total-team-effort-victory",
     "baixadaEm": "2026-12-22"
   },
+  "pauta-121-kushner-iger": {
+    "nome": "Imagem do post de Ramona Shelburne sobre a compra do Lakers",
+    "arquivo": "/fotos/pauta-121-kushner-iger.jpg",
+    "largura": 1200,
+    "altura": 1482,
+    "credito": "Reprodução / Ramona Shelburne (ESPN, via X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/ramonashelburne/status/2138703754786730485",
+    "baixadaEm": "2026-12-31"
+  },
+  "pauta-143-athletic-cooper": {
+    "nome": "Carson Cooper, pivô do Lakers, na capa da análise do The Athletic",
+    "arquivo": "/fotos/pauta-143-athletic-cooper.jpg",
+    "largura": 800,
+    "altura": 375,
+    "credito": "Reprodução / The Athletic (via Law Murray, no X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/LawMurrayTheNU/status/2139020719421796644",
+    "baixadaEm": "2027-01-01"
+  },
   "pauta-18-foto-1": {
     "nome": "Foto enviada pela diretoria",
     "arquivo": "/fotos/pauta-18-foto-1.jpg",
@@ -837,6 +947,17 @@
     "fonte": "",
     "baixadaEm": "2026-12-29"
   },
+  "reaves-apos-pelicans-purpgold": {
+    "nome": "Austin Reaves na entrevista após a vitória sobre os Pelicans",
+    "arquivo": "/fotos/reaves-apos-pelicans-purpgold.jpg",
+    "largura": 502,
+    "altura": 502,
+    "credito": "Reprodução / PurpGold (X)",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://x.com/PurpGoldLakers/status/2138851885641613646",
+    "baixadaEm": "2027-01-01"
+  },
   "reaves-entrevista-lakersonsi": {
     "nome": "Austin Reaves em entrevista pós-jogo",
     "arquivo": "/fotos/reaves-entrevista-lakersonsi.jpg",
@@ -847,6 +968,17 @@
     "licencaUrl": "",
     "fonte": "https://x.com/LakersOnSI/status/2137436513130721696",
     "baixadaEm": "2026-12-28"
+  },
+  "redick-entrevista-purpgold": {
+    "nome": "JJ Redick em entrevista após a vitória sobre os Pelicans",
+    "arquivo": "/fotos/redick-entrevista-purpgold.jpg",
+    "largura": 505,
+    "altura": 505,
+    "credito": "Reprodução / Spectrum SportsNet",
+    "licenca": "",
+    "licencaUrl": "",
+    "fonte": "https://www.spectrumsportsnet.com/",
+    "baixadaEm": "2027-01-01"
   },
   "redick-kobe-magic-reaves-lakersonsi": {
     "nome": "Arte do Lakers On SI sobre a fala de JJ Redick",
@@ -869,6 +1001,17 @@
     "licencaUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "fonte": "https://commons.wikimedia.org/wiki/File:Robert_Horry_2012.jpg",
     "baixadaEm": "2026-12-23"
+  },
+  "smoothie-king-center": {
+    "nome": "Smoothie King Center, arena do Pelicans, em Nova Orleans",
+    "arquivo": "/fotos/smoothie-king-center.jpg",
+    "largura": 1200,
+    "altura": 742,
+    "credito": "Infrogmation of New Orleans / Wikimedia Commons",
+    "licenca": "CC BY-SA 4.0",
+    "licencaUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "fonte": "https://commons.wikimedia.org/wiki/File:Smoothie_King_Center_New_Orleans_27_Oct_2020_01.jpg",
+    "baixadaEm": "2026-12-31"
   },
   "spectrum-sportsnet-logo": {
     "nome": "Logo da Spectrum SportsNet",
